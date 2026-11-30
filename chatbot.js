@@ -80,7 +80,7 @@ function createEvalLoopChatbot() {
 
   const chatbotHTML = `
     <button id="evalbot-toggle" aria-label="Open EvalLoop AI">
-      <span class="evalbot-toggle-icon">◉</span>
+      <span class="evalbot-toggle-icon" aria-hidden="true"></span>
       <span class="evalbot-toggle-close">×</span>
     </button>
 
@@ -94,7 +94,7 @@ function createEvalLoopChatbot() {
 
         <div class="evalbot-title">
 
-          <div class="evalbot-icon">◉</div>
+          <div class="evalbot-icon" aria-hidden="true"></div>
 
           <div>
             <strong>EvalLoop AI</strong>
@@ -328,11 +328,10 @@ function startEvalLoopLabelLoop(label) {
   if (!label) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const SHOW_MS = 35000;   // how long the label stays visible each time
-  const HIDE_MS = 1000;  // how long it stays hidden before showing again
+  const SHOW_MS = 35000;
+  const HIDE_MS = 1000;
 
   if (reducedMotion) {
-    // Respect the OS-level preference: show it once, statically, no looping.
     label.classList.add('show');
     return;
   }
@@ -346,8 +345,6 @@ function startEvalLoopLabelLoop(label) {
     }, SHOW_MS);
   }
 
-  // First appearance shortly after load, so it isn't the very first thing
-  // a visitor sees before the page has settled.
   setTimeout(cycle, 1500);
 }
 
@@ -710,8 +707,6 @@ function formatAIResponse(text) {
   let safeText =
     escapeEvalLoopHTML(text);
 
-  // Basic Markdown conversion
-
   safeText =
     safeText.replace(
       /\*\*(.*?)\*\*/g,
@@ -847,11 +842,6 @@ async function generateEvalLoopAnswer(
       );
 
     }
-
-    // If the user clearly asks for a job
-    // but local search finds nothing,
-    // ask Gemini to explain that no exact
-    // local match was found.
 
     return `
       I couldn't find an exact match in the current EvalLoop Jobs directory.
