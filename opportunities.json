@@ -116,6 +116,38 @@
   "link": "https://docs.google.com/forms/d/e/1FAIpQLSdYLgwmNAq4C7QCvZn1vEUTc1TSjZWjQnXYQuu0VvSrDaXY6g/viewform"
   },
   {
+  "company": "UTS",
+  "title": "Jr. Application Engineer – AI/ML",
+  "description": "UTS is hiring Junior Application Engineers in Hyderabad for internship and full-time opportunities. Freshers and experienced candidates from AI/ML, ECE, CSE, Data Science, and related disciplines are eligible. Responsibilities include preprocessing and analysing RF, IQ, and radar datasets using Python; building and evaluating basic Machine Learning and Deep Learning models for signal classification, modulation types, drone types, and spectrogram or time-frequency feature extraction; simulating radar and drone scenarios using synthetic data generators; supporting integration of trained models into existing software stacks; and documenting model development processes, results, and performance metrics. Required skills include Python, NumPy, pandas, matplotlib, Scikit-learn, PyTorch or TensorFlow, Deep Learning models for classification and object detection, and familiarity with time-series data and classification tasks. Working hours: 9:00 AM–6:30 PM, Monday to Saturday. Minimum service agreement: 12 months for internship and 24 months for full-time employment.",
+  "tags": [
+    "Jr. Application Engineer",
+    "AI/ML",
+    "Python",
+    "Machine Learning",
+    "Deep Learning",
+    "NumPy",
+    "pandas",
+    "matplotlib",
+    "Scikit-learn",
+    "PyTorch",
+    "TensorFlow",
+    "Signal Classification",
+    "Radar",
+    "RF Data",
+    "IQ Data",
+    "Spectrogram Analysis",
+    "Time-Series Data",
+    "Object Detection",
+    "Data Preprocessing"
+  ],
+  "location": "Hyderabad, Telangana, India",
+  "duration": "Internship / Full-Time",
+  "highlight": "₹18,000–₹20,000 Salary for Freshers · Experienced Candidates: Negotiable · 12-Month Internship / 24-Month Full-Time Service Agreement",
+  "email": "",
+  "whatsapp": "",
+  "link": "https://docs.google.com/forms/d/e/1FAIpQLSf-wDShoimnnAvxZ8sL7qJ3OST37O6GulBHbUjzlzqNVkgiMQ/viewform"
+  },
+  {
   "company": "InfoBay.AI",
   "title": "QA Executive – Hindi & English",
   "description": "InfoBay.AI is hiring detail-oriented QA Executives proficient in Hindi and English for its AI Training and Language Quality team in Lucknow. Responsibilities include reviewing Hindi and English text datasets, checking grammar, spelling, and sentence structure, validating Hindi-to-English and English-to-Hindi translations, evaluating AI-generated responses for accuracy and relevance, identifying linguistic errors, maintaining quality standards, and preparing QA reports and trackers. Candidates should have 6 months to 1 year of experience and excellent written and spoken Hindi and English communication skills. Required skills include grammar, vocabulary, proofreading, translation, content review, basic MS Excel and Google Sheets proficiency, and strong attention to detail. Experience in translation, QA, content review, or AI training is preferred. Educational backgrounds in Hindi, English, Linguistics, or related fields are an added advantage. Immediate joiners are preferred. Work mode: Onsite.",
