@@ -1,5 +1,33 @@
 [
   {
+  "company": "Devnagri",
+  "title": "AI Engineer",
+  "description": "Devnagri is hiring AI Engineers with 2–4 years of experience in NLP or Machine Learning. Responsibilities include fine-tuning LLMs using LoRA, QLoRA, and PEFT; training and evaluating NLP models; building clean datasets and training pipelines; and optimizing and deploying models to production. Required skills include strong Python, PyTorch, and Hugging Face knowledge, hands-on LLM fine-tuning and model training experience, experiment tracking with W&B or MLflow, Git, and the ability to use and review AI coding assistants. Knowledge of RAG, DPO/RLHF, DeepSpeed, vLLM, and cloud platforms is an added advantage. Applicants must include their current CTC, expected CTC, and notice period in their application email. Use the subject line: Application – AI Engineer.",
+  "tags": [
+    "AI Engineer",
+    "NLP",
+    "Machine Learning",
+    "LLM Fine-Tuning",
+    "LoRA",
+    "QLoRA",
+    "PEFT",
+    "Python",
+    "PyTorch",
+    "Hugging Face",
+    "RAG",
+    "DPO",
+    "RLHF",
+    "DeepSpeed",
+    "vLLM"
+  ],
+  "location": "",
+  "duration": "Full-Time",
+  "highlight": "2–4 Years Experience · LLM Fine-Tuning · Include Current CTC, Expected CTC & Notice Period",
+  "email": "hr@devnagri.com",
+  "whatsapp": "",
+  "link": ""
+  },
+  {
   "company": "DataVale AI",
   "title": "AI Data Trainer",
   "description": "Hiring motivated and detail-oriented individuals to work as AI Data Trainers on projects focused on AI training and data annotation. The role involves contributing to the development and improvement of next-generation AI systems. Pay rate: $15–$20 per hour. Limited positions are available.",
