@@ -1,5 +1,32 @@
 [
   {
+  "company": "TesseractUK Cloud Solution Private Limited",
+  "title": "Generative AI (GenAI) Developer",
+  "description": "Hiring a hands-on Generative AI Developer with 1+ year of experience in GenAI or AI/ML development and practical project experience. Responsibilities include developing LLM-powered applications using OpenAI GPT, Gemini, Claude, and open-source models; designing and optimizing prompts; building RAG pipelines; working with vector databases for document storage and semantic search; developing AI chatbots, virtual assistants, and automation solutions; integrating LLM APIs using Python and REST APIs; and performing testing, debugging, and performance optimization. Required skills include Python, LLMs, Generative AI, Prompt Engineering, RAG, LangChain or LlamaIndex, vector databases such as Pinecone, FAISS, ChromaDB, or Weaviate, REST APIs, NLP, embeddings, and semantic search. Knowledge of OpenAI API, Azure OpenAI, Gemini, Claude, Hugging Face, FastAPI, Flask, cloud platforms, and AI application deployment is an advantage. Interested candidates can share their updated resumes via email.",
+  "tags": [
+    "Generative AI",
+    "GenAI Developer",
+    "LLMs",
+    "Prompt Engineering",
+    "RAG",
+    "Python",
+    "LangChain",
+    "LlamaIndex",
+    "Vector Databases",
+    "AI Chatbots",
+    "AI Agents",
+    "REST APIs",
+    "NLP",
+    "Freshers"
+  ],
+  "location": "Indore, India",
+  "duration": "Full-Time",
+  "highlight": "1+ Year Experience · Onsite · Hands-On GenAI Development",
+  "email": "bhoomika@tesseractuk.in",
+  "whatsapp": "",
+  "link": ""
+  },
+  {
   "company": "Devnagri",
   "title": "AI Engineer",
   "description": "Devnagri is hiring AI Engineers with 2–4 years of experience in NLP or Machine Learning. Responsibilities include fine-tuning LLMs using LoRA, QLoRA, and PEFT; training and evaluating NLP models; building clean datasets and training pipelines; and optimizing and deploying models to production. Required skills include strong Python, PyTorch, and Hugging Face knowledge, hands-on LLM fine-tuning and model training experience, experiment tracking with W&B or MLflow, Git, and the ability to use and review AI coding assistants. Knowledge of RAG, DPO/RLHF, DeepSpeed, vLLM, and cloud platforms is an added advantage. Applicants must include their current CTC, expected CTC, and notice period in their application email. Use the subject line: Application – AI Engineer.",
