@@ -1,5 +1,30 @@
 [
   {
+  "company": "ANTELLAY Labs",
+  "title": "Video Annotation Specialist",
+  "description": "ANTELLAY Labs is hiring Video Annotation Specialists with 2–4 years of hands-on video annotation experience. Responsibilities include video annotation and segmentation, object detection and bounding box annotation, video object tracking, frame-by-frame labeling, polygon annotation, and instance segmentation. Candidates should have strong knowledge of CVAT or similar annotation tools, understanding of AI/ML data annotation workflows, attention to detail, and the ability to maintain annotation accuracy and consistency while meeting project guidelines and deadlines. Mandatory system requirements: computer or laptop with at least 16 GB RAM, 512 GB SSD storage, a dedicated GPU with 16 GB VRAM, and a stable high-speed internet connection. Applicants must submit their CV, project experience, and system specifications.",
+  "tags": [
+    "Video Annotation",
+    "Video Annotator",
+    "Data Annotation",
+    "CVAT",
+    "Computer Vision",
+    "Object Detection",
+    "Bounding Box Annotation",
+    "Object Tracking",
+    "Video Segmentation",
+    "Polygon Annotation",
+    "Instance Segmentation",
+    "AI/ML"
+  ],
+  "location": "Remote / On-site",
+  "duration": "Full-Time / Project-Based",
+  "highlight": "2–4 Years Experience · Remote / On-site · Dedicated GPU with 16 GB VRAM Required",
+  "email": "info@celebso.com",
+  "whatsapp": "",
+  "link": ""
+  },
+  {
   "company": "TesseractUK Cloud Solution Private Limited",
   "title": "Generative AI (GenAI) Developer",
   "description": "Hiring a hands-on Generative AI Developer with 1+ year of experience in GenAI or AI/ML development and practical project experience. Responsibilities include developing LLM-powered applications using OpenAI GPT, Gemini, Claude, and open-source models; designing and optimizing prompts; building RAG pipelines; working with vector databases for document storage and semantic search; developing AI chatbots, virtual assistants, and automation solutions; integrating LLM APIs using Python and REST APIs; and performing testing, debugging, and performance optimization. Required skills include Python, LLMs, Generative AI, Prompt Engineering, RAG, LangChain or LlamaIndex, vector databases such as Pinecone, FAISS, ChromaDB, or Weaviate, REST APIs, NLP, embeddings, and semantic search. Knowledge of OpenAI API, Azure OpenAI, Gemini, Claude, Hugging Face, FastAPI, Flask, cloud platforms, and AI application deployment is an advantage. Interested candidates can share their updated resumes via email.",
