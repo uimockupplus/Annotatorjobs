@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0e0e0e">
 <meta name="description" content="Explore candidate-reported AI, machine learning, and LLM interview questions. Prepare with technical questions, explanations, and interview experiences.">
 <meta name="robots" content="index,follow">
 <title>Interview Prep — EvalLoop Jobs | AI Interview Questions</title>
-<link rel="icon" type="image/png" href="/public/assets/evalloop-logo.png">
+<link rel="icon" type="image/png" href="/assets/evalloop-logo.png">
 <script>
 (() => {
   let t = 'dark';
@@ -18,209 +18,286 @@
 })();
 </script>
 <style>
-
-:root{
-  --page:#000; --tile:#111; --tile2:#1b1b1b; --text:#f4f4f4; --dim:#9a9a9a; --line:#2a2a2a; --off:#262626; --red:#ff2d2d; --red-deep:#d71515;
-  --code:#050505; --code-text:#e6e6e6;
-  --head:Poppins,"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
-  --ease:cubic-bezier(.2,.8,.2,1);
-}
-:root[data-theme="light"]{--page:#e9e9e9;--tile:#fff;--tile2:#f1f1f1;--text:#0a0a0a;--dim:#5c5c5c;--line:#d4d4d4;--off:#dcdcdc;--red:#d71515;--code:#0c0c0c}
+/* EvalLoop Jobs — shared design (matches the homepage) */
+:root{--page:#000;--card:#0e0e0e;--text:#fff;--dim:#a0a0a0;--line:#242424;--red:#ff2d2d;--red-deep:#d71515;
+  --head:Poppins,Inter,system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--tile:var(--card);--tile2:#1b1b1b;--off:var(--line);
+  --bg:var(--page);--ink:var(--text);--muted:var(--dim);--paper:var(--card);--border:var(--line);--blue:var(--red-deep);--cyan:var(--red);--lime:var(--red-deep);--white:#fff}
+:root[data-theme="light"]{--page:#f6f6f6;--card:#fff;--text:#0a0a0a;--dim:#5c5c5c;--line:#e4e4e4;--tile2:#f1f1f1;--red:#d71515}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:96px;color-scheme:dark;background:#000;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-html[data-theme="light"]{color-scheme:light;background:#e9e9e9}
-body{margin:0;min-width:320px;background:var(--page);color:var(--text);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--page);color:var(--text);font:400 15px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-h1,h2,h3,h4,p{margin:0}
-h1,h2,h3,h4{font-family:var(--head);font-weight:500;letter-spacing:-.025em;line-height:1.15;text-wrap:balance}
-img,svg{max-width:100%}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3{font-family:var(--head);font-weight:500;line-height:1.25;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(1.9rem,4.4vw,2.9rem)}
+h2{font-size:1.35rem}
+h3{font-size:1.05rem}
+em{font-style:normal}
 [hidden]{display:none!important}
-::selection{background:var(--red-deep);color:#fff}
-:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wrap{width:min(1240px,100% - max(40px,env(safe-area-inset-left) + env(safe-area-inset-right) + 24px));margin-inline:auto}
-.skip-link{position:fixed;left:16px;top:-90px;z-index:200;background:var(--red-deep);color:#fff;padding:10px 18px;border-radius:99px}
-.skip-link:focus{top:14px}
+.skip-link{position:fixed;left:16px;top:-90px;z-index:200;background:var(--red-deep);color:#fff;padding:10px 16px;border-radius:8px}
+.skip-link:focus{top:12px}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 24px;border:1px solid var(--line);border-radius:99px;background:transparent;font:500 15px var(--head);transition:background .25s,color .25s,border-color .25s,transform .35s var(--ease)}
-.btn::after{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;transition:scale .3s var(--ease)}
-.btn:hover::after{scale:1.7}
-.btn:hover{background:var(--text);border-color:var(--text);color:var(--page)}
-.btn-solid{background:var(--text);border-color:var(--text);color:var(--page)}
-.btn-red,.btn-red:hover{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
+.btn,.jobs-apply-button,.jobs-contact-button,.jobs-load-more,.jobs-state-button,.jobs-mobile-filter-button,.jobs-filter-mobile-actions button,.interview-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:none;font:500 13.5px var(--head);white-space:nowrap}
+.btn:hover,.jobs-contact-button:hover,.jobs-load-more:hover,.jobs-state-button:hover,.jobs-mobile-filter-button:hover{border-color:var(--text)}
+.btn-red,.btn-solid,.jobs-apply-button,.jobs-filter-mobile-actions .jobs-mobile-apply{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
+.btn-red:hover,.btn-solid:hover,.jobs-apply-button:hover{background:#b90f0f;border-color:#b90f0f;color:#fff}
+.btn:disabled{opacity:.6;cursor:wait}
 
-/* floating dock */
-.dock{position:fixed;z-index:100;top:max(14px,env(safe-area-inset-top));left:50%;translate:-50% 0;display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 24px);padding:7px;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--tile) 82%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:drop .8s var(--ease) both}
-.brand{display:flex;align-items:center;gap:10px;padding:0 18px 0 6px;font:600 15px var(--head);white-space:nowrap}
-.brand i{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,var(--red) 0 4px,transparent 5px),var(--page);border:1px solid var(--line);animation:blink 2s steps(2,jump-none) infinite}
-.nav{display:flex}
-.nav a{padding:8px 15px;border-radius:99px;font-size:14px;color:var(--dim);transition:.2s}
-.nav a:hover,.nav a[aria-current="page"]{background:var(--tile2);color:var(--text)}
-.round{display:grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid var(--line);border-radius:50%;background:none}
-.theme-icon{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);transition:rotate .5s var(--ease)}
-:root[data-theme="light"] .theme-icon{rotate:180deg}
-.dock .btn{min-height:40px;font-size:14px}
+/* header */
+.dock{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{position:relative;display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font:600 16px var(--head);white-space:nowrap}
+.brand i{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle,var(--red) 0 4px,transparent 5px),#000;border:1px solid #444;animation:blink 2s steps(2,jump-none) infinite}
+@keyframes blink{to{opacity:.35}}
+.nav{display:flex;gap:24px;font-size:14px;color:var(--dim)}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--text)}
+.nav a[aria-current="page"]{box-shadow:0 2px 0 var(--red)}
+.round{display:grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid var(--line);border-radius:8px;background:none}
+.theme-icon{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
 .menu-toggle{display:none}
-.menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{content:"";width:4px;height:4px;border-radius:50%;background:currentColor;display:block;position:relative}
-.menu-toggle span::before,.menu-toggle span::after{position:absolute;left:-7px}
-.menu-toggle span::after{left:7px}
+.menu-toggle span{width:16px;height:10px;border-block:2px solid currentColor}
 
-/* shared bits */
-.label{display:inline-flex;align-items:center;gap:10px;font:500 12px var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
-.label::before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:var(--red);animation:blink 1.2s ease-in-out infinite alternate}
-.mark-logo{display:grid;place-items:center;width:56px;height:56px;flex:none;overflow:hidden;border-radius:50%;background:#fff;color:#000;border:1px solid var(--line);font:600 18px var(--head)}
-.mark-logo img{width:100%;height:100%;object-fit:contain;padding:9px}
+/* page intro */
+.hero{padding:56px 0 40px;text-align:center;border-bottom:1px solid var(--line)}
+.hero p{max-width:640px;margin:12px auto 0;color:var(--dim)}
+.actions,.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+.chips span{padding:4px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:12.5px;color:var(--dim)}
+
+/* sections and cards */
+.section{padding-top:56px}
+.section.tight{padding-top:32px}
+.hero+.section{padding-top:40px}
+.head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 20px;margin-bottom:16px}
+.head p{max-width:420px;font-size:13.5px;color:var(--dim)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;align-items:start}
+.stack{display:grid;gap:12px;align-content:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.tile,.form-tile,.search-panel,.jobs-filter-sidebar,.toc,.contact-card,.jobs-card,.jobs-state,.interview-card,.interview-state,.interview-empty,.interview-note{border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0;padding:24px}
+.tile p,.tile li{font-size:14px;color:var(--dim)}
+.tile p strong,.tile li strong{color:var(--text);font-weight:500}
+.tile a.inl,.notice a,.check a,.sec a:not(.btn){color:var(--red);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.tile.red{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
+.tile.red p{color:#fff}
+.tile.red .btn{background:#fff;border-color:#fff;color:#000}
+.pill{padding:2px 9px;border-radius:6px;background:var(--tile2);font-size:12px;color:var(--dim)}
+.list{width:100%;margin:0;padding:0;list-style:none}
+.list li{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.list i{flex:none;min-width:22px;font:600 13px var(--head);color:var(--red)}
+.list strong{display:block;font:500 14.5px/1.45 var(--head);color:var(--text);overflow-wrap:anywhere}
+.list strong a:hover{color:var(--red)}
+.list span{display:block;font-size:13px;color:var(--dim)}
+.list.plain li{padding:8px 0;gap:10px}
+.list.plain li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;border-radius:50%;background:var(--red)}
+.cat-list{columns:2;column-gap:32px}
+.cat-list li{break-inside:avoid}
+.closing{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.closing p{max-width:520px;color:var(--dim)}
+.closing .actions{margin-top:12px}
+
+/* forms */
+.form-tile{min-width:0;padding:28px}
+.form-head{padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.form-head p{margin-top:6px;font-size:14px;color:var(--dim)}
+.notice{margin:0 0 20px;padding-left:14px;border-left:2px solid var(--red);font-size:13.5px;color:var(--dim)}
+.notice strong{color:var(--text);font-weight:500}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label:not(.check){font:500 13px var(--head)}
+.field .opt{color:var(--dim);font:400 12px var(--body)}
+.req{color:var(--red)}
+.field input:not([type=checkbox]),.field select,.field textarea{width:100%;min-width:0;min-height:42px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;outline:0;background:var(--page);font-size:14px}
+.field textarea{min-height:120px;resize:vertical}
+.field textarea.short{min-height:80px}
+.field input::placeholder,.field textarea::placeholder{color:var(--dim)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--text)}
+.field small{font-size:12.5px;color:var(--dim)}
+.check{display:grid;grid-template-columns:18px 1fr;gap:10px;font-size:13.5px;color:var(--dim);cursor:pointer}
+.check input{width:16px;height:16px;margin:3px 0 0;accent-color:var(--red-deep)}
+.form-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.form-foot p{max-width:300px;font-size:12.5px;color:var(--dim)}
+.form-status{display:none;margin-top:16px;padding-left:14px;border-left:2px solid var(--red);font-size:14px}
+.form-status.visible{display:block}
+
+/* legal documents */
+.doc{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+.toc{position:sticky;top:80px;display:grid;gap:2px;max-height:calc(100vh - 100px);overflow:auto;padding:14px}
+.toc .label{padding:2px 8px 8px;font:500 14px var(--head)}
+.toc a{display:flex;gap:10px;padding:6px 8px;border-radius:6px;font-size:13px;color:var(--dim)}
+.toc a i{font:500 12px/1.7 var(--head);color:var(--red)}
+.toc a:hover,.toc a.active{background:var(--tile2);color:var(--text)}
+.doc-main{min-width:0;max-width:760px}
+.sec{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:26px 0;border-bottom:1px solid var(--line)}
+.sec>i{font:600 14px/1.8 var(--head);font-style:normal;color:var(--red)}
+.sec h2{font-size:1.2rem;margin-bottom:10px}
+.sec p,.sec li{color:var(--dim)}
+.sec p+p{margin-top:10px}
+.sec strong{color:var(--text);font-weight:500}
+.sec ul{display:grid;gap:6px;margin-top:10px;padding-left:18px}
+.sec li::marker{color:var(--red)}
+.contact-card{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-top:16px;padding:18px}
+.contact-card strong{display:block;font:500 15px var(--head)}
+.contact-card span{display:block;font-size:13px;color:var(--dim)}
+
+/* job directory */
+.search-panel{display:grid;gap:14px;padding:18px}
+.search-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+.search-field{display:flex;align-items:center;gap:10px;min-width:0;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--page)}
+.search-field:focus-within{border-color:var(--text)}
+.search-field input,.search-field select,.select-field select{flex:1;min-width:0;border:0;outline:0;background:none}
+.search-form .btn{min-height:44px}
+.search-hint{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--dim)}
+.search-hint strong{color:var(--text);font-weight:500}
+.quick-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.quick-label{font-size:13px;color:var(--dim)}
+.jobs-quick-chip{padding:5px 13px;border:1px solid var(--line);border-radius:99px;background:none;font-size:13px}
+.jobs-quick-chip:hover{border-color:var(--text)}
+.jobs-quick-chip.is-active{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
+.chip-dot{display:none}
+.jobs-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
+.jobs-results{min-width:0}
+.jobs-filter-sidebar{position:sticky;top:80px;max-height:calc(100vh - 100px);overflow:auto;padding:18px}
+.jobs-filter-header{display:flex;justify-content:space-between;align-items:center}
+.jobs-filter-header h2{font-size:1.05rem}
+.jobs-clear-button,.jobs-active-clear{border:0;background:none;padding:0;color:var(--red);font-size:13px}
+.jobs-filter-group{padding:14px 0 0;margin-top:14px;border-top:1px solid var(--line)}
+.jobs-filter-group h3{margin-bottom:8px;font-size:13.5px}
+.jobs-filter-group h3 span{display:none}
+.jobs-filter-options{display:grid;gap:7px}
+.jobs-filter-option{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--dim);cursor:pointer}
+.jobs-filter-option input{accent-color:var(--red-deep)}
+.jobs-filter-select,.jobs-sort-select{width:100%;height:36px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:13.5px}
+.jobs-filter-mobile-actions{display:none;gap:8px;margin-top:16px}
+.jobs-results-top{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.jobs-results-heading p{font-size:13.5px;color:var(--dim)}
+.jobs-results-controls{display:flex;align-items:center;gap:8px}
+.jobs-sort-label{font-size:13px;color:var(--dim)}
+.jobs-sort-select{width:auto}
+.jobs-mobile-filter-button{display:none}
+.jobs-active-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.jobs-active-filters:empty{display:none}
+.jobs-active-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 6px 3px 12px;border:1px solid var(--line);border-radius:99px;font-size:12.5px}
+.jobs-active-chip button{border:0;background:none;padding:0 4px}
+.jobs-list{display:grid;gap:10px}
+.jobs-card{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:18px}
+.jobs-card:hover{border-color:var(--red)}
+.jobs-company-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--tile2);font:600 14px var(--head)}
+.jobs-card-content{display:grid;gap:8px;min-width:0;overflow-wrap:anywhere}
+.jobs-company-name{font-size:13.5px;color:var(--dim)}
+.jobs-card-title{font:500 16px/1.4 var(--head)}
+.jobs-card-description{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;font-size:13.5px;color:var(--dim)}
+.jobs-card-meta,.jobs-card-tags,.jobs-card-actions{display:flex;flex-wrap:wrap;gap:6px}
+.jobs-meta-item,.jobs-tag{display:inline-flex;gap:5px;padding:2px 9px;border-radius:6px;background:var(--tile2);font-size:12px;color:var(--dim)}
+.jobs-highlight-row{padding-left:12px;border-left:2px solid var(--red);font-size:13px}
+.jobs-highlight-label{margin-right:8px;color:var(--red);font-weight:500}
+.jobs-card-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:4px;padding-top:12px;border-top:1px solid var(--line)}
+.jobs-card-source-note{max-width:300px;font-size:12px;color:var(--dim)}
+.jobs-unavailable-button{font-size:13px;color:var(--dim)}
+.jobs-state{display:grid;justify-items:center;gap:8px;padding:48px 24px;text-align:center}
+.jobs-state p{max-width:420px;color:var(--dim)}
+.jobs-state-icon{font-size:22px;color:var(--dim)}
+.jobs-load-more-row{display:flex;justify-content:center;margin-top:16px}
+.jobs-disclaimer{display:flex;gap:10px;margin-top:20px;font-size:12.5px;color:var(--dim)}
+.jobs-disclaimer strong{color:var(--text);font-weight:500}
+.jobs-disclaimer-icon{color:var(--red)}
+
+/* interview prep */
+.interview-library{padding-top:40px}
+.library-heading{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 20px;margin-bottom:16px}
+.library-heading p{max-width:420px;font-size:13.5px;color:var(--dim)}
+.interview-tools{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:8px;margin-bottom:12px}
+.interview-tools .search-field,.select-field{display:flex;align-items:center;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.select-field select{appearance:none;cursor:pointer;text-overflow:ellipsis}
+.select-field select option{background:var(--card)}
+.interview-summary{margin-bottom:10px;font-size:13.5px;color:var(--dim)}
+.interview-list{display:grid;gap:10px}
+.interview-card{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px}
+.interview-card:hover{border-color:var(--red)}
+.company-logo{display:grid;place-items:center;width:48px;height:48px;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff;color:#000;font:600 15px var(--head)}
+.company-logo img{width:100%;height:100%;object-fit:contain;padding:7px}
+.interview-card-content{min-width:0}
+.interview-company{font-size:16px}
+.interview-role{font-size:13.5px;color:var(--red)}
+.interview-description{margin-top:6px;font-size:13.5px;color:var(--dim)}
+.interview-topics,.interview-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.interview-topic,.interview-meta>span{padding:2px 9px;border-radius:6px;background:var(--tile2);font-size:12px;color:var(--dim)}
+.interview-status.verified{box-shadow:inset 0 0 0 1px var(--red)}
+.interview-card:hover .interview-action:not(.disabled){background:var(--red-deep);border-color:var(--red-deep);color:#fff}
+.interview-action.disabled{color:var(--dim)}
+.interview-state,.interview-empty{display:grid;justify-items:center;gap:8px;padding:48px 24px;text-align:center}
+.interview-state p,.interview-empty p{max-width:460px;color:var(--dim)}
+.interview-note{margin-top:32px;padding:24px}
+.interview-note p{margin-top:8px;font-size:14px;color:var(--dim)}
+.interview-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;margin-top:12px;padding:28px;border-radius:12px;background:var(--red-deep)}
+.interview-bottom,.interview-bottom p{color:#fff}
+.interview-bottom p{max-width:640px;margin-top:8px;font-size:14px}
+.interview-bottom .btn{background:#fff;border-color:#fff;color:#000}
 
 /* footer */
-footer{margin-top:120px;border-top:1px dashed var(--line)}
-.foot-links{display:flex;flex-wrap:wrap;gap:10px 28px;padding:28px 0;font-size:14px;color:var(--dim)}
-.foot-links a:hover{color:var(--red)}
-.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0 60px;font-size:13px;color:var(--dim);border-top:1px solid var(--line)}
-.legal a:hover{color:var(--red)}
-
-@keyframes drop{from{opacity:0;transform:translateY(-30px)}}
-@keyframes blink{to{opacity:.35}}
-@keyframes in{from{opacity:0;transform:translateY(16px)}}
-
-@media(max-width:760px){
-  html{scroll-padding-top:84px}
-  body{font-size:15.5px}
-  .wrap{width:calc(100% - 28px)}
-  .dock{width:calc(100% - 24px);padding:6px;gap:4px;top:max(10px,env(safe-area-inset-top))}
-  .brand{margin-right:auto;padding-right:0;padding-left:4px;font-size:14px}
-  .brand i{width:30px;height:30px}
-  .round{width:42px;height:42px}
-  .dock .btn{display:none}
-  .menu-toggle{display:grid}
-  .nav{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;padding:12px;border:1px solid var(--line);border-radius:28px;background:var(--tile)}
-  .nav.is-open{display:flex}
-  .nav a{font:500 22px var(--head);color:var(--text);padding:12px 16px;min-height:48px;display:flex;align-items:center}
-  footer{margin-top:80px}
-  .foot-links{gap:12px 20px}
-  .legal{padding-bottom:40px}
-}
-@media(max-width:380px){.brand{font-size:13px;gap:8px}}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-}
-@media print{
-  .dock,.skip-link,footer .foot-links{display:none!important}
-  :root,:root[data-theme="light"]{--page:#fff;--tile:#fff;--tile2:#f4f4f4;--text:#000;--dim:#333;--line:#ccc}
-  body{background:#fff}
-}
-
-
-.interview-page{padding:112px 0 0}
-.interview-page,.interview-page *{min-width:0}
-.interview-hero{padding:clamp(8px,2vw,24px) 0 clamp(36px,6vw,64px)}
-.interview-hero .eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 12px var(--head);letter-spacing:.1em;color:var(--dim)}
-.interview-hero .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.2s ease-in-out infinite alternate}
-.page-title{max-width:980px;margin:22px 0 22px;font-size:clamp(2.4rem,7vw,5.6rem);letter-spacing:-.04em;line-height:1.02}
-.page-title em,.library-heading em,.interview-bottom em{font-style:normal;color:var(--red)}
-.page-intro{max-width:640px;color:var(--dim);font-size:clamp(15px,1.7vw,18px);line-height:1.8}
-
-/* library */
-.interview-library{padding-top:clamp(36px,6vw,72px);border-top:1px dashed var(--line)}
-.library-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:30px}
-.library-heading h2{font-size:clamp(1.9rem,4.2vw,3.2rem);margin-top:14px}
-.library-heading p{max-width:380px;color:var(--dim)}
-.library-kicker{display:inline-flex;align-items:center;gap:10px;font:500 12px var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
-.library-kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
-.interview-tools{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:10px;margin-bottom:16px}
-.search-field,.select-field{position:relative;display:flex;align-items:center;gap:12px;height:52px;padding:0 20px;border:1px solid transparent;border-radius:99px;background:var(--tile);transition:border-color .25s}
-.search-field:focus-within,.select-field:focus-within{border-color:var(--text)}
-.search-field>span{color:var(--red);font-size:18px;line-height:1}
-.search-field input,.select-field select{flex:1;min-width:0;border:0;outline:0;background:none;font-size:15px}
-.search-field input::placeholder{color:var(--dim)}
-.select-field select{appearance:none;-webkit-appearance:none;padding-right:22px;cursor:pointer;text-overflow:ellipsis}
-.select-field select option{background:var(--tile);color:var(--text)}
-.select-field>span[aria-hidden]{position:absolute;right:20px;pointer-events:none;color:var(--dim)}
-.interview-summary{margin-bottom:14px;padding-inline:6px;font-size:14px;color:var(--dim)}
-.interview-count strong{color:var(--text);font-weight:500}
-
-.interview-list{display:grid;gap:10px}
-.interview-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(14px,2.4vw,28px);padding:clamp(18px,2.6vw,28px);border:1px solid transparent;border-radius:32px;background:var(--tile);animation:in .5s var(--ease) both;transition:border-color .25s,background .25s}
-.interview-card:hover{border-color:var(--text)}
-.company-logo{display:grid;place-items:center;width:64px;height:64px;flex:none;overflow:hidden;border-radius:50%;background:#fff;color:#000;border:1px solid var(--line);font:600 19px var(--head)}
-.company-logo img{width:100%;height:100%;object-fit:contain;padding:10px}
-.interview-company{font-size:clamp(1.3rem,2.4vw,1.8rem)}
-.interview-role{margin-top:2px;font:500 14px var(--head);color:var(--red)}
-.interview-description{max-width:640px;margin-top:10px;font-size:14.5px;line-height:1.7;color:var(--dim)}
-.interview-topics{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.interview-topic{padding:4px 12px;border:1px solid var(--line);border-radius:99px;font-size:12.5px}
-.interview-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.interview-meta>span{padding:3px 12px;border-radius:99px;background:var(--tile2);font-size:12px;color:var(--dim)}
-.interview-meta .interview-status{color:var(--text)}
-.interview-meta .interview-status::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:var(--dim);vertical-align:middle}
-.interview-meta .interview-status.verified::before{background:var(--red)}
-.interview-action{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:1px solid var(--text);border-radius:99px;background:var(--text);color:var(--page);font:500 14px var(--head);white-space:nowrap;transition:background .25s,border-color .25s,color .25s}
-.interview-card:hover .interview-action:not(.disabled),.interview-action:not(.disabled):hover{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
-.interview-action.disabled{background:none;border-color:var(--line);color:var(--dim)}
-.interview-state,.interview-empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:clamp(36px,6vw,64px) 24px;border:1px dashed var(--line);border-radius:32px;text-align:center}
-.interview-state h2,.interview-empty h2{font-size:1.5rem}
-.interview-state p,.interview-empty p{max-width:460px;color:var(--dim)}
-.loading-mark{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,var(--red) 0 5px,transparent 6px),var(--page);border:1px solid var(--line);animation:blink 1s ease-in-out infinite alternate}
-
-/* note + bottom */
-.interview-note{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,4vw,48px);margin-top:clamp(48px,8vw,90px);padding:clamp(22px,4vw,40px);border:1px dashed var(--red);border-radius:32px}
-.note-number{font:500 12px var(--head);letter-spacing:.1em;color:var(--red);white-space:nowrap}
-.interview-note h2{font-size:clamp(1.3rem,2.6vw,2rem)}
-.interview-note p{margin-top:10px;max-width:720px;color:var(--dim);font-size:14.5px}
-.interview-bottom{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-top:14px;padding:clamp(24px,4vw,48px);border-radius:32px;background:var(--red-deep);color:#fff}
-.interview-bottom .library-kicker{color:#fff;opacity:.85}
-.interview-bottom .library-kicker::before{background:#fff}
-.interview-bottom h2{margin-top:14px;font-size:clamp(1.9rem,4.2vw,3.2rem)}
-.interview-bottom em{color:#fff;opacity:.7}
-.interview-bottom p{max-width:620px;margin-top:14px;opacity:.88;font-size:14.5px}
-.interview-bottom .btn{border-color:rgba(255,255,255,.6);color:#fff}
-.interview-bottom .btn:hover{background:#fff;border-color:#fff;color:#000}
+footer{margin-top:64px;border-top:1px solid var(--line);background:var(--card);font-size:13px;color:var(--dim)}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 22px;padding-top:24px}
+.foot-links a:hover,.foot-links a[aria-current="page"],.legal a:hover{color:var(--red)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:16px 0 92px}
 
 @media(max-width:900px){
-  .interview-card{grid-template-columns:auto minmax(0,1fr)}
-  .interview-card>.interview-action{grid-column:1/-1;width:100%}
+  .split,.two,.doc,.jobs-layout,.search-form{grid-template-columns:minmax(0,1fr)}
+  .cat-list{columns:1}
+  .toc,.jobs-filter-sidebar{position:static;max-height:none}
+  .jobs-filter-sidebar{display:none}
+  .jobs-filter-sidebar.is-open{display:block}
+  .jobs-filter-mobile-actions{display:flex}
+  .jobs-mobile-filter-button{display:inline-flex}
 }
-@media(max-width:760px){
-  .interview-page{padding-top:92px}
-  .library-heading{flex-direction:column;align-items:flex-start;gap:12px}
-  .library-heading p{max-width:none}
-  .interview-tools{grid-template-columns:1fr}
-  .search-field input,.select-field select{font-size:16px}
-  .interview-card{border-radius:24px;gap:14px}
-  .company-logo{width:52px;height:52px}
-  .interview-note{grid-template-columns:1fr;gap:12px;border-radius:24px}
-  .interview-bottom{border-radius:24px}
-  .interview-bottom .btn{width:100%}
+@media(max-width:700px){
+  .dock .bar>.btn{display:none}
+  .bar{gap:10px}
+  .menu-toggle{display:grid}
+  .nav{display:none;position:absolute;top:64px;left:-16px;right:-16px;flex-direction:column;gap:0;padding:6px 16px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+  .nav.is-open{display:flex}
+  .nav a{padding:10px 0;color:var(--text)}
+  .nav a[aria-current="page"]{box-shadow:none;color:var(--red)}
+  .hero{padding:36px 0 28px}
+  .tile,.form-tile{padding:20px}
+  .form-grid,.interview-tools{grid-template-columns:minmax(0,1fr)}
+  .field.full{grid-column:auto}
+  .field input,.field select,.field textarea,.search-field input{font-size:16px!important}
+  .jobs-card{grid-template-columns:minmax(0,1fr)}
+  .interview-card{grid-template-columns:48px minmax(0,1fr)}
+  .interview-card>.interview-action{grid-column:1/-1}
+  .sec{grid-template-columns:minmax(0,1fr);gap:4px}
 }
-@media(prefers-reduced-motion:reduce){.loading-mark{animation:none}}
-
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.dock,.skip-link,.foot-links{display:none}}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#top">Skip to content</a>
 <header class="dock">
-  <a class="brand" href="index.html" aria-label="EvalLoop Jobs home"><i aria-hidden="true"></i>EvalLoop Jobs</a>
-  <nav class="nav" id="primary-nav" aria-label="Primary navigation">
-    <a href="opportunities.html">Opportunities</a><a href="about.html">About</a><a href="interview-prep.html" aria-current="page">Interview Prep</a>
-  </nav>
-  <button class="round" id="theme-toggle" type="button" aria-label="Switch between dark and light theme"><span class="theme-icon"></span></button>
-  <button class="round menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu"><span></span></button>
-  <a class="btn btn-solid" href="opportunities.html">Explore roles</a>
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><i aria-hidden="true"></i>EvalLoop Jobs</a>
+    <nav class="nav" id="primary-nav" aria-label="Primary navigation">
+      <a href="opportunities.html">Opportunities</a><a href="about.html">About</a><a href="interview-prep.html" aria-current="page">Interview Prep</a>
+    </nav>
+    <button class="round" id="theme-toggle" type="button" aria-label="Switch between dark and light theme"><span class="theme-icon"></span></button>
+    <button class="round menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu"><span></span></button>
+    <a class="btn btn-red" href="submit-opportunity.html">Submit a job</a>
+  </div>
 </header>
-<main id="top" class="wrap interview-page">
-      <section class="interview-hero" aria-labelledby="page-title">
-        <div class="eyebrow">INTERVIEWS / 07</div>
-        <h1 class="page-title" id="page-title">The questions behind the <em>opportunity.</em></h1>
-        <p class="page-intro">Explore interview questions and technical experiences shared by candidates across AI, machine learning, LLM evaluation, NLP, and Generative AI roles. Understand the concepts, practise your answers, and prepare with greater confidence.</p>
-      </section>
+<main id="top">
+<section class="hero"><div class="wrap"><h1 id="page-title">The questions behind the <em>opportunity.</em></h1><p>Explore interview questions and technical experiences shared by candidates across AI, machine learning, LLM evaluation, NLP, and Generative AI roles. Understand the concepts, practise your answers, and prepare with greater confidence.</p></div></section>
+<div class="wrap interview-page">
+      
 
       <section class="interview-library" aria-label="Find interview experiences">
         <div class="library-heading">
-          <div><div class="library-kicker">THE INTERVIEW LIBRARY / 01</div><h2>Prepare with a little more <em>signal.</em></h2></div>
+          <div><h2>Prepare with a little more <em>signal.</em></h2></div>
           <p>Search by company, role, or topic—or narrow the list to the role you’re preparing for.</p>
         </div>
         <div class="interview-tools">
@@ -234,15 +311,15 @@ footer{margin-top:120px;border-top:1px dashed var(--line)}
       </section>
 
       <aside class="interview-note">
-        <span class="note-number">NOTE / 01</span>
         <div><h2>About these interview experiences.</h2><p>Interview questions and experiences may be candidate-reported and are not necessarily official hiring materials. We distinguish verified information from candidate reports wherever that information is available. A listing's update date does not necessarily indicate when an interview took place.</p></div>
       </aside>
 
       <section class="interview-bottom" aria-labelledby="share-title">
-        <div><div class="library-kicker">GIVE THE NEXT CANDIDATE A HAND</div><h2 id="share-title">Know of an interview <em>experience?</em></h2><p>Help other candidates prepare by sharing AI interview questions, technical topics, or corrections. EvalLoop Jobs is an independent opportunity discovery platform, not an employer or an official representative of the companies listed.</p></div>
+        <div><h2 id="share-title">Know of an interview <em>experience?</em></h2><p>Help other candidates prepare by sharing AI interview questions, technical topics, or corrections. EvalLoop Jobs is an independent opportunity discovery platform, not an employer or an official representative of the companies listed.</p></div>
         <a class="btn" href="contact.html">Contact us ↗</a>
       </section>
-    </main>
+    </div>
+</main>
 <footer>
   <div class="wrap">
     <nav class="foot-links" aria-label="Footer">
@@ -255,7 +332,7 @@ footer{margin-top:120px;border-top:1px dashed var(--line)}
 (() => {
   const root = document.documentElement;
   const meta = document.querySelector('meta[name="theme-color"]');
-  const sync = () => { if (meta) meta.content = root.dataset.theme === 'light' ? '#e9e9e9' : '#000000'; };
+  const sync = () => { if (meta) meta.content = root.dataset.theme === 'light' ? '#ffffff' : '#0e0e0e'; };
   sync();
   document.getElementById('theme-toggle').addEventListener('click', () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
