@@ -593,7 +593,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
         ${job.description?`<p class="desc">${esc(job.description)}</p>`:''}
         ${tg.length?`<div class="op-tags">${tg.map(t=>`<span class="op-tag">${esc(t)}</span>`).join('')}</div>`:''}</div>
       <div class="job-side"><button class="save" type="button" data-save="${i}" aria-pressed="${saved.has(key(job))}" aria-label="Save job">${ICON.mark}</button>
-        ${url?`<a class="btn btn-red" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Apply</a>`:'<span class="op-open">View</span>'}</div></article>`;
+        <button class="btn btn-red" type="button" data-view="${i}" aria-label="View ${esc(job.title||'job')} at ${esc(co)}">View</button></div></article>`;
   }
   function render(){
     if(!loaded)return;
@@ -608,7 +608,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
   function details(job){
     const tags=tagsOf(job).map(t=>`<span class="op-tag">${esc(t)}</span>`).join('');
     const u=safeURL(job.link),em=safeEmail(job.email),wa=safeWA(job.whatsapp);
-    const links=[u?`<a class="btn btn-red" href="${esc(u)}" target="_blank" rel="noopener noreferrer">View opportunity</a>`:'',em?`<a class="btn" href="mailto:${esc(em)}">Email</a>`:'',wa?`<a class="btn" href="${esc(wa)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`:''].join('');
+    const links=[u?`<a class="btn btn-red" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Apply</a>`:'',em?`<a class="btn btn-red" href="mailto:${esc(em)}">Email</a>`:'',wa?`<a class="btn btn-red" href="${esc(wa)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`:''].join('');
     return `<div class="sheet-top"><span class="op-company">${esc(job.company||'AI Opportunity')}</span><form method="dialog"><button class="round close" aria-label="Close details">×</button></form></div>
       <h3>${esc(job.title||'Explore this opportunity')}</h3>
       <div class="op-meta"><span>${esc(job.location||'See listing')}</span>${job.duration?`<span>${esc(job.duration)}</span>`:''}</div>
