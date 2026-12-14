@@ -28,10 +28,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* EvalLoop Jobs — shared design (matches the homepage) */
-:root{--page:#000;--card:#0e0e0e;--text:#fff;--dim:#a0a0a0;--line:#242424;--red:#ff2d2d;--red-deep:#d71515;
-  --head:Poppins,Inter,system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--tile:var(--card);--tile2:#1b1b1b;--off:var(--line);
+:root{--page:#050505;--card:#0d0d0d;--text:#f5f5f5;--dim:#9a9a9a;--line:#222;--red:#ff2d2d;--red-deep:#d71515;--glow:rgba(255,45,45,.12);--r:14px;--shadow:0 1px 2px rgba(0,0,0,.4);
+  --head:Poppins,Inter,system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--tile:var(--card);--tile2:#181818;--off:var(--line);
   --bg:var(--page);--ink:var(--text);--muted:var(--dim);--paper:var(--card);--border:var(--line);--blue:var(--red-deep);--cyan:var(--red);--lime:var(--red-deep);--white:#fff}
-:root[data-theme="light"]{--page:#f6f6f6;--card:#fff;--text:#0a0a0a;--dim:#5c5c5c;--line:#e4e4e4;--tile2:#f1f1f1;--red:#d71515}
+:root[data-theme="light"]{--page:#fafafa;--card:#fff;--text:#0a0a0a;--dim:#636363;--line:#e8e8e8;--tile2:#f3f3f3;--red:#d71515;--glow:rgba(215,21,21,.07);--shadow:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04)}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--page);color:var(--text);font:400 15px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -284,6 +284,70 @@ footer{margin-top:64px;border-top:1px solid var(--line);background:var(--card);f
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.dock,.skip-link,.foot-links{display:none}}
+
+/* ===== Aligned with the homepage (index.html) UI ===== */
+.wrap{width:min(1240px,100% - 40px)}
+html{scroll-padding-top:84px}
+h1{font-weight:600;letter-spacing:-.02em}
+h1 em{color:var(--red)}
+.btn,.jobs-apply-button,.jobs-contact-button,.jobs-load-more,.jobs-state-button,.jobs-mobile-filter-button,.jobs-filter-mobile-actions button,.interview-action{min-height:40px;padding:0 18px;border-radius:999px;transition:.2s}
+.btn-red,.jobs-apply-button{color:#fff}
+.dock{background:color-mix(in srgb,var(--page) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}
+.bar{height:68px}
+.brand{gap:11px;font-size:17px;letter-spacing:-.01em}
+.nav{gap:6px}
+.nav a{padding:7px 14px;border-radius:999px;transition:.2s}
+.nav a:hover{background:var(--tile2);color:var(--text)}
+.nav a[aria-current="page"]{background:var(--tile2);box-shadow:none;color:var(--text)}
+.round{border-radius:50%;transition:.2s}
+.round:hover{border-color:var(--text)}
+.hero{position:relative;padding:56px 0 44px;background:radial-gradient(60% 70% at 50% 0,var(--glow),transparent 70%)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;padding:5px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:500 12.5px var(--head);color:var(--dim)}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
+.hero p{max-width:560px;margin:16px auto 0;font-size:16.5px}
+.search-panel{max-width:880px;margin-inline:auto;padding:0;gap:18px;border:0;border-radius:0;background:none}
+.search-form{grid-template-columns:1.4fr 1fr auto;padding:7px;border:1px solid var(--line);border-radius:999px;background:var(--card);box-shadow:0 12px 36px rgba(0,0,0,.2)}
+.search-form:focus-within{border-color:var(--red)}
+.search-field{height:46px;padding:0 18px;border:0;border-radius:0;background:none}
+.search-field:focus-within{border-color:transparent}
+.search-field+.search-field{border-left:1px solid var(--line)}
+.search-form .btn{min-height:46px;padding:0 32px}
+.search-hint{justify-content:center;text-align:center}
+.quick-row{justify-content:center}
+.jobs-quick-chip{padding:6px 15px;background:var(--card);color:var(--dim);transition:.2s}
+.jobs-quick-chip:hover{color:var(--text)}
+.jobs-quick-chip.is-active{color:#fff}
+.tile,.form-tile,.jobs-filter-sidebar,.toc,.contact-card,.jobs-card,.jobs-state,.interview-card,.interview-state,.interview-empty,.interview-note,.interview-bottom{border-radius:14px;box-shadow:var(--shadow)}
+.jobs-layout{grid-template-columns:250px minmax(0,1fr);gap:24px}
+.jobs-filter-sidebar{top:88px;padding:20px}
+.jobs-card{grid-template-columns:52px minmax(0,1fr);padding:20px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.jobs-card:hover{border-color:var(--red);transform:translateY(-2px);box-shadow:0 10px 28px var(--glow)}
+.jobs-card:hover .jobs-card-title{color:var(--red)}
+.jobs-company-mark{width:52px;height:52px;border-radius:12px;font-size:18px;color:var(--red)}
+.jobs-card-title{font-size:16.5px}
+.jobs-meta-item,.jobs-tag,.pill,.interview-topic,.interview-meta>span{padding:3px 10px;border-radius:999px}
+.jobs-sort-select,.jobs-filter-select{border-radius:999px;padding:0 12px}
+.jobs-filter-select{border-radius:10px}
+.jobs-active-chip{border-radius:999px}
+.tile.red,.interview-bottom{background:linear-gradient(145deg,var(--red),var(--red-deep))}
+.tile.red .btn,.interview-bottom .btn{background:#fff;border-color:#fff;color:#000}
+.field input:not([type=checkbox]),.field select,.field textarea{border-radius:12px}
+footer{margin-top:88px}
+.foot-links{padding-top:32px;gap:10px 24px}
+.legal{padding:18px 0 92px}
+@media(max-width:900px){.jobs-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+  .bar{gap:10px}
+  .nav{top:68px;left:-20px;right:-20px;padding:8px 20px 16px}
+  .nav a{padding:12px 0;border-radius:0;background:none!important}
+  .nav a[aria-current="page"]{color:var(--red)}
+  .hero{padding:40px 0 30px}
+  .search-form{grid-template-columns:minmax(0,1fr);border-radius:18px}
+  .search-field+.search-field{border-left:0;border-top:1px solid var(--line)}
+  .search-form .btn{margin-top:6px}
+  .jobs-card{grid-template-columns:minmax(0,1fr)}
+  .jobs-company-mark{display:none}
+}
 </style>
 <link rel="stylesheet" href="chatbot.css">
   <script type="application/ld+json" id="jobs-structured-data">
@@ -313,7 +377,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);background:var(--card);f
 </header>
 <main id="main">
 <section class="hero" id="top">
-  <div class="wrap"><h1>Find work in AI.</h1><p>Explore AI careers, LLM evaluation projects, annotation work, AI training, and specialist opportunities from across the AI ecosystem.</p></div>
+  <div class="wrap"><span class="eyebrow">Curated AI careers</span><h1>Find work in <em>AI</em>.</h1><p>Explore AI careers, LLM evaluation projects, annotation work, AI training, and specialist opportunities from across the AI ecosystem.</p></div>
 </section>
 <section class="section tight wrap">
   <div class="search-panel">
