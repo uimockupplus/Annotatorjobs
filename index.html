@@ -24,229 +24,187 @@
 <link rel="icon" type="image/png" href="/assets/evalloop-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="chatbot.css">
 <style>
-:root{--page:#050505;--text:#f5f5f5;--dim:#9a9a9a;--line:rgba(255,255,255,.1);--glass:rgba(255,255,255,.045);--glass2:rgba(255,255,255,.08);--red:#ff2d2d;--red-deep:#d71515;--solid:#0d0d0d;--head:Poppins,Inter,system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
-:root[data-theme="light"]{--page:#f6f6f6;--text:#0a0a0a;--dim:#666;--line:rgba(0,0,0,.1);--glass:rgba(255,255,255,.6);--glass2:rgba(255,255,255,.9);--red:#d71515;--solid:#fff}
+:root{--bg:#050505;--glass:rgba(255,255,255,.05);--glass-hi:rgba(255,255,255,.09);--line:rgba(255,255,255,.12);--text:#fff;--dim:#9c9c9c;--red:#ff2d2d;--red-deep:#d71515;--grid:rgba(255,255,255,.045);--tile2:rgba(255,255,255,.08);--dlg:rgba(16,16,16,.86);--card:var(--glass);--page:var(--bg);
+  --head:Poppins,Inter,system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--blur:saturate(150%) blur(18px)}
+:root[data-theme="light"]{--bg:#f3f3f3;--glass:rgba(255,255,255,.62);--glass-hi:rgba(255,255,255,.92);--line:rgba(0,0,0,.1);--text:#0a0a0a;--dim:#5d5d5d;--grid:rgba(0,0,0,.05);--tile2:rgba(0,0,0,.05);--dlg:rgba(255,255,255,.9);--red:#d71515}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{margin:0;background:var(--page);color:var(--text);font:400 15px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{position:relative;margin:0;background:var(--bg);color:var(--text);font:400 15px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:absolute;inset:0 0 auto;height:900px;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 80% at 50% 0,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 80% at 50% 0,#000 20%,transparent 75%)}
+body::after{content:"";position:absolute;top:-220px;right:-180px;width:680px;height:680px;border-radius:50%;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,45,45,.26),transparent 66%)}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 h1,h2,h3,p{margin:0}
-h1,h2,h3{font-family:var(--head);font-weight:500;line-height:1.1;letter-spacing:-.03em}
+h1,h2,h3{font-family:var(--head);font-weight:500;line-height:1.15;letter-spacing:-.02em}
+h1{font-size:clamp(2.3rem,5.4vw,4.2rem);line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(1.5rem,2.8vw,2.1rem)}
+h3{font-size:1rem}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
-::selection{background:var(--red-deep);color:#fff}
-.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+.dim{color:var(--dim)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip-link{position:fixed;left:16px;top:-90px;z-index:200;background:var(--red-deep);color:#fff;padding:10px 16px;border-radius:8px}
+.skip-link{position:fixed;left:16px;top:-90px;z-index:200;background:var(--red-deep);color:#fff;padding:10px 16px;border-radius:99px}
 .skip-link:focus{top:12px}
-.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 22px;border:1px solid var(--line);border-radius:999px;background:none;font:500 13.5px var(--head);white-space:nowrap;transition:.25s}
-.btn:hover{border-color:var(--text)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 20px;border:1px solid var(--line);border-radius:99px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);font:500 13.5px var(--head);white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{border-color:var(--text);background:var(--glass-hi)}
 .btn-red,.btn-red:hover{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
-.btn-red:hover{background:#b90f0f}
+.btn-red:hover{background:var(--red);border-color:var(--red)}
+.card{border:1px solid var(--line);border-radius:22px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
 
-/* ambient background */
-.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.bg i{position:absolute;border-radius:50%;background:var(--red);filter:blur(120px)}
-.bg i:nth-child(1){width:560px;height:560px;left:50%;top:-260px;margin-left:-280px;opacity:.2}
-.bg i:nth-child(2){width:420px;height:420px;right:-160px;top:52%;opacity:.1}
-.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/72px 72px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/72px 72px;-webkit-mask:linear-gradient(#000,transparent 70%);mask:linear-gradient(#000,transparent 70%);opacity:.5}
-
-/* header (original logo) */
-.dock{position:sticky;top:14px;z-index:100;margin-top:14px}
-.bar{position:relative;display:flex;align-items:center;gap:8px;height:60px;padding:0 10px 0 22px;border-radius:999px}
-.brand{display:flex;align-items:center;gap:11px;margin-right:auto;font:600 17px var(--head);letter-spacing:-.01em;white-space:nowrap}
+/* nav */
+.dock{position:sticky;top:12px;z-index:100;margin-top:12px}
+.bar{position:relative;display:flex;align-items:center;gap:20px;height:60px;padding:0 10px 0 20px;border:1px solid var(--line);border-radius:99px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font:500 16px var(--head);white-space:nowrap}
 .brand i{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle,var(--red) 0 4px,transparent 5px),#000;border:1px solid #444;animation:blink 2s steps(2,jump-none) infinite}
 @keyframes blink{to{opacity:.35}}
-.nav{display:flex;gap:4px;margin-right:10px;font-size:14px;color:var(--dim)}
-.nav a{padding:8px 15px;border-radius:999px;transition:.2s}
-.nav a:hover{color:var(--text);background:var(--glass2)}
-.round{display:grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid var(--line);border-radius:50%;background:none;transition:.2s}
+.nav{display:flex;gap:28px;font-size:14px;color:var(--dim)}
+.nav a:hover{color:var(--text)}
+.round{display:grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid var(--line);border-radius:50%;background:none}
 .round:hover{border-color:var(--text)}
 .theme-icon{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
 .menu-toggle{display:none}
 .menu-toggle span{width:16px;height:10px;border-block:2px solid currentColor}
 
 /* hero */
-.hero{position:relative;padding:96px 0 80px;text-align:center}
-.rings{position:absolute;left:50%;top:50%;width:min(1000px,150vw);aspect-ratio:1;margin:calc(min(1000px,150vw)/-2) 0 0 calc(min(1000px,150vw)/-2);color:var(--dim);opacity:.28;pointer-events:none;animation:spin 140s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.hero .wrap{position:relative}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;margin-bottom:26px;padding:7px 16px;border-radius:999px;font:500 12.5px var(--head);color:var(--dim)}
-.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
-h1{font-size:clamp(2.7rem,7.4vw,5.4rem);letter-spacing:-.045em;text-wrap:balance}
-h1 em{font-style:normal;color:var(--red)}
-.lead{max-width:560px;margin:24px auto 0;font-size:17px;color:var(--dim)}
-.sbar{display:grid;grid-template-columns:1.3fr 1fr auto;max-width:820px;margin:40px auto 0;padding:7px;border-radius:999px;text-align:left;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);transition:.25s}
-.sbar:focus-within{border-color:var(--red)}
-.fld{display:flex;align-items:center;gap:10px;padding:0 20px;min-width:0}
-.fld+.fld{border-left:1px solid var(--line)}
-.fld svg{flex:none;width:17px;height:17px;stroke:var(--dim);fill:none;stroke-width:2}
-.fld input{flex:1;min-width:0;height:50px;border:0;outline:0;background:none;font-size:14.5px}
-.sbar .btn{min-height:50px;padding:0 34px}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
-.chip{padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--glass);font-size:13px;color:var(--dim);transition:.25s}
-.chip:hover{border-color:var(--red);color:var(--text)}
+.hero{position:relative;text-align:center;padding:84px 0 44px}
+.hero::before,.hero::after{content:"";position:absolute;left:50%;border:1px solid var(--line);border-radius:50%;transform:translateX(-50%);z-index:-1;pointer-events:none}
+.hero::before{top:-420px;width:980px;height:980px}
+.hero::after{top:-250px;width:640px;height:640px;border-color:rgba(255,45,45,.28)}
+.pill{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);font-size:13px;color:var(--dim)}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
+.hero h1{max-width:760px;margin-inline:auto}
+.hero p.lead{max-width:560px;margin:18px auto 0;font-size:17px;color:var(--dim)}
+.finder{display:flex;gap:8px;max-width:640px;margin:34px auto 0;padding:7px;border-radius:99px;box-shadow:0 20px 60px -20px rgba(0,0,0,.6)}
+.finder input{flex:1;min-width:0;border:0;outline:0;background:none;padding:0 20px;font-size:15px}
+.finder:focus-within{border-color:var(--red)}
+.finder .btn{min-height:46px;padding:0 30px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.chip{padding:6px 15px;border:1px solid var(--line);border-radius:99px;background:var(--glass);font-size:13px;transition:border-color .2s}
+.chip:hover{border-color:var(--text)}
 .chip[aria-pressed="true"]{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
-.float{position:absolute;display:flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;font:500 12.5px var(--head);animation:bob 7s ease-in-out infinite}
-.float::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
-.f1{left:4%;top:24%}.f2{right:5%;top:18%;animation-delay:-2s}.f3{left:9%;bottom:12%;animation-delay:-4s}.f4{right:8%;bottom:20%;animation-delay:-1s}
-@keyframes bob{50%{transform:translateY(-12px)}}
-
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:10px;border-radius:24px;text-align:center}
-.stats div{padding:20px 10px}
-.stats div+div{border-left:1px solid var(--line)}
-.stats b{display:block;font:500 clamp(1.8rem,3.4vw,2.6rem)/1.1 var(--head);letter-spacing:-.03em}
-.stats span{font-size:13px;color:var(--dim)}
 
 /* sections */
-.section{margin-top:120px}
-.head{max-width:640px;margin-bottom:40px}
-.head small{display:block;margin-bottom:14px;font:500 12px var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
-.head h2{font-size:clamp(1.9rem,4vw,2.9rem)}
-.head p{margin-top:14px;color:var(--dim)}
-.head.row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;max-width:none}
+.section{margin-top:96px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:10px 24px;flex-wrap:wrap;margin-bottom:22px}
+.head p,.head a{max-width:460px;font-size:14px;color:var(--dim)}
+.head a:hover{color:var(--red)}
 
-/* bento */
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:170px;gap:14px}
-.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:24px;border-radius:24px;text-align:left;overflow:hidden;transition:.3s}
-.tile:hover{border-color:var(--red);transform:translateY(-3px)}
-.tile.big{grid-column:span 2;grid-row:span 2;padding:32px}
-.tile .n{position:absolute;left:24px;top:22px;font:500 12px var(--head);letter-spacing:.1em;color:var(--dim)}
-.tile em{position:absolute;right:22px;top:18px;font-style:normal;font-size:18px;color:var(--dim);transition:.3s}
-.tile:hover em{color:var(--red);transform:translate(3px,-3px)}
-.tile b{font:500 17px var(--head);letter-spacing:-.02em}
-.tile.big b{font-size:2rem}
-.tile small{font-size:13px;color:var(--dim)}
-.tile::after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border:1px solid var(--line);border-radius:50%;transition:.4s}
-.tile:nth-child(3)::after{border-radius:0;transform:rotate(45deg)}
-.tile:nth-child(4)::after{border-radius:28px}
-.tile:hover::after{border-color:var(--red);transform:scale(1.15)}
-.tile:nth-child(3):hover::after{transform:rotate(45deg) scale(1.15)}
-.tile.big svg{position:absolute;right:-90px;bottom:-90px;width:380px;color:var(--dim);opacity:.5;fill:none;stroke:currentColor}
-.tile.big::after{display:none}
+.board{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start;margin-top:40px}
+aside{display:grid;gap:14px;position:sticky;top:96px}
+aside .card{padding:24px}
+aside p{margin:6px 0 16px;font-size:14px;color:var(--dim)}
+aside ul{margin:10px 0 0;padding:0;list-style:none}
+aside li a{display:block;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+aside li a:hover{color:var(--red)}
+aside .btn{width:100%}
+.resume{position:relative;overflow:hidden;border-color:rgba(255,45,45,.5)!important;background:linear-gradient(145deg,rgba(215,21,21,.92),rgba(90,6,6,.8))!important;color:#fff}
+.resume::before,.resume::after{content:"";position:absolute;border:1px solid rgba(255,255,255,.22);border-radius:50%}
+.resume::before{width:260px;height:260px;top:-120px;right:-90px}
+.resume::after{width:140px;height:140px;top:-50px;right:-20px}
+.resume h3,.resume p,.resume .btn{position:relative}
+.resume p{color:rgba(255,255,255,.85)}
+.resume .btn{background:#fff;border-color:#fff;color:#000}
+aside .resume p.small{margin:12px 0 0;font-size:12px;color:rgba(255,255,255,.75)}
+.op-list{display:grid;gap:10px}
+.op{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:18px;align-items:center;width:100%;padding:18px 20px;text-align:left;border-radius:20px;transition:border-color .2s,transform .2s,background .2s}
+.op:hover{border-color:var(--red);background:var(--glass-hi);transform:translateX(3px)}
+.avatar{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;border:1px solid var(--line);background:var(--tile2);font:500 17px var(--head)}
+.op>span:nth-child(2){display:grid;gap:2px;min-width:0}
+.op-title{font:500 15.5px/1.4 var(--head)}
+.op-company{font-size:13.5px;color:var(--dim)}
+.op-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.op-meta span,.op-tag{padding:2px 10px;border-radius:99px;background:var(--tile2);font-size:12px;color:var(--dim)}
+.op-open{padding:7px 16px;border:1px solid var(--line);border-radius:99px;font:500 13px var(--head)}
+.op:hover .op-open{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
+.skeleton{height:92px;animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}
+.empty-state{grid-column:1/-1;padding:32px;text-align:center;color:var(--dim)}
+.more{margin-top:14px;display:flex;width:100%}
 
-/* jobs */
-.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.job{display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:24px;text-align:left;cursor:pointer;transition:.3s}
-.job:hover{border-color:var(--red);transform:translateY(-3px)}
-.job-top{display:flex;align-items:center;gap:14px}
-.avatar{display:grid;place-items:center;width:46px;height:46px;flex:none;border:1px solid var(--line);border-radius:14px;background:var(--glass2);font:500 18px var(--head)}
-.job h3{font-size:16px;letter-spacing:-.015em;line-height:1.3}
-.co{font-size:13px;color:var(--dim)}
-.facts{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--dim)}
-.facts span{display:inline-flex;align-items:center;gap:6px}
-.facts svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
-.desc{flex:1;font-size:13.5px;color:var(--dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.op-tags{display:flex;flex-wrap:wrap;gap:6px}
-.op-tag,.op-meta span{padding:3px 11px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--dim)}
-.job-foot{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
-.job-foot .btn{min-height:36px;padding:0 18px}
-.skeleton{height:250px;border-radius:24px;animation:pulse 1.4s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.45}}
-.empty-state{grid-column:1/-1;padding:44px;border-radius:24px;text-align:center;color:var(--dim)}
-
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
-.steps li{position:relative;padding:34px 30px 32px;border-radius:24px;overflow:hidden}
-.steps .no{display:block;margin-bottom:34px;font:500 4.2rem/1 var(--head);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px var(--red)}
-.steps h3{font-size:1.3rem}
-.steps p{margin-top:10px;font-size:14px;color:var(--dim)}
-
-/* platforms */
+.filters{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:16px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px}
-.tab{padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:var(--glass);font-size:13px;color:var(--dim);transition:.25s}
-.tab:hover{color:var(--text);border-color:var(--text)}
-.tab.active{background:var(--text);border-color:var(--text);color:var(--page)}
+.tab{padding:7px 16px;border:1px solid var(--line);border-radius:99px;background:var(--glass);font-size:13px}
+.tab:hover{border-color:var(--text)}
+.tab.active{background:var(--text);border-color:var(--text);color:var(--bg)}
 .tab sup{margin-left:5px;vertical-align:baseline;opacity:.6}
-.plats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.plat{display:flex;flex-direction:column;gap:18px;padding:22px;border-radius:22px;transition:.3s}
-.plat:hover{border-color:var(--red);transform:translateY(-3px)}
-.plat-top{display:flex;align-items:center;gap:12px}
-.plat h3{font-size:15px;letter-spacing:-.01em}
-.plat small{display:block;font-size:12.5px;color:var(--dim)}
-.plat p{flex:1;font-size:13px;color:var(--dim)}
-.plat-go{display:flex;justify-content:space-between;align-items:center;font:500 13px var(--head)}
-.plat-go span{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:50%;transition:.3s}
-.plat:hover .plat-go span{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
-.mark{display:grid;place-items:center;width:44px;height:44px;flex:none;overflow:hidden;border-radius:14px;background:#fff;color:#000;font:500 16px var(--head)}
-.mark img{width:100%;height:100%;object-fit:contain;padding:7px}
+.search{width:260px;max-width:100%}
+.search input{width:100%;height:38px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);font-size:13.5px;outline:0}
+.search input:focus{border-color:var(--text)}
+.rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.row{display:flex;flex-direction:column;gap:14px;padding:20px;transition:border-color .2s}
+.row:hover{border-color:var(--red)}
+.who{display:flex;align-items:center;gap:12px}
+.who small{display:block;font-size:12.5px;color:var(--dim)}
+.row p{flex:1;font-size:13.5px;color:var(--dim)}
+.row .btn:hover{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
+.mark{display:grid;place-items:center;width:44px;height:44px;flex:none;overflow:hidden;border:1px solid var(--line);border-radius:50%;background:#fff;color:#000;font:500 17px var(--head)}
+.mark img{width:100%;height:100%;object-fit:contain;padding:8px}
 
-/* cta */
-.cta{position:relative;padding:72px 40px;border-radius:32px;text-align:center;overflow:hidden}
-.cta::before,.cta::after{content:"";position:absolute;border:1px solid var(--line);border-radius:50%}
-.cta::before{width:520px;height:520px;left:-200px;top:-220px}
-.cta::after{width:380px;height:380px;right:-120px;bottom:-190px;border-color:var(--red)}
-.cta>*{position:relative}
-.cta h2{font-size:clamp(2rem,4.6vw,3.3rem);max-width:640px;margin:0 auto}
-.cta p{max-width:460px;margin:16px auto 0;color:var(--dim)}
-.cta .act{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:32px}
-.cta .btn{min-height:48px;padding:0 30px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.steps li{position:relative;padding:28px}
+.steps b{display:grid;place-items:center;width:38px;height:38px;margin-bottom:22px;border:1px solid var(--red);border-radius:50%;color:var(--red);font:500 14px var(--head)}
+.steps p{margin-top:6px;font-size:14px;color:var(--dim)}
 
-/* footer */
-footer{margin-top:120px;border-top:1px solid var(--line);font-size:13.5px;color:var(--dim)}
-.fgrid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:32px;padding:56px 0 40px}
-footer h4{margin:0 0 14px;font:500 12px var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--text)}
-footer ul{display:grid;gap:9px;margin:0;padding:0;list-style:none}
-footer a:hover{color:var(--red)}
-.fgrid p{max-width:300px;margin-top:14px}
-.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:20px 0 96px;border-top:1px solid var(--line)}
-
-/* dialog */
-dialog{width:min(580px,100% - 24px);max-height:calc(100% - 48px);padding:0;border:1px solid var(--line);border-radius:24px;background:var(--solid);color:var(--text)}
-dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(6px)}
-.sheet{display:grid;gap:18px;padding:30px}
-.sheet h3{font-size:1.6rem}
+dialog{width:min(560px,100% - 24px);max-height:calc(100% - 48px);padding:0;border:1px solid var(--line);border-radius:26px;background:var(--dlg);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--text)}
+dialog::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sheet{display:grid;gap:16px;padding:28px}
+.sheet h3{font-size:1.4rem}
 .sheet p{white-space:pre-line;color:var(--dim)}
 .sheet-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.op-company{font-size:13.5px;color:var(--dim)}
-.op-meta{display:flex;flex-wrap:wrap;gap:6px}
-.op-action{display:flex;flex-wrap:wrap;gap:8px}
-.op-highlight{padding:4px 0 4px 16px;border-left:2px solid var(--red);font-size:14px}
+.sheet .op-meta{margin:0}
+.op-tags,.op-action{display:flex;flex-wrap:wrap;gap:8px}
+.op-highlight{padding-left:14px;border-left:2px solid var(--red);font-size:14px}
 .close{font-size:20px}
 
-@media(max-width:1000px){
-  .float{display:none}
-  .jobs,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .plats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .fgrid{grid-template-columns:1fr 1fr}
+footer{margin-top:112px;border-top:1px solid var(--line);background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);font-size:13.5px;color:var(--dim)}
+.foot{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px;padding:48px 0 32px}
+.foot h3{margin-bottom:12px;font-size:13.5px;color:var(--text)}
+.foot a{display:block;padding:4px 0}
+.foot a:hover,.legal a:hover{color:var(--red)}
+.foot .brand{color:var(--text);margin-bottom:12px}
+.foot p{max-width:280px}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:18px 0 92px;border-top:1px solid var(--line)}
+
+@media(max-width:980px){
+  .hero{padding:60px 0 36px}
+  .board{grid-template-columns:minmax(0,1fr)}
+  aside{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .resume{grid-column:1/-1}
+  .rows{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .foot{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:700px){
   .dock .bar>.btn{display:none}
+  .bar{gap:10px}
   .menu-toggle{display:grid}
-  .nav{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;margin:0;padding:10px 22px 16px;border:1px solid var(--line);border-radius:24px;background:var(--solid)}
+  .nav{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;gap:0;padding:8px 20px 14px;border:1px solid var(--line);border-radius:22px;background:var(--dlg);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
   .nav.is-open{display:flex}
-  .nav a{padding:12px 0;color:var(--text);border-radius:0}
-  .hero{padding:64px 0 56px}
-  .sbar{grid-template-columns:minmax(0,1fr);border-radius:26px}
-  .fld+.fld{border-left:0;border-top:1px solid var(--line)}
-  .sbar .btn{margin-top:6px}
-  .section{margin-top:84px}
-  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}
-  .tile.big{grid-row:span 1;grid-column:span 2}
-  .tile.big b{font-size:1.6rem}
-  .jobs,.steps,.plats{grid-template-columns:minmax(0,1fr)}
-  .stats b{font-size:1.6rem}
-  .cta{padding:52px 22px}
-  .fgrid{grid-template-columns:1fr}
+  .nav a{padding:11px 0;color:var(--text)}
+  .section{margin-top:80px}
+  .rows,aside{grid-template-columns:minmax(0,1fr)}
+  .hero::before{width:700px;height:700px}
+  .search{width:100%}
+  .op{grid-template-columns:46px minmax(0,1fr);align-items:start;gap:12px;padding:14px}
+  .avatar{width:46px;height:46px;border-radius:14px}
+  .op-open{display:none}
+  .finder .btn{padding:0 20px}
 }
-.rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}.rv{opacity:1;transform:none}}
-
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><i></i><i></i></div>
 <a class="skip-link" href="#top">Skip to content</a>
 <header class="dock">
-  <div class="wrap bar glass">
+  <div class="wrap bar">
     <a class="brand" href="#top"><i aria-hidden="true"></i>EvalLoop Jobs</a>
     <nav class="nav" id="primary-nav" aria-label="Primary navigation">
       <a href="opportunities.html">Opportunities</a><a href="about.html">About</a><a href="interview-prep.html">Interview Prep</a>
@@ -258,98 +216,80 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(6px)}
 </header>
 
 <main id="top">
-<section class="hero">
-  <svg class="rings" viewBox="0 0 800 800" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="400" cy="400" r="130"/><circle cx="400" cy="400" r="210" stroke-dasharray="3 9"/><circle cx="400" cy="400" r="300"/><circle cx="400" cy="400" r="390" stroke-dasharray="3 9"/></g><g fill="#ff2d2d"><circle cx="400" cy="190" r="6"/><circle cx="612" cy="188" r="5"/><circle cx="124" cy="124" r="5"/></g></svg>
-  <span class="float f1 glass" aria-hidden="true">LLM Evaluation</span>
-  <span class="float f2 glass" aria-hidden="true">AI Engineer</span>
-  <span class="float f3 glass" aria-hidden="true">Data Annotation</span>
-  <span class="float f4 glass" aria-hidden="true">Remote</span>
-  <div class="wrap">
-    <span class="eyebrow glass">Curated AI careers</span>
-    <h1>Find your next<br><em>AI job</em></h1>
-    <p class="lead">Engineering, research, machine learning, generative AI, data annotation and AI training roles, all in one place.</p>
-    <form class="sbar glass" id="finder" role="search">
-      <label class="fld"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="job-search" type="search" aria-label="Skills, title or company" placeholder="Skills, title or company"></label>
-      <label class="fld"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><input id="loc-search" type="search" aria-label="Location" placeholder="City or Remote"></label>
-      <button class="btn btn-red" type="submit">Search jobs</button>
-    </form>
-    <div class="chips" role="group" aria-label="Popular searches">
-      <button type="button" class="chip" aria-pressed="false">Engineer</button>
-      <button type="button" class="chip" aria-pressed="false" data-q="Annotat">Annotation</button>
-      <button type="button" class="chip" aria-pressed="false">Trainer</button>
-      <button type="button" class="chip" aria-pressed="false">Intern</button>
-      <button type="button" class="chip" aria-pressed="false">Remote</button>
+<section class="wrap hero">
+  <span class="pill">Curated AI jobs, updated regularly</span>
+  <h1>Find your next AI job</h1>
+  <p class="lead">Engineering, research, machine learning, generative AI, data annotation and AI training roles, gathered in one place.</p>
+  <form class="finder card" id="finder" role="search">
+    <input id="job-search" type="search" aria-label="Search jobs" placeholder="Search by title, company or city">
+    <button class="btn btn-red" type="submit">Search</button>
+  </form>
+  <div class="chips" role="group" aria-label="Popular searches">
+    <button type="button" class="chip" aria-pressed="false">Engineer</button>
+    <button type="button" class="chip" aria-pressed="false" data-q="Annotat">Annotation</button>
+    <button type="button" class="chip" aria-pressed="false">Trainer</button>
+    <button type="button" class="chip" aria-pressed="false">Intern</button>
+    <button type="button" class="chip" aria-pressed="false">Remote</button>
+  </div>
+</section>
+
+<div class="wrap board">
+  <section id="opportunities">
+    <div class="head"><h2>Latest jobs</h2><p id="job-count" role="status"></p></div>
+    <div class="op-list" id="opList"></div>
+    <a class="btn more" href="opportunities.html">View all jobs</a>
+  </section>
+  <aside>
+    <div class="card resume" id="resume-intake">
+      <h3>Send your resume</h3><p>Tell us your skills and the AI work you want.</p>
+      <a class="btn" href="join-network.html">Join the network</a>
+      <p class="small">A profile does not guarantee a job, interview, project or paid work.</p>
     </div>
-  </div>
-</section>
-
-<section class="wrap">
-  <div class="stats glass" aria-label="Site highlights">
-    <div><b id="st-jobs">–</b><span>Live jobs</span></div>
-    <div><b id="st-plat">11+</b><span>Hiring platforms</span></div>
-    <div><b>Free</b><span>For every candidate</span></div>
-  </div>
-</section>
-
-<section class="section wrap" id="categories">
-  <div class="head"><small>Explore</small><h2>Browse by role</h2><p>Pick a path and see matching jobs instantly.</p></div>
-  <div class="bento">
-    <button class="tile big glass" type="button" data-q="Engineer"><svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="60"/><circle cx="200" cy="200" r="110"/><circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="198"/></svg><span class="n">01</span><em>↗</em><b>AI Engineering</b><small>Build, ship and scale models</small></button>
-    <button class="tile glass" type="button" data-q="Annotat"><span class="n">02</span><em>↗</em><b>Data Annotation</b><small>Label and review data</small></button>
-    <button class="tile glass" type="button" data-q="Trainer"><span class="n">03</span><em>↗</em><b>AI Training</b><small>Teach and evaluate LLMs</small></button>
-    <button class="tile glass" type="button" data-q="Intern"><span class="n">04</span><em>↗</em><b>Internships</b><small>Start your AI career</small></button>
-    <button class="tile glass" type="button" data-q="Remote"><span class="n">05</span><em>↗</em><b>Remote</b><small>Work from anywhere</small></button>
-  </div>
-</section>
-
-<section class="section wrap" id="jobs">
-  <div class="head row">
-    <div><small>Latest</small><h2>Fresh opportunities</h2><p id="job-count" role="status">Loading the latest roles…</p></div>
-    <a class="btn" href="opportunities.html">View all jobs →</a>
-  </div>
-  <div class="jobs" id="jobList"></div>
-</section>
+    <div class="card" id="interview-prep">
+      <h3>Interview prep</h3>
+      <ul><li><a href="interview-prep.html#ai-llm-evaluation">AI &amp; LLM evaluation</a></li><li><a href="interview-prep.html#data-annotation">Data annotation &amp; AI training</a></li><li><a href="interview-prep.html#interview-questions">Interview questions &amp; answers</a></li></ul>
+    </div>
+    <div class="card" id="submit-opportunity">
+      <h3>Know a good opportunity?</h3><p>Share it with the community.</p>
+      <a class="btn" href="submit-opportunity.html">Submit an opportunity</a>
+    </div>
+  </aside>
+</div>
 <dialog id="sheet" aria-label="Opportunity details"><div class="sheet"></div></dialog>
 
-<section class="section wrap" id="how">
-  <div class="head"><small>Process</small><h2>How it works</h2><p>Three simple steps from browsing to your first project.</p></div>
-  <ol class="steps">
-    <li class="glass"><span class="no">01</span><h3>Browse</h3><p>Find work that fits your strengths, interests and availability.</p></li>
-    <li class="glass"><span class="no">02</span><h3>Apply</h3><p>Follow the link, complete the platform’s application and read its requirements.</p></li>
-    <li class="glass"><span class="no">03</span><h3>Show up well</h3><p>Keep your profile clear and treat every task as a portfolio signal.</p></li>
-  </ol>
-</section>
-
 <section class="section wrap" id="directory">
-  <div class="head row">
-    <div><small>Platforms</small><h2>Where AI teams hire</h2><p>Apply goes directly to each platform’s referral application. Check its current terms.</p></div>
+  <div class="head"><h2>AI job platforms</h2><p>Apply goes directly to each platform’s referral application. Check its current terms.</p></div>
+  <div class="filters">
     <div class="tabs" role="group" aria-label="Filter referral platforms">
       <button type="button" class="tab active" aria-pressed="true" data-filter="All">All</button>
       <button type="button" class="tab" aria-pressed="false" data-filter="AI training">AI training</button>
       <button type="button" class="tab" aria-pressed="false" data-filter="Expert work">Expert work</button>
       <button type="button" class="tab" aria-pressed="false" data-filter="Voice & data">Voice &amp; data</button>
     </div>
+    <label class="search"><input id="search" type="search" aria-label="Search referral platforms" placeholder="Search platforms"></label>
   </div>
   <p class="sr-only" id="cards-hint" role="status"></p>
-  <div class="plats" id="cards"></div>
+  <div class="rows" id="cards"></div>
 </section>
 
-<section class="section wrap">
-  <div class="cta glass">
-    <h2>Start your AI career today</h2>
-    <p>Share your skills and the work you want. A profile does not guarantee a job, interview or paid work.</p>
-    <div class="act"><a class="btn btn-red" href="join-network.html">Join the network</a><a class="btn" href="submit-opportunity.html">Submit an opportunity</a></div>
-  </div>
+<section class="section wrap" id="how">
+  <div class="head"><h2>How it works</h2></div>
+  <ol class="steps">
+    <li class="card"><b>1</b><h3>Browse</h3><p>Find work that fits your strengths, interests and availability.</p></li>
+    <li class="card"><b>2</b><h3>Apply</h3><p>Follow the link, complete the platform’s application and read its requirements.</p></li>
+    <li class="card"><b>3</b><h3>Show up well</h3><p>Keep your profile clear and treat every task as a portfolio signal.</p></li>
+  </ol>
 </section>
+
 </main>
 
 <footer>
   <div class="wrap">
-    <div class="fgrid">
-      <div><a class="brand" href="#top"><i aria-hidden="true"></i>EvalLoop Jobs</a><p>A curated platform for AI engineering, research, ML, generative AI and AI training jobs.</p></div>
-      <div><h4>Explore</h4><ul><li><a href="opportunities.html">Opportunities</a></li><li><a href="interview-prep.html">Interview Prep</a></li><li><a href="#directory">Platforms</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="submit-opportunity.html">Submit opportunity</a></li><li><a href="join-network.html">Join network</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-      <div><h4>Legal</h4><ul><li><a href="disclaimer.html">Disclaimer</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="https://www.linkedin.com/company/evalloopjobs/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li></ul></div>
+    <div class="foot">
+      <div><a class="brand" href="#top"><i aria-hidden="true"></i>EvalLoop Jobs</a><p>A curated place to find AI engineering, research, machine learning and AI training work.</p></div>
+      <nav aria-label="Footer"><h3>Explore</h3><a href="opportunities.html">Opportunities</a><a href="interview-prep.html">Interview Prep</a><a href="submit-opportunity.html">Submit opportunity</a><a href="join-network.html">Join network</a></nav>
+      <nav aria-label="Legal"><h3>Company</h3><a href="about.html">About</a><a href="disclaimer.html">Disclaimer</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
+      <div id="contact"><h3>Stay in touch</h3><a href="contact.html">Contact</a><a href="mailto:evalloopjobs@gmail.com?subject=AI%20Training%20Jobs%20update">Email us</a><a href="https://www.linkedin.com/company/evalloopjobs/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
     </div>
     <div class="legal"><span>EvalLoop Jobs. Powered by alphex ai.</span><a href="#top">Back to top</a></div>
   </div>
@@ -466,114 +406,162 @@ const platformLogos = {
   'AfterQuery Experts':'assets/afterquery.png','Silencio Voice AI':'assets/silencio.png','Trainplex':'assets/trainplex.png',
   'Ethos':'assets/ethos.png','Rex Zone':'assets/rexzone.png','Atlas Capture':'assets/atlas.png','Terac':'assets/terac.png'
 };
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const cards = $('#cards'), search = $('#search'), tabs = $$('.tab');
+let filter = 'All';
+const markHTML = r => {
+  const logo = platformLogos[r[0]];
+  return `<span class="mark" data-letter="${r[0][0]}">${logo ? `<img src="${logo}" alt="" onerror="this.parentElement.textContent=this.parentElement.dataset.letter">` : r[0][0]}</span>`;
+};
+function render(){
+  const q = search.value.toLowerCase().trim();
+  const list = referrals.filter(r => (filter === 'All' || r[2] === filter) && (!q || r.slice(0,4).join(' ').toLowerCase().includes(q)));
+  cards.innerHTML = list.map(r => `
+    <div class="row card">
+      <div class="who">${markHTML(r)}<div><h3>${r[0]}</h3><small>${r[2]}</small></div></div>
+      <p>${r[1]}</p>
+      <a class="btn" href="${r[4]}" target="_blank" rel="noopener noreferrer" aria-label="Apply to ${r[0]} (opens in a new tab)">Apply</a>
+    </div>`).join('') || '<p class="empty-state">No platforms match that search. Try another word or choose All.</p>';
+  $('#cards-hint').textContent = list.length + ' platforms shown';
+}
+tabs.forEach(t => {
+  t.insertAdjacentHTML('beforeend', `<sup>${referrals.filter(r => t.dataset.filter === 'All' || r[2] === t.dataset.filter).length}</sup>`);
+  t.addEventListener('click', () => {
+    tabs.forEach(x => { x.classList.toggle('active', x === t); x.setAttribute('aria-pressed', x === t); });
+    filter = t.dataset.filter; render();
+  });
+});
+search.addEventListener('input', render);
+render();
 
+$('#theme-toggle').addEventListener('click', () => {
+  const root = document.documentElement, next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  root.dataset.theme = next; root.style.colorScheme = next;
+  try { localStorage.setItem('evalloop-theme', next); } catch {}
+});
+const menu = $('#menu-toggle'), nav = $('#primary-nav');
+function setMenu(open){
+  nav.classList.toggle('is-open', open); menu.setAttribute('aria-expanded', open);
+  menu.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+}
+menu.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+document.addEventListener('click', e => { if (!menu.contains(e.target) && !nav.contains(e.target)) setMenu(false); });
+nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+</script>
+<script>
 (() => {
-  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const URL_ = 'https://raw.githubusercontent.com/uimockupplus/Annotatorjobs/main/opportunities.json';
-  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-  const safeURL = v => { try { const u = new URL(String(v || '').trim()); return ['https:','http:'].includes(u.protocol) ? u.href : '' } catch { return '' } };
-  const safeEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || '').trim()) ? String(v).trim() : '';
-  const tagsOf = j => Array.isArray(j.tags) ? j.tags.map(String) : [];
-  const PIN = '<svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
-  const CLK = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-  const list = $('#jobList'), count = $('#job-count'), sheet = $('#sheet'), sbody = sheet.firstElementChild;
-  const q = $('#job-search'), l = $('#loc-search'), chips = $$('.chip');
+  const list = document.getElementById('opList'), sheet = document.getElementById('sheet'), body = sheet.firstElementChild;
+  const input = document.getElementById('job-search'), count = document.getElementById('job-count');
+  const chips = [...document.querySelectorAll('.chip')];
+  const OPPORTUNITIES_URL = 'https://raw.githubusercontent.com/uimockupplus/Annotatorjobs/main/opportunities.json';
+  function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[char]);
+  }
+  function safeWebURL(value) {
+    try {
+      const url = new URL(String(value || '').trim());
+      return ['https:', 'http:'].includes(url.protocol)
+        ? url.href
+        : '';
+    } catch {
+      return '';
+    }
+  }
+  function safeEmail(value) {
+    const email = String(value || '').trim();
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+      ? email
+      : '';
+  }
+  function safeWhatsApp(value) {
+    const raw = String(value || '').trim();
+    // Accept a full WhatsApp URL.
+    const webURL = safeWebURL(raw);
+    if (webURL && /^(https?:\/\/)?(www\.)?(wa\.me|api\.whatsapp\.com)\//i.test(raw)) {
+      return webURL;
+    }
+    // Or accept a phone number with an optional leading +.
+    const phone = raw.replace(/[\s().-]/g, '');
+    if (/^\+?\d{8,15}$/.test(phone)) {
+      return 'https://wa.me/' + phone.replace(/^\+/, '');
+    }
+    return '';
+  }
+  const message = text => `<p class="empty-state card">${text}</p>`;
   let jobs = [], shown = [], loaded = false;
 
-  function filtered() {
-    const a = q.value.toLowerCase().trim(), b = l.value.toLowerCase().trim();
-    return jobs.filter(j => {
-      if (a && ![j.title, j.company, j.location, j.duration, j.description, ...tagsOf(j)].join(' ').toLowerCase().includes(a)) return false;
-      if (b && !String(j.location || '').toLowerCase().includes(b)) return false;
-      return true;
-    });
-  }
-  function card(j, i) {
-    const co = String(j.company || 'AI Opportunity'), u = safeURL(j.link), tg = tagsOf(j).slice(0, 3);
-    return `<article class="job glass" data-i="${i}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="${esc(j.title || 'Job')} at ${esc(co)}">
-      <div class="job-top"><span class="avatar" aria-hidden="true">${esc(co.trim().charAt(0).toUpperCase())}</span><div><h3>${esc(j.title || 'Explore this opportunity')}</h3><div class="co">${esc(co)}</div></div></div>
-      <div class="facts"><span>${PIN}${esc(j.location || 'See listing')}</span>${j.duration ? `<span>${CLK}${esc(j.duration)}</span>` : ''}</div>
-      ${j.description ? `<p class="desc">${esc(j.description)}</p>` : '<p class="desc"></p>'}
-      ${tg.length ? `<div class="op-tags">${tg.map(t => `<span class="op-tag">${esc(t)}</span>`).join('')}</div>` : ''}
-      <div class="job-foot"><span>View details</span>${u ? `<a class="btn btn-red" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Apply</a>` : ''}</div></article>`;
-  }
   function render() {
     if (!loaded) return;
-    const r = filtered(), v = q.value.toLowerCase().trim();
-    shown = r.slice(0, 6);
-    chips.forEach(c => c.setAttribute('aria-pressed', (c.dataset.q || c.textContent).toLowerCase() === v));
-    count.textContent = r.length ? `Showing ${shown.length} of ${r.length} matching job${r.length === 1 ? '' : 's'}.` : 'No matches yet.';
-    list.innerHTML = shown.map(card).join('') || '<p class="empty-state glass">No jobs match that search. Try another keyword or browse all opportunities.</p>';
+    const q = input.value.toLowerCase().trim();
+    const found = jobs.filter(j => !q || [j.title, j.company, j.location, j.duration, j.description, ...(Array.isArray(j.tags) ? j.tags : [])].join(' ').toLowerCase().includes(q));
+    shown = q ? found : found.slice(0, 10);
+    chips.forEach(c => c.setAttribute('aria-pressed', (c.dataset.q || c.textContent).toLowerCase() === q));
+    count.textContent = q ? `${found.length} of ${jobs.length} jobs match` : `Showing ${shown.length} of ${jobs.length} jobs`;
+    list.innerHTML = shown.map((job, i) => {
+      const company = String(job.company || 'AI Opportunity');
+      return `<button type="button" class="op card" data-i="${i}" aria-haspopup="dialog">
+        <span class="avatar" aria-hidden="true">${escapeHTML(company.trim().charAt(0).toUpperCase())}</span>
+        <span><span class="op-title">${escapeHTML(job.title || 'Explore this opportunity')}</span><span class="op-company">${escapeHTML(company)}</span>
+        <span class="op-meta"><span>${escapeHTML(job.location || 'See listing')}</span>${job.duration ? `<span>${escapeHTML(job.duration)}</span>` : ''}</span></span>
+        <span class="op-open">View</span></button>`;
+    }).join('') || message(jobs.length ? 'No jobs match that search. Try a shorter word.' : 'No opportunities are available right now. Please check back soon.');
   }
-  function details(j) {
-    const tags = tagsOf(j).map(t => `<span class="op-tag">${esc(t)}</span>`).join(''), u = safeURL(j.link), em = safeEmail(j.email);
-    const links = [u ? `<a class="btn btn-red" href="${esc(u)}" target="_blank" rel="noopener noreferrer">View opportunity</a>` : '', em ? `<a class="btn" href="mailto:${esc(em)}">Email</a>` : ''].join('');
-    return `<div class="sheet-top"><span class="op-company">${esc(j.company || 'AI Opportunity')}</span><form method="dialog"><button class="round close" aria-label="Close details">×</button></form></div>
-      <h3>${esc(j.title || 'Explore this opportunity')}</h3>
-      <div class="op-meta"><span>${esc(j.location || 'See listing')}</span>${j.duration ? `<span>${esc(j.duration)}</span>` : ''}</div>
-      ${j.description ? `<p>${esc(j.description)}</p>` : ''}${tags ? `<div class="op-tags">${tags}</div>` : ''}
-      ${j.highlight ? `<div class="op-highlight">${esc(j.highlight)}</div>` : ''}
+
+  function details(job) {
+    const tags = Array.isArray(job.tags) ? job.tags.map(t => `<span class="op-tag">${escapeHTML(t)}</span>`).join('') : '';
+    const jobURL = safeWebURL(job.link), email = safeEmail(job.email), whatsapp = safeWhatsApp(job.whatsapp);
+    const links = [
+      jobURL ? `<a class="btn btn-red" href="${escapeHTML(jobURL)}" target="_blank" rel="noopener noreferrer">View opportunity</a>` : '',
+      email ? `<a class="btn" href="mailto:${escapeHTML(email)}">Email</a>` : '',
+      whatsapp ? `<a class="btn" href="${escapeHTML(whatsapp)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ''
+    ].join('');
+    return `<div class="sheet-top"><span class="op-company">${escapeHTML(job.company || 'AI Opportunity')}</span><form method="dialog"><button class="round close" aria-label="Close details">×</button></form></div>
+      <h3>${escapeHTML(job.title || 'Explore this opportunity')}</h3>
+      <div class="op-meta"><span>${escapeHTML(job.location || 'See listing')}</span>${job.duration ? `<span>${escapeHTML(job.duration)}</span>` : ''}</div>
+      ${job.description ? `<p>${escapeHTML(job.description)}</p>` : ''}
+      ${tags ? `<div class="op-tags">${tags}</div>` : ''}
+      ${job.highlight ? `<div class="op-highlight">${escapeHTML(job.highlight)}</div>` : ''}
       <div class="op-action">${links || '<span>No contact links provided</span>'}</div>`;
   }
-  const open = i => { sbody.innerHTML = details(shown[i]); sheet.showModal(); };
-  list.addEventListener('click', e => { if (e.target.closest('a')) return; const c = e.target.closest('.job'); if (c) open(c.dataset.i); });
-  list.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('job')) { e.preventDefault(); open(e.target.dataset.i); } });
+
+  list.addEventListener('click', e => {
+    const card = e.target.closest('.op');
+    if (!card) return;
+    body.innerHTML = details(shown[card.dataset.i]);
+    sheet.showModal();
+  });
   sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
-  const go = () => $('#jobs').scrollIntoView({ behavior: 'smooth' });
-  [q, l].forEach(el => el.addEventListener('input', render));
-  $('#finder').addEventListener('submit', e => { e.preventDefault(); render(); go(); });
-  chips.forEach(c => c.addEventListener('click', () => { q.value = c.getAttribute('aria-pressed') === 'true' ? '' : (c.dataset.q || c.textContent); render(); if (q.value) go(); }));
-  $$('.tile').forEach(t => t.addEventListener('click', () => { q.value = t.dataset.q; render(); go(); }));
-  (async () => {
-    list.innerHTML = '<div class="skeleton glass"></div>'.repeat(3);
+  input.addEventListener('input', render);
+  chips.forEach(c => c.addEventListener('click', () => {
+    input.value = c.getAttribute('aria-pressed') === 'true' ? '' : (c.dataset.q || c.textContent);
+    render();
+  }));
+  document.getElementById('finder').addEventListener('submit', e => {
+    e.preventDefault(); render(); document.getElementById('opportunities').scrollIntoView();
+  });
+
+  async function load() {
+    list.innerHTML = '<div class="skeleton card"></div>'.repeat(3);
     try {
-      const res = await fetch(URL_, { cache: 'no-store' });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const d = await res.json();
+      const response = await fetch(OPPORTUNITIES_URL, {cache: 'no-store'});
+      if (!response.ok) throw new Error(`GitHub returned HTTP ${response.status}`);
+      const d = await response.json();
       jobs = Array.isArray(d) ? d : Array.isArray(d?.opportunities) ? d.opportunities : [];
-      loaded = true; $('#st-jobs').textContent = jobs.length; render();
-    } catch (err) {
-      console.error('EvalLoop Jobs: Could not load opportunities.', err);
-      count.textContent = '';
-      list.innerHTML = '<p class="empty-state glass">We couldn’t load opportunities right now. Please refresh or <a href="opportunities.html" style="color:var(--red)">open the full list</a>.</p>';
+      loaded = true; render();
+    } catch (error) {
+      console.error('EvalLoop Jobs: Could not load opportunities.', error);
+      list.innerHTML = message('We couldn’t load opportunities right now. Please refresh the page or try again later.');
     }
-  })();
-
-  /* platforms */
-  const cards = $('#cards'), tabs = $$('.tab');
-  let filter = 'All';
-  const mark = r => { const lg = platformLogos[r[0]]; return `<span class="mark" data-letter="${r[0][0]}">${lg ? `<img src="${lg}" alt="" onerror="this.parentElement.textContent=this.parentElement.dataset.letter">` : r[0][0]}</span>`; };
-  function renderPlats() {
-    const list = referrals.filter(r => filter === 'All' || r[2] === filter);
-    cards.innerHTML = list.map(r => `<a class="plat glass" href="${r[4]}" target="_blank" rel="noopener noreferrer" aria-label="Apply to ${r[0]} (opens in a new tab)">
-      <div class="plat-top">${mark(r)}<div><h3>${r[0]}</h3><small>${r[2]}</small></div></div><p>${r[1]}</p><div class="plat-go">Apply <span>↗</span></div></a>`).join('');
-    $('#cards-hint').textContent = list.length + ' platforms shown';
   }
-  tabs.forEach(t => {
-    t.insertAdjacentHTML('beforeend', `<sup>${referrals.filter(r => t.dataset.filter === 'All' || r[2] === t.dataset.filter).length}</sup>`);
-    t.addEventListener('click', () => { tabs.forEach(x => { x.classList.toggle('active', x === t); x.setAttribute('aria-pressed', x === t); }); filter = t.dataset.filter; renderPlats(); });
-  });
-  renderPlats();
-  $('#st-plat').textContent = referrals.length;
-
-  /* theme + menu */
-  $('#theme-toggle').addEventListener('click', () => {
-    const root = document.documentElement, next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next; root.style.colorScheme = next;
-    try { localStorage.setItem('evalloop-theme', next); } catch {}
-  });
-  const menu = $('#menu-toggle'), nav = $('#primary-nav');
-  const setMenu = o => { nav.classList.toggle('is-open', o); menu.setAttribute('aria-expanded', o); menu.setAttribute('aria-label', o ? 'Close navigation menu' : 'Open navigation menu'); };
-  menu.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
-  document.addEventListener('click', e => { if (!menu.contains(e.target) && !nav.contains(e.target)) setMenu(false); });
-  nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-
-  /* reveal on scroll */
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-    $$('.section .head, .bento, .steps li, .cta, .stats').forEach(el => { el.classList.add('rv'); io.observe(el); });
-  }
+  load();
 })();
 </script>
 <script src="chatbot.js"></script>
