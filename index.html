@@ -27,248 +27,208 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="chatbot.css">
 <style>
-:root{
-  --page:#000; --tile:#111; --tile2:#1b1b1b; --text:#f4f4f4; --dim:#9a9a9a; --line:#2a2a2a; --off:#262626; --red:#ff2d2d; --red-deep:#d71515;
-  --head:Poppins,"Inter",system-ui,sans-serif; --body:Inter,system-ui,sans-serif; --ease:cubic-bezier(.2,.8,.2,1);
-  --bg:var(--page); --ink:var(--text); --muted:var(--dim); --paper:var(--tile); --border:var(--line); --blue:var(--red-deep); --cyan:var(--red); --lime:var(--red-deep); --white:#fff;
-}
-:root[data-theme="light"]{--page:#e9e9e9;--tile:#fff;--tile2:#f1f1f1;--text:#0a0a0a;--dim:#5c5c5c;--line:#d4d4d4;--off:#dcdcdc;--red:#d71515}
+:root{--page:#000;--card:#0e0e0e;--text:#fff;--dim:#a0a0a0;--line:#242424;--red:#ff2d2d;--red-deep:#d71515;
+  --head:Poppins,Inter,system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--tile:var(--card);--tile2:#1b1b1b}
+:root[data-theme="light"]{--page:#f6f6f6;--card:#fff;--text:#0a0a0a;--dim:#5c5c5c;--line:#e4e4e4;--tile2:#f1f1f1;--red:#d71515}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{margin:0;background:var(--page);color:var(--text);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--page);color:var(--text);font:400 15px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 h1,h2,h3,p{margin:0}
-h1,h2,h3{font-family:var(--head);font-weight:500;letter-spacing:-.025em;line-height:1.12;text-wrap:balance}
-h2{font-size:clamp(2rem,4.6vw,3.6rem)}
-canvas{display:block}
+h1,h2,h3{font-family:var(--head);font-weight:500;line-height:1.25;letter-spacing:-.015em}
+h1{font-size:clamp(1.9rem,4.4vw,2.9rem);text-wrap:balance}
+h2{font-size:1.35rem}
+h3{font-size:1rem}
 [hidden]{display:none!important}
-:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
 .dim{color:var(--dim)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip-link{position:fixed;left:16px;top:-90px;z-index:200;background:var(--red-deep);color:#fff;padding:10px 18px;border-radius:99px}
-.skip-link:focus{top:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 24px;border:1px solid var(--line);border-radius:99px;background:transparent;font:500 15px var(--head);transition:background .25s,color .25s,border-color .25s,transform .35s var(--ease)}
-.btn::after{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;transition:scale .3s var(--ease)}
-.btn:hover::after{scale:1.7}
-.btn:hover{background:var(--text);border-color:var(--text);color:var(--page)}
-.btn-solid{background:var(--text);border-color:var(--text);color:var(--page)}
+.skip-link{position:fixed;left:16px;top:-90px;z-index:200;background:var(--red-deep);color:#fff;padding:10px 16px;border-radius:8px}
+.skip-link:focus{top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:none;font:500 13.5px var(--head);white-space:nowrap}
+.btn:hover{border-color:var(--text)}
 .btn-red,.btn-red:hover{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
+.btn-red:hover{background:#b90f0f}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--card)}
 
-/* floating dock */
-.dock{position:fixed;z-index:100;top:14px;left:50%;translate:-50% 0;display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 24px);padding:7px;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--tile) 82%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:drop .8s var(--ease) both}
-.brand{display:flex;align-items:center;gap:10px;padding:0 18px 0 6px;font:600 15px var(--head);white-space:nowrap}
-.brand i{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,var(--red) 0 4px,transparent 5px),var(--page);border:1px solid var(--line);animation:blink 2s steps(2,jump-none) infinite}
-.nav{display:flex}
-.nav a{padding:8px 15px;border-radius:99px;font-size:14px;color:var(--dim);transition:.2s}
-.nav a:hover{background:var(--tile2);color:var(--text)}
-.round{display:grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid var(--line);border-radius:50%;background:none}
-.theme-icon{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);transition:rotate .5s var(--ease)}
-:root[data-theme="light"] .theme-icon{rotate:180deg}
-.dock .btn{min-height:40px;font-size:14px}
+.dock{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{position:relative;display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font:600 16px var(--head);white-space:nowrap}
+.brand i{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle,var(--red) 0 4px,transparent 5px),#000;border:1px solid #444;animation:blink 2s steps(2,jump-none) infinite}
+@keyframes blink{to{opacity:.35}}
+.nav{display:flex;gap:24px;font-size:14px;color:var(--dim)}
+.nav a:hover{color:var(--text)}
+.round{display:grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid var(--line);border-radius:8px;background:none}
+.theme-icon{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
 .menu-toggle{display:none}
-.menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{content:"";width:4px;height:4px;border-radius:50%;background:currentColor;display:block;position:relative}
-.menu-toggle span::before,.menu-toggle span::after{position:absolute;left:-7px}
-.menu-toggle span::after{left:7px}
+.menu-toggle span{width:16px;height:10px;border-block:2px solid currentColor}
 
-/* hero */
-.hero{position:relative;min-height:min(78svh,720px);display:flex;flex-direction:column}
-.stage{position:relative;flex:1;min-height:260px;touch-action:pan-y;cursor:crosshair}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%}
-.hint{position:absolute;right:20px;bottom:6px;font-size:12px;color:var(--dim);pointer-events:none}
-.hero-copy{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:end;padding:28px 0 44px;border-top:1px dashed var(--line)}
-.hero h1{font-size:clamp(2.1rem,4.7vw,4rem)}
-.hero-copy p{color:var(--dim);max-width:450px}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero{padding:64px 0 48px;text-align:center;border-bottom:1px solid var(--line)}
+.hero p{max-width:600px;margin:12px auto 0;color:var(--dim)}
+.finder{display:flex;gap:8px;max-width:640px;margin:28px auto 0;padding:8px}
+.finder input{flex:1;min-width:0;border:0;outline:0;background:none;padding:0 12px;font-size:15px}
+.finder:focus-within{border-color:var(--text)}
+.finder .btn{min-height:42px;padding:0 24px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.chip{padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:13px}
+.chip:hover{border-color:var(--text)}
+.chip[aria-pressed="true"]{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
 
-.section{padding-top:130px}
-.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px}
-.head p{max-width:400px;color:var(--dim)}
+.section{margin-top:56px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;margin-bottom:16px}
+.head p,.head a{font-size:13.5px;color:var(--dim)}
+.head a:hover{color:var(--red)}
+.board{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start;margin-top:40px}
+.op-list{display:grid;gap:10px}
+.op{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;padding:18px;text-align:left}
+.op:hover{border-color:var(--red)}
+.avatar{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--tile2);font:600 17px var(--head)}
+.op>span:nth-child(2){display:grid;gap:2px;min-width:0}
+.op-title{font:500 16px/1.4 var(--head)}
+.op-company{font-size:13.5px;color:var(--dim)}
+.op-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.op-meta span,.op-tag{padding:2px 9px;border-radius:6px;background:var(--tile2);font-size:12px;color:var(--dim)}
+.op-open{padding:7px 16px;border:1px solid var(--line);border-radius:8px;font:500 13px var(--head)}
+.op:hover .op-open{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
+.skeleton{height:100px}
+.empty-state{grid-column:1/-1;padding:32px;text-align:center;color:var(--dim)}
+.more{width:100%;margin-top:12px}
+aside{display:grid;gap:12px;position:sticky;top:80px}
+aside .card{padding:20px}
+aside p{margin:6px 0 14px;font-size:13.5px;color:var(--dim)}
+aside .btn{width:100%}
+aside .resume{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
+aside .resume p{color:#fff}
+aside .resume .btn{background:#fff;border-color:#fff;color:#000}
+aside .resume p.small{margin:10px 0 0;font-size:12px;opacity:.85}
+aside ul{margin:10px 0 0;padding:0;list-style:none}
+aside li a{display:block;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
+aside li a:hover{color:var(--red)}
 
-/* directory: list + live preview */
-.filters{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:18px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px}
-.tab{padding:10px 18px;border:1px solid var(--line);border-radius:99px;background:none;font:500 14px var(--head);transition:.25s}
-.tab:hover{border-color:var(--text)}
-.tab sup{margin-left:6px;color:var(--red);vertical-align:baseline;font-size:11px}
-.tab.active{background:var(--text);border-color:var(--text);color:var(--page)}
-.search{display:flex;align-items:center;gap:12px;width:300px;max-width:100%;padding:0 18px;height:48px;border-radius:99px;background:var(--tile);border:1px solid transparent}
-.search:focus-within{border-color:var(--text)}
-.search::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
-.search input{flex:1;min-width:0;border:0;outline:0;background:none}
-.dir{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
-.rows{display:grid;gap:6px}
-.row{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 8px;border-radius:99px;background:var(--tile);transition:background .25s,color .25s,margin .35s var(--ease);animation:in .5s var(--ease) both;animation-delay:var(--d)}
-.row.sel{background:var(--text);color:var(--page);margin-right:-4px;margin-left:12px}
-.row-main{display:flex;flex:1;min-width:0;align-items:center;gap:14px;border:0;background:none;text-align:left;padding:0;color:inherit}
-.row-main strong{display:block;font:500 17px/1.35 var(--head)}
-.row-main small{display:block;font-size:12.5px;opacity:.65}
-.mark{display:grid;place-items:center;width:48px;height:48px;flex:none;overflow:hidden;border-radius:50%;background:#fff;color:#000;border:1px solid var(--line);font:600 17px var(--head)}
-.mark img{width:100%;height:100%;object-fit:contain;padding:9px}
-.apply{flex:none;padding:9px 18px;border-radius:99px;border:1px solid currentColor;font:500 13px var(--head);transition:.2s}
-.apply:hover{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
-.preview{position:sticky;top:96px;display:flex;flex-direction:column;gap:18px;min-height:520px;padding:28px;border-radius:32px;background:var(--tile)}
-.preview canvas{width:100%;height:230px}
-.preview h3{font-size:2rem}
-.preview p{color:var(--dim)}
-.preview .tags{display:flex;flex-wrap:wrap;gap:8px}
-.tags span{padding:5px 12px;border:1px solid var(--line);border-radius:99px;font-size:12.5px}
-.preview .btn{margin-top:auto}
-.empty-state{grid-column:1/-1;padding:48px 24px;border:1px dashed var(--line);border-radius:28px;text-align:center;color:var(--dim)}
-
-/* opportunities */
-.op-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
-.op{--rx:0deg;--ry:0deg;display:flex;flex-direction:column;gap:14px;min-height:240px;padding:24px;border:1px solid transparent;border-radius:28px;background:var(--tile);text-align:left;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s var(--ease),border-color .25s}
-.op:hover{border-color:var(--text)}
-.op-company{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim)}
-.op-company::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
-.op-title{font:500 21px/1.3 var(--head)}
-.op-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
-.op-meta span,.op-tag{padding:4px 12px;border-radius:99px;background:var(--tile2);font-size:12.5px}
-.op-open{font:500 13px var(--head);color:var(--red)}
-.skeleton{height:240px;border-radius:28px;background:radial-gradient(circle,var(--off) 3px,transparent 4px) 0 0/18px 18px,var(--tile);animation:blink 1.2s ease-in-out infinite alternate}
-dialog{width:min(560px,100% - 24px);max-height:calc(100% - 24px);margin:12px 12px 12px auto;height:100%;padding:0;border:1px solid var(--line);border-radius:32px;background:var(--tile);color:var(--text)}
-dialog[open]{animation:sheet .5s var(--ease)}
-dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(6px)}
-.sheet{display:grid;gap:18px;padding:30px}
-.sheet h3{font-size:1.8rem}
+dialog{width:min(560px,100% - 24px);max-height:calc(100% - 48px);padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+.sheet{display:grid;gap:16px;padding:26px}
+.sheet h3{font-size:1.4rem}
 .sheet p{white-space:pre-line;color:var(--dim)}
 .sheet-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.sheet .op-meta,.op-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0}
-.op-highlight{padding:14px 18px;border:1px dashed var(--red);border-radius:18px;font-size:14px}
-.op-action{display:flex;flex-wrap:wrap;gap:10px}
-.close{font-size:22px}
-.center{display:flex;justify-content:center;margin-top:30px}
+.sheet .op-meta{margin:0}
+.op-tags,.op-action{display:flex;flex-wrap:wrap;gap:8px}
+.op-highlight{padding-left:14px;border-left:2px solid var(--red);font-size:14px}
+.close{font-size:20px}
 
-/* added sections */
-.split{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}
-.split.flip>:first-child{order:2}
-.tile{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:18px;min-width:0;padding:clamp(24px,4vw,44px);border-radius:32px;background:var(--tile)}
-.tile h2{font-size:clamp(2rem,3.6vw,3.1rem)}
-.red{background:var(--red-deep);color:#fff}
-.red h2{margin-top:auto}
-.red .btn{border-color:rgba(255,255,255,.6)}
-.red .btn:hover{background:#fff;border-color:#fff;color:#000}
-.label{display:inline-flex;align-items:center;gap:10px;font:500 12px var(--head);letter-spacing:.1em;color:var(--dim)}
-.label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.2s ease-in-out infinite alternate}
-.glyph{display:grid;place-items:center;width:62px;height:62px;flex:none;border-radius:50%;border:2px dotted currentColor;font-size:25px;transition:rotate .6s var(--ease)}
-.tile:hover .glyph{rotate:90deg}
-.top-line{display:flex;justify-content:space-between;gap:12px;width:100%;font:500 12px var(--head);letter-spacing:.08em;opacity:.7}
-.status{color:var(--red)}
-.list{width:100%;margin:0;padding:0;list-style:none}
-.list li{position:relative;display:flex;gap:18px;padding:20px 0;border-top:1px dashed var(--line);transition:padding .35s var(--ease)}
-.list li:hover{padding-left:10px}
-.list i{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:50%;background:var(--tile2);font:500 12px var(--head);transition:background .3s,color .3s}
-.list li:hover i{background:var(--red-deep);color:#fff}
-.list strong{display:block;font:500 18px/1.4 var(--head);align-self:center}
-.list li>div{align-self:center}
-.list span{display:block;font-size:14px;color:var(--dim)}
-.list a::after{content:"↗";position:absolute;right:0;top:22px;color:var(--red)}
-.list li:has(a){padding-right:28px}
-.list a::before{content:"";position:absolute;inset:0}
-.tile>.small{margin-top:auto}
-.small{font-size:12.5px;opacity:.75}
-.tile .actions{margin-top:auto}
-.spot::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,var(--dim) 1.5px,transparent 2px) 0 0/16px 16px;-webkit-mask-image:radial-gradient(130px circle at var(--mx,120%) var(--my,0),#000,transparent);mask-image:radial-gradient(130px circle at var(--mx,120%) var(--my,0),#000,transparent)}
-.spot>*{position:relative}
-.story{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.story-visual{position:sticky;top:110px;align-self:start;height:min(520px,68vh);border-radius:32px;background:var(--tile);overflow:hidden}
-.story-visual canvas{width:100%;height:100%}
-.step{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;min-height:min(520px,68vh);opacity:.25;transition:opacity .4s}
-.step.on{opacity:1}
-.step h3{font-size:clamp(1.8rem,3.6vw,3rem)}
-.step p{max-width:430px;color:var(--dim);font-size:18px}
-.closing{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
-.closing p{color:var(--dim)}
-.closing .actions{justify-content:center}
+.filters{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{padding:7px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:13px}
+.tab:hover{border-color:var(--text)}
+.tab.active{background:var(--text);border-color:var(--text);color:var(--page)}
+.tab sup{margin-left:5px;vertical-align:baseline;opacity:.6}
+.search{width:240px;max-width:100%}
+.search input{width:100%;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:13.5px}
+.rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.row{display:flex;flex-direction:column;gap:14px;padding:18px}
+.row:hover{border-color:var(--red)}
+.who{display:flex;align-items:center;gap:12px}
+.who small{display:block;font-size:12.5px;color:var(--dim)}
+.row p{flex:1;font-size:13.5px;color:var(--dim)}
+.row .btn:hover{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
+.mark{display:grid;place-items:center;width:44px;height:44px;flex:none;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff;color:#000;font:600 17px var(--head)}
+.mark img{width:100%;height:100%;object-fit:contain;padding:6px}
 
-/* footer */
-footer{margin-top:120px;border-top:1px dashed var(--line)}
-.foot-links{display:flex;flex-wrap:wrap;gap:10px 28px;padding:28px 0;font-size:14px;color:var(--dim)}
-.foot-links a:hover{color:var(--red)}
-.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0 100px;font-size:13px;color:var(--dim);border-top:1px solid var(--line)}
-.directory-guide{position:fixed;right:20px;bottom:90px;z-index:110;width:min(340px,100% - 40px);padding:22px;border:1px solid var(--line);border-radius:28px;background:var(--tile)}
-.guide-head{display:flex;justify-content:space-between}.guide-head small{display:block;color:var(--dim)}
-.guide-close{border:0;background:none;font-size:22px}
-.guide-options{display:grid;gap:8px;margin:14px 0}
-.guide-options button{display:flex;justify-content:space-between;padding:10px 16px;border:1px solid var(--line);border-radius:99px;background:none}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.trio>*{padding:20px}
+.trio p{margin-top:6px;font-size:13.5px;color:var(--dim)}
+.trio b{color:var(--red);font:600 13px var(--head)}
+.trio .link{display:inline-block;margin-top:12px;font:500 13.5px var(--head);color:var(--red)}
 
-@keyframes drop{from{opacity:0;transform:translateY(-30px)}}
-@keyframes blink{to{opacity:.35}}
-@keyframes in{from{opacity:0;transform:translateX(-24px)}}
-@keyframes sheet{from{opacity:0;transform:translateX(60px)}}
+footer{margin-top:64px;border-top:1px solid var(--line);background:var(--card);font-size:13px;color:var(--dim)}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 22px;padding-top:24px}
+.foot-links a:hover,.legal a:hover{color:var(--red)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:16px 0 92px}
 
-@media(max-width:1020px){
-  .dir{grid-template-columns:1fr}
-  .preview{display:none}
-  .row.sel{margin:0}
-}
 @media(max-width:900px){
-  .split{grid-template-columns:minmax(0,1fr)}
-  .split.flip>:first-child{order:0}
+  .board{grid-template-columns:minmax(0,1fr)}
+  aside{position:static}
+  .rows{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trio{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:760px){
-  .story{grid-template-columns:1fr;gap:0}
-  .story-visual{top:84px;height:240px;z-index:2}
-  .step{min-height:46vh}
-  .wrap{width:calc(100% - 28px)}
-  .dock{width:calc(100% - 24px)}
-  .brand{margin-right:auto;padding-right:0}
-  .dock .btn{display:none}
+@media(max-width:700px){
+  .dock .bar>.btn{display:none}
+  .bar{gap:10px}
   .menu-toggle{display:grid}
-  .nav{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;padding:12px;border:1px solid var(--line);border-radius:28px;background:var(--tile)}
+  .nav{display:none;position:absolute;top:64px;left:-16px;right:-16px;flex-direction:column;gap:0;padding:6px 16px 14px;background:var(--card);border-bottom:1px solid var(--line)}
   .nav.is-open{display:flex}
-  .nav a{font:500 22px var(--head);color:var(--text);padding:12px 16px}
-  .hero-copy{grid-template-columns:1fr;gap:16px}
-  .section{padding-top:88px}
-  .head{flex-direction:column;align-items:flex-start}
+  .nav a{padding:10px 0;color:var(--text)}
+  .hero{padding:40px 0 32px}
+  .rows{grid-template-columns:minmax(0,1fr)}
   .search{width:100%}
-  .row{border-radius:26px}
-  .row .mark{width:40px;height:40px}
-  .row-main strong{font-size:15px}
-  .apply{padding:8px 13px}
-  dialog{margin:auto 12px 12px}
+  .op{grid-template-columns:44px minmax(0,1fr);align-items:start;gap:12px;padding:14px}
+  .op-open{display:none}
 }
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#top">Skip to content</a>
 <header class="dock">
-  <a class="brand" href="#top"><i aria-hidden="true"></i>EvalLoop Jobs</a>
-  <nav class="nav" id="primary-nav" aria-label="Primary navigation">
-    <a href="opportunities.html">Opportunities</a><a href="about.html">About</a><a href="interview-prep.html">Interview Prep</a>
-  </nav>
-  <button class="round" id="theme-toggle" type="button" aria-label="Switch between dark and light theme"><span class="theme-icon"></span></button>
-  <button class="round menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu"><span></span></button>
-  <a class="btn btn-solid" href="opportunities.html">Explore roles</a>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><i aria-hidden="true"></i>EvalLoop Jobs</a>
+    <nav class="nav" id="primary-nav" aria-label="Primary navigation">
+      <a href="opportunities.html">Opportunities</a><a href="about.html">About</a><a href="interview-prep.html">Interview Prep</a>
+    </nav>
+    <button class="round" id="theme-toggle" type="button" aria-label="Switch between dark and light theme"><span class="theme-icon"></span></button>
+    <button class="round menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu"><span></span></button>
+    <a class="btn btn-red" href="submit-opportunity.html">Post a job</a>
+  </div>
 </header>
 
 <main id="top">
 <section class="hero">
-  <div class="stage" id="hero-stage" aria-hidden="true"><canvas></canvas><span class="hint">Move to push the dots. Click to burst.</span></div>
-  <div class="wrap hero-copy">
-    <h1>AI jobs, from engineering to research and training.</h1>
-    <div>
-      <p>Find AI Engineer, AI Research, AI/ML, Generative AI, data annotation and AI training roles. Links are shared for easy access, so always check each platform’s current terms.</p>
-      <div class="actions"><a class="btn btn-red" href="#opportunities">Latest jobs</a><a class="btn" href="#directory">Browse platforms</a></div>
+  <div class="wrap">
+    <h1>Find your next AI job</h1>
+    <p>Engineering, research, machine learning, generative AI, data annotation and AI training roles.</p>
+    <form class="finder card" id="finder" role="search">
+      <input id="job-search" type="search" aria-label="Search jobs" placeholder="Title, company, city">
+      <button class="btn btn-red" type="submit">Search</button>
+    </form>
+    <div class="chips" role="group" aria-label="Popular searches">
+      <button type="button" class="chip" aria-pressed="false">Engineer</button>
+      <button type="button" class="chip" aria-pressed="false" data-q="Annotat">Annotation</button>
+      <button type="button" class="chip" aria-pressed="false">Trainer</button>
+      <button type="button" class="chip" aria-pressed="false">Intern</button>
+      <button type="button" class="chip" aria-pressed="false">Remote</button>
     </div>
   </div>
 </section>
 
-<section class="section wrap" id="opportunities">
-  <div class="head"><h2>Latest jobs</h2><p>Recent roles and projects. Select one to see details and apply.</p></div>
-  <div class="op-list" id="opList" aria-live="polite"></div>
-  <div class="center"><a class="btn" href="/opportunities.html">View all jobs</a></div>
-</section>
+<div class="wrap board">
+  <section id="opportunities">
+    <div class="head"><h2>Latest jobs</h2><p id="job-count" role="status"></p></div>
+    <div class="op-list" id="opList"></div>
+    <a class="btn more" href="opportunities.html">View all jobs</a>
+  </section>
+  <aside>
+    <div class="card resume" id="resume-intake">
+      <h3>Send your resume</h3><p>Tell us your skills and the AI work you want.</p>
+      <a class="btn" href="join-network.html">Join the network</a>
+      <p class="small">A profile does not guarantee a job, interview, project or paid work.</p>
+    </div>
+    <div class="card" id="interview-prep">
+      <h3>Interview prep</h3>
+      <ul><li><a href="interview-prep.html#ai-llm-evaluation">AI &amp; LLM evaluation</a></li><li><a href="interview-prep.html#data-annotation">Data annotation &amp; AI training</a></li><li><a href="interview-prep.html#interview-questions">Interview questions &amp; answers</a></li></ul>
+    </div>
+    <div class="card" id="submit-opportunity">
+      <h3>Know a good opportunity?</h3><p>Share it with the community.</p>
+      <a class="btn" href="submit-opportunity.html">Submit an opportunity</a>
+    </div>
+  </aside>
+</div>
 <dialog id="sheet" aria-label="Opportunity details"><div class="sheet"></div></dialog>
 
 <section class="section wrap" id="directory">
-  <div class="head"><h2>AI job platforms</h2><p>Apply takes you directly to each platform’s referral application.</p></div>
+  <div class="head"><h2>AI job platforms</h2><p>Apply goes directly to each platform’s referral application. Check its current terms.</p></div>
   <div class="filters">
     <div class="tabs" role="group" aria-label="Filter referral platforms">
       <button type="button" class="tab active" aria-pressed="true" data-filter="All">All</button>
@@ -279,91 +239,24 @@ footer{margin-top:120px;border-top:1px dashed var(--line)}
     <label class="search"><input id="search" type="search" aria-label="Search referral platforms" placeholder="Search platforms"></label>
   </div>
   <p class="sr-only" id="cards-hint" role="status"></p>
-  <div class="dir">
-    <div class="rows" id="cards"></div>
-    <aside class="preview" id="preview" aria-label="Selected platform">
-      <canvas aria-hidden="true"></canvas>
-      <h3></h3><div class="tags"></div><p></p>
-      <a class="btn btn-red" target="_blank" rel="noopener noreferrer"></a>
-    </aside>
-  </div>
+  <div class="rows" id="cards"></div>
 </section>
 
 <section class="section wrap" id="how">
-  <div class="head"><h2>Less hunting.<br>More making.</h2><p>The goal is simple: make the first step easier, then let your work speak for itself.</p></div>
-  <div class="story">
-    <div class="story-visual" aria-hidden="true"><canvas id="story-canvas"></canvas></div>
-    <div><div class="step"><span class="glyph" aria-hidden="true">⌘</span><span class="label">01</span><h3>Browse</h3><p>Scan the directory for work types that fit your strengths, interests, and availability.</p></div><div class="step"><span class="glyph" aria-hidden="true">ↄ</span><span class="label">02</span><h3>Follow the link</h3><p>Open the referral, complete the platform’s own application, and read the current requirements.</p></div><div class="step"><span class="glyph" aria-hidden="true">◎</span><span class="label">03</span><h3>Show up well</h3><p>Keep your profile clear, respond thoughtfully, and treat every task as a portfolio signal.</p></div></div>
-  </div>
+  <div class="head"><h2>How it works</h2></div>
+  <ol class="trio">
+    <li class="card"><b>Step 1</b><h3>Browse</h3><p>Find work that fits your strengths, interests and availability.</p></li>
+    <li class="card"><b>Step 2</b><h3>Apply</h3><p>Follow the link, complete the platform’s application and read its requirements.</p></li>
+    <li class="card"><b>Step 3</b><h3>Show up well</h3><p>Keep your profile clear and treat every task as a portfolio signal.</p></li>
+  </ol>
 </section>
 
-<section class="section wrap" id="resume-intake">
-  <div class="split">
-    <div class="tile spot">
-      <span class="label">PERSONAL SIGNAL / 05</span>
-      <h2>Send your resume.<br>Get a better signal.</h2>
-      <p class="dim">Share your resume and the kind of AI work you want to find. We’ll use your experience, strengths, and interests to better understand what opportunities may be relevant to you.</p>
-      <ol class="list"><li><i>01</i><div><strong>Share your profile</strong></div></li><li><i>02</i><div><strong>Add your target roles</strong></div></li><li><i>03</i><div><strong>Stay connected to relevant opportunities</strong></div></li></ol>
-    </div>
-    <div class="tile red">
-      <div class="top-line"><span>NETWORK INTAKE</span><span>05 / 05</span></div>
-      <span class="glyph" aria-hidden="true">↗</span>
-      <h2>Put your profile in the loop.</h2>
-      <p>Tell us about your experience, skills, preferred work, and resume so we can understand what kind of AI opportunities you’re looking for.</p>
-      <a class="btn" href="join-network.html">Join the network</a>
-      <p class="small">Your profile does not guarantee a job, interview, project, or paid work.</p>
-    </div>
-  </div>
-</section>
-<section class="section wrap" id="interview-prep">
-  <div class="split ">
-    <div class="tile spot">
-      <span class="label">CAREER READINESS / 06</span><span class="glyph" aria-hidden="true">✳</span>
-      <h2>Prepare for your next AI role.</h2><p class="dim">Build confidence before your next application or interview. Explore practical preparation material for AI evaluation, LLM training, data annotation, and other opportunities across the AI ecosystem.</p>
-      <div class="actions"><a class="btn btn-solid" href="interview-prep.html">Explore Interview Prep</a><a class="btn" href="opportunities.html">Find opportunities first</a></div>
-    </div>
-    <div class="tile">
-      <div class="top-line"><span>PREPARATION TRACKS</span><span class="status">LEARN &amp; PREPARE</span></div>
-      <ol class="list"><li><i>01</i><div><strong><a href="interview-prep.html#ai-llm-evaluation">AI &amp; LLM Evaluation</a></strong><span>Evaluation concepts, quality checks, and role-based questions.</span></div></li><li><i>02</i><div><strong><a href="interview-prep.html#data-annotation">Data Annotation &amp; AI Training</a></strong><span>Annotation workflows, guidelines, accuracy, and quality assurance.</span></div></li><li><i>03</i><div><strong><a href="interview-prep.html#interview-questions">Interview Questions &amp; Answers</a></strong><span>Practice explaining your experience and approaching common questions.</span></div></li></ol>
-      <p class="small">Preparation resources are educational. Review each employer’s requirements and instructions before applying.</p>
-    </div>
-  </div>
-</section>
-<section class="section wrap" id="submit-opportunity">
-  <div class="split flip">
-    <div class="tile spot">
-      <span class="label">SHARE A LEAD / 07</span><span class="glyph" aria-hidden="true">↗</span>
-      <h2>Know a good opportunity?</h2><p class="dim">Help grow the EvalLoop Jobs directory by sharing AI training, evaluation, annotation, expert, GenAI, or agentic work opportunities with the community.</p>
-      <div class="actions"><a class="btn btn-red" href="submit-opportunity.html">Submit an opportunity</a></div>
-    </div>
-    <div class="tile">
-      <div class="top-line"><span>SUBMISSION CHANNEL</span><span class="status">OPEN</span></div>
-      <ol class="list"><li><i>01</i><div><strong>Share the opportunity</strong><span>Send the role, project, platform, or contributor opportunity you think belongs in the directory.</span></div></li><li><i>02</i><div><strong>Give useful details</strong><span>Include the application link, work type, location, compensation, or other information when available.</span></div></li><li><i>03</i><div><strong>Help others discover it</strong><span>Relevant submissions can become part of the opportunity ecosystem explored by EvalLoop visitors.</span></div></li></ol>
-      <p class="small">AI TRAINING · EVALUATION · ANNOTATION · EXPERT WORK</p>
-    </div>
-  </div>
-</section>
 <section class="section wrap" id="contact">
-  <div class="split ">
-    <div class="tile spot">
-      <span class="label">OPEN CHANNEL / 08</span><span class="glyph" aria-hidden="true">✉</span>
-      <h2>Have a question? Let’s connect.</h2><p class="dim">For questions, suggestions, partnerships, or website feedback, send a message to EvalLoop Jobs and start a conversation.</p>
-      <div class="actions"><a class="btn btn-solid" href="contact.html">Contact EvalLoop</a></div>
-    </div>
-    <div class="tile">
-      <div class="top-line"><span>DIRECT COMMUNICATION</span><span class="status">ONLINE</span></div>
-      <ol class="list"><li><i>01</i><div><strong>Questions</strong><span>Ask about the directory, opportunities, referrals, or how EvalLoop Jobs works.</span></div></li><li><i>02</i><div><strong>Feedback</strong><span>Tell us what would make the website and opportunity discovery experience more useful.</span></div></li><li><i>03</i><div><strong>Partnerships</strong><span>Reach out if you want to collaborate with the EvalLoop Jobs network or contribute opportunities.</span></div></li></ol>
-      <p class="small">QUESTIONS · FEEDBACK · PARTNERSHIPS · SUPPORT</p>
-    </div>
-  </div>
-</section>
-<section class="section wrap closing">
-  <span class="label">KEEP IN TOUCH</span>
-  <h2>Want the next good lead?</h2>
-  <p>Recent opportunity posts and practical application notes are coming soon.</p>
-  <div class="actions">
-    <a class="btn btn-solid" href="mailto:evalloopjobs@gmail.com?subject=AI%20Training%20Jobs%20update">Get updates</a>
-    <a class="btn" href="https://www.linkedin.com/company/evalloopjobs/" target="_blank" rel="noopener noreferrer">Follow on LinkedIn</a>
+  <div class="head"><h2>Stay in touch</h2></div>
+  <div class="trio">
+    <div class="card"><h3>Contact us</h3><p>Questions, feedback and partnerships.</p><a class="link" href="contact.html">Contact EvalLoop</a></div>
+    <div class="card"><h3>Get updates</h3><p>Opportunity posts and application notes are coming soon.</p><a class="link" href="mailto:evalloopjobs@gmail.com?subject=AI%20Training%20Jobs%20update">Email us</a></div>
+    <div class="card"><h3>Follow along</h3><p>Find EvalLoop Jobs on LinkedIn.</p><a class="link" href="https://www.linkedin.com/company/evalloopjobs/" target="_blank" rel="noopener noreferrer">Open LinkedIn</a></div>
   </div>
 </section>
 </main>
@@ -376,17 +269,6 @@ footer{margin-top:120px;border-top:1px dashed var(--line)}
     <div class="legal"><span>EvalLoop Jobs. Powered by alphex ai.</span><a href="#top">Back to top</a></div>
   </div>
 </footer>
-
-<div class="directory-guide" id="directory-guide" hidden>
-  <div class="guide-head"><div><small>EvalLoop guide</small><strong>Find your starting point.</strong></div><button type="button" class="guide-close" aria-label="Close guide">×</button></div>
-  <p>Choose the kind of AI work you want to explore and we’ll filter the referral index for you.</p>
-  <div class="guide-options">
-    <button type="button" data-guide-filter="AI training">AI training <span>→</span></button>
-    <button type="button" data-guide-filter="Expert work">Expert work <span>→</span></button>
-    <button type="button" data-guide-filter="Voice & data">Voice &amp; data <span>→</span></button>
-  </div>
-  <a class="guide-all" href="#directory">Browse all opportunities</a>
-</div>
 
 <script>
 const referrals = [
@@ -501,129 +383,23 @@ const platformLogos = {
 };
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-let colors = {};
-const readColors = () => colors = {on:css('--text'), off:css('--off'), red:css('--red')};
-readColors();
-
-/* =========================
-   DOT MATRIX ENGINE
-========================= */
-const FONT = {};
-('A:0E11111F111111 B:1E11111E11111E C:0E11101010110E D:1E11111111111E E:1F10101E10101F F:1F10101E101010 G:0E11101713110F ' +
- 'H:1111111F111111 I:0E04040404040E J:0702020202120C K:11121418141211 L:1010101010101F M:111B1515111111 N:11111915131111 ' +
- 'O:0E11111111110E P:1E11111E101010 Q:0E11111115120D R:1E11111E141211 S:0F10100E01011E T:1F040404040404 U:1111111111110E ' +
- 'V:11111111110A04 W:1111111515150A X:11110A040A1111 Y:11110A04040404 Z:1F01020408101F ' +
- '0:0E11131519110E 1:040C040404040E 2:0E11010204081F 3:1F02040201110E 4:02060A121F0202 5:1F101E0101110E 6:0608101E11110E ' +
- '7:1F010204080808 8:0E11110E11110E 9:0E11110F01020C').split(' ').forEach(g => {
-  const [c, h] = g.split(':'); FONT[c] = h.match(/../g).map(x => parseInt(x, 16));
-});
-FONT[':'] = [0,4,4,0,4,4,0];
-function cells(text){
-  const out = []; let x = 0;
-  for (const ch of text) {
-    const g = FONT[ch];
-    if (g) g.forEach((bits, y) => { for (let c = 0; c < 5; c++) if (bits & (16 >> c)) out.push([x + c, y]); });
-    x += g ? 6 : 3;
-  }
-  return {pts:out, w:Math.max(1, x - 1), h:7};
-}
-function fit(canvas){
-  const d = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight, ctx = canvas.getContext('2d');
-  if (canvas.width !== Math.round(w*d) || canvas.height !== Math.round(h*d)) { canvas.width = Math.round(w*d); canvas.height = Math.round(h*d); }
-  ctx.setTransform(d,0,0,d,0,0);
-  return {ctx, w, h};
-}
-const disc = (ctx, x, y, r, c) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); };
-/* Runs a draw loop only while the canvas is on screen */
-function loop(canvas, draw){
-  let visible = true;
-  if ('IntersectionObserver' in window) new IntersectionObserver(e => visible = e[0].isIntersecting).observe(canvas);
-  (function frame(t){ if (visible && canvas.clientWidth) draw(t || 0); requestAnimationFrame(frame); })();
-}
-/* Particles that spring into letters and flee the pointer */
-function particles(canvas, getText, {background = false, accent = true} = {}){
-  let dots = [], key = '', step = 10, mouse = {x:-999, y:-999};
-  const host = canvas.parentElement;
-  const at = e => { const b = canvas.getBoundingClientRect(); return {x:e.clientX - b.left, y:e.clientY - b.top}; };
-  host.addEventListener('pointermove', e => mouse = at(e));
-  host.addEventListener('pointerleave', () => mouse = {x:-999, y:-999});
-  host.addEventListener('pointerdown', e => {
-    const p = at(e);
-    dots.forEach(d => { const dx = d.x - p.x, dy = d.y - p.y, l = Math.hypot(dx, dy) || 1, f = Math.max(0, 1 - l/420)*38; d.vx += dx/l*f; d.vy += dy/l*f; });
-  });
-  loop(canvas, () => {
-    const {ctx, w, h} = fit(canvas), text = getText(), k = text + w + 'x' + h;
-    if (k !== key) {
-      key = k;
-      const m = cells(text);
-      step = Math.min(w*.9/m.w, h*.72/m.h);
-      const ox = (w - (m.w - 1)*step)/2, oy = (h - (m.h - 1)*step)/2;
-      const next = m.pts.map(([cx, cy], i) => {
-        const old = dots[i] || (dots.length ? dots[i % dots.length] : {x:Math.random()*w, y:Math.random()*h});
-        const tx = ox + cx*step, ty = oy + cy*step;
-        return {x:still ? tx : old.x, y:still ? ty : old.y, vx:0, vy:0, tx, ty, red:accent && i % 17 === 5};
-      });
-      dots = next;
-    }
-    ctx.clearRect(0,0,w,h);
-    if (background) {
-      const g = 26;
-      for (let x = (w % g)/2; x < w; x += g) for (let y = (h % g)/2; y < h; y += g) {
-        const n = Math.max(0, 1 - Math.hypot(x - mouse.x, y - mouse.y)/170);
-        disc(ctx, x, y, 1.2 + n*2.6, n > .05 ? colors.red : colors.off);
-      }
-    }
-    for (const d of dots) {
-      const dx = d.x - mouse.x, dy = d.y - mouse.y, l = Math.hypot(dx, dy) || 1, reach = Math.max(60, step*4);
-      if (l < reach) { const f = (1 - l/reach)*3.4; d.vx += dx/l*f; d.vy += dy/l*f; }
-      d.vx = (d.vx + (d.tx - d.x)*.045)*.82; d.vy = (d.vy + (d.ty - d.y)*.045)*.82;
-      d.x += d.vx; d.y += d.vy;
-      disc(ctx, d.x, d.y, step*.4, d.red ? colors.red : colors.on);
-    }
-  });
-}
-const WORDS = ['AI JOBS','AI ML','GENAI','RESEARCH','ENGINEER'];
-const born = performance.now();
-particles($('#hero-stage canvas'), () => WORDS[still ? 0 : Math.floor((performance.now() - born)/3200) % WORDS.length], {background:true});
-/* =========================
-   DIRECTORY
-========================= */
-const cards = $('#cards'), search = $('#search'), tabs = $$('.tab'), preview = $('#preview');
-let filter = 'All', current = referrals[0];
+const cards = $('#cards'), search = $('#search'), tabs = $$('.tab');
+let filter = 'All';
 const markHTML = r => {
   const logo = platformLogos[r[0]];
   return `<span class="mark" data-letter="${r[0][0]}">${logo ? `<img src="${logo}" alt="" onerror="this.parentElement.textContent=this.parentElement.dataset.letter">` : r[0][0]}</span>`;
 };
-particles($('canvas', preview), () => {
-  const w = current[0].split(' ');
-  return (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0,2)).toUpperCase();
-}, {background:true, accent:false});
-function select(name){
-  current = referrals.find(r => r[0] === name) || current;
-  $('h3', preview).textContent = current[0];
-  $('p', preview).textContent = current[1];
-  $('.tags', preview).innerHTML = `<span>${current[2]}</span><span>${current[3]}</span>`;
-  const a = $('a', preview); a.href = current[4]; a.textContent = 'Apply to ' + current[0];
-  $$('.row', cards).forEach(r => r.classList.toggle('sel', r.dataset.name === current[0]));
-}
 function render(){
   const q = search.value.toLowerCase().trim();
   const list = referrals.filter(r => (filter === 'All' || r[2] === filter) && (!q || r.slice(0,4).join(' ').toLowerCase().includes(q)));
-  cards.innerHTML = list.map((r,i) => `
-    <div class="row" data-name="${r[0]}" style="--d:${i*35}ms">
-      <button type="button" class="row-main">${markHTML(r)}<span><strong>${r[0]}</strong><small>${r[2]} · ${r[3]}</small></span></button>
-      <a class="apply" href="${r[4]}" target="_blank" rel="noopener noreferrer" aria-label="Apply to ${r[0]} (opens in a new tab)">Apply</a>
+  cards.innerHTML = list.map(r => `
+    <div class="row card">
+      <div class="who">${markHTML(r)}<div><h3>${r[0]}</h3><small>${r[2]}</small></div></div>
+      <p>${r[1]}</p>
+      <a class="btn" href="${r[4]}" target="_blank" rel="noopener noreferrer" aria-label="Apply to ${r[0]} (opens in a new tab)">Apply</a>
     </div>`).join('') || '<p class="empty-state">No platforms match that search. Try another word or choose All.</p>';
-  preview.style.visibility = list.length ? '' : 'hidden';
   $('#cards-hint').textContent = list.length + ' platforms shown';
-  if (list.length) select(list.includes(current) ? current[0] : list[0][0]);
 }
-cards.addEventListener('animationend', e => e.target.style.animation = 'none');
-['pointerover','focusin','click'].forEach(type => cards.addEventListener(type, e => {
-  const row = e.target.closest('.row'); if (row && row.dataset.name !== current[0]) select(row.dataset.name);
-}));
 tabs.forEach(t => {
   t.insertAdjacentHTML('beforeend', `<sup>${referrals.filter(r => t.dataset.filter === 'All' || r[2] === t.dataset.filter).length}</sup>`);
   t.addEventListener('click', () => {
@@ -634,30 +410,9 @@ tabs.forEach(t => {
 search.addEventListener('input', render);
 render();
 
-/* =========================
-   HOW IT WORKS + SPOTLIGHT
-========================= */
-let stepIndex = 0;
-particles($('#story-canvas'), () => String(stepIndex + 1));
-const steps = $$('.step');
-function onScroll(){
-  const mid = innerHeight*(innerWidth < 761 ? .7 : .5);
-  let best = 0, dist = Infinity;
-  steps.forEach((s,i) => { const b = s.getBoundingClientRect(), d = Math.abs(b.top + b.height/2 - mid); if (d < dist) { dist = d; best = i; } });
-  stepIndex = best; steps.forEach((s,i) => s.classList.toggle('on', i === best));
-}
-addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', onScroll); onScroll();
-$$('.spot').forEach(el => el.addEventListener('pointermove', e => {
-  const b = el.getBoundingClientRect();
-  el.style.setProperty('--mx', e.clientX - b.left + 'px'); el.style.setProperty('--my', e.clientY - b.top + 'px');
-}));
-
-/* =========================
-   THEME, MENU
-========================= */
 $('#theme-toggle').addEventListener('click', () => {
   const root = document.documentElement, next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  root.dataset.theme = next; root.style.colorScheme = next; readColors();
+  root.dataset.theme = next; root.style.colorScheme = next;
   try { localStorage.setItem('evalloop-theme', next); } catch {}
 });
 const menu = $('#menu-toggle'), nav = $('#primary-nav');
@@ -670,12 +425,12 @@ document.addEventListener('click', e => { if (!menu.contains(e.target) && !nav.c
 nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
 addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 </script>
-
 <script>
 (() => {
   const list = document.getElementById('opList'), sheet = document.getElementById('sheet'), body = sheet.firstElementChild;
-  const OPPORTUNITIES_URL =
-    'https://raw.githubusercontent.com/uimockupplus/Annotatorjobs/main/opportunities.json';
+  const input = document.getElementById('job-search'), count = document.getElementById('job-count');
+  const chips = [...document.querySelectorAll('.chip')];
+  const OPPORTUNITIES_URL = 'https://raw.githubusercontent.com/uimockupplus/Annotatorjobs/main/opportunities.json';
   function escapeHTML(value) {
     return String(value ?? '').replace(/[&<>"']/g, char => ({
       '&': '&amp;',
@@ -715,65 +470,73 @@ addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
     }
     return '';
   }
-  const message = text => `<p class="empty-state" role="status">${text}</p>`;
-  let details = [];
-  function renderOpportunities(data) {
-    const jobs = Array.isArray(data) ? data : Array.isArray(data?.opportunities) ? data.opportunities : [];
-    if (!jobs.length) { list.innerHTML = message('No opportunities are available right now. Please check back soon.'); return; }
-    details = [];
-    list.innerHTML = jobs.slice(0, 10).map((job, i) => {
-      const company = escapeHTML(job.company || 'AI Opportunity');
-      const title = escapeHTML(job.title || 'Explore this opportunity');
-      const description = escapeHTML(job.description || '');
-      const meta = `<span>${escapeHTML(job.location || 'See listing')}</span>${job.duration ? `<span>${escapeHTML(job.duration)}</span>` : ''}`;
-      const highlight = escapeHTML(job.highlight || '');
-      const tags = Array.isArray(job.tags) ? job.tags.map(t => `<span class="op-tag">${escapeHTML(t)}</span>`).join('') : '';
-      const jobURL = safeWebURL(job.link), email = safeEmail(job.email), whatsapp = safeWhatsApp(job.whatsapp);
-      const links = [
-        jobURL ? `<a class="btn btn-red" href="${escapeHTML(jobURL)}" target="_blank" rel="noopener noreferrer">View opportunity</a>` : '',
-        email ? `<a class="btn" href="mailto:${escapeHTML(email)}">Email</a>` : '',
-        whatsapp ? `<a class="btn" href="${escapeHTML(whatsapp)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ''
-      ].join('');
-      details.push(`
-        <div class="sheet-top"><span class="op-company">${company}</span><form method="dialog"><button class="round close" aria-label="Close details">×</button></form></div>
-        <h3>${title}</h3><div class="op-meta">${meta}</div>
-        ${description ? `<p>${description}</p>` : ''}
-        ${tags ? `<div class="op-tags">${tags}</div>` : ''}
-        ${highlight ? `<div class="op-highlight">${highlight}</div>` : ''}
-        <div class="op-action">${links || '<span>No contact links provided</span>'}</div>`);
-      return `<button type="button" class="op" data-i="${i}" aria-haspopup="dialog">
-        <span class="op-company">${company}</span><span class="op-title">${title}</span>
-        <span class="op-meta">${meta}</span><span class="op-open">View details</span></button>`;
-    }).join('');
+  const message = text => `<p class="empty-state card">${text}</p>`;
+  let jobs = [], shown = [], loaded = false;
+
+  function render() {
+    if (!loaded) return;
+    const q = input.value.toLowerCase().trim();
+    const found = jobs.filter(j => !q || [j.title, j.company, j.location, j.duration, j.description, ...(Array.isArray(j.tags) ? j.tags : [])].join(' ').toLowerCase().includes(q));
+    shown = q ? found : found.slice(0, 10);
+    chips.forEach(c => c.setAttribute('aria-pressed', (c.dataset.q || c.textContent).toLowerCase() === q));
+    count.textContent = q ? `${found.length} of ${jobs.length} jobs match` : `Showing ${shown.length} of ${jobs.length} jobs`;
+    list.innerHTML = shown.map((job, i) => {
+      const company = String(job.company || 'AI Opportunity');
+      return `<button type="button" class="op card" data-i="${i}" aria-haspopup="dialog">
+        <span class="avatar" aria-hidden="true">${escapeHTML(company.trim().charAt(0).toUpperCase())}</span>
+        <span><span class="op-title">${escapeHTML(job.title || 'Explore this opportunity')}</span><span class="op-company">${escapeHTML(company)}</span>
+        <span class="op-meta"><span>${escapeHTML(job.location || 'See listing')}</span>${job.duration ? `<span>${escapeHTML(job.duration)}</span>` : ''}</span></span>
+        <span class="op-open">View</span></button>`;
+    }).join('') || message(jobs.length ? 'No jobs match that search. Try a shorter word.' : 'No opportunities are available right now. Please check back soon.');
   }
+
+  function details(job) {
+    const tags = Array.isArray(job.tags) ? job.tags.map(t => `<span class="op-tag">${escapeHTML(t)}</span>`).join('') : '';
+    const jobURL = safeWebURL(job.link), email = safeEmail(job.email), whatsapp = safeWhatsApp(job.whatsapp);
+    const links = [
+      jobURL ? `<a class="btn btn-red" href="${escapeHTML(jobURL)}" target="_blank" rel="noopener noreferrer">View opportunity</a>` : '',
+      email ? `<a class="btn" href="mailto:${escapeHTML(email)}">Email</a>` : '',
+      whatsapp ? `<a class="btn" href="${escapeHTML(whatsapp)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ''
+    ].join('');
+    return `<div class="sheet-top"><span class="op-company">${escapeHTML(job.company || 'AI Opportunity')}</span><form method="dialog"><button class="round close" aria-label="Close details">×</button></form></div>
+      <h3>${escapeHTML(job.title || 'Explore this opportunity')}</h3>
+      <div class="op-meta"><span>${escapeHTML(job.location || 'See listing')}</span>${job.duration ? `<span>${escapeHTML(job.duration)}</span>` : ''}</div>
+      ${job.description ? `<p>${escapeHTML(job.description)}</p>` : ''}
+      ${tags ? `<div class="op-tags">${tags}</div>` : ''}
+      ${job.highlight ? `<div class="op-highlight">${escapeHTML(job.highlight)}</div>` : ''}
+      <div class="op-action">${links || '<span>No contact links provided</span>'}</div>`;
+  }
+
   list.addEventListener('click', e => {
     const card = e.target.closest('.op');
     if (!card) return;
-    body.innerHTML = details[card.dataset.i];
+    body.innerHTML = details(shown[card.dataset.i]);
     sheet.showModal();
   });
   sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    list.addEventListener('pointermove', e => {
-      const c = e.target.closest('.op'); if (!c || e.pointerType !== 'mouse') return;
-      const b = c.getBoundingClientRect();
-      c.style.setProperty('--ry', ((e.clientX - b.left)/b.width - .5)*8 + 'deg');
-      c.style.setProperty('--rx', (.5 - (e.clientY - b.top)/b.height)*8 + 'deg');
-    });
-    list.addEventListener('pointerout', e => { const c = e.target.closest('.op'); if (c && !c.contains(e.relatedTarget)) { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); } });
-  }
-  async function loadOpportunities() {
-    list.innerHTML = '<div class="skeleton"></div>'.repeat(3) + '<p class="sr-only">Loading recent opportunities…</p>';
+  input.addEventListener('input', render);
+  chips.forEach(c => c.addEventListener('click', () => {
+    input.value = c.getAttribute('aria-pressed') === 'true' ? '' : (c.dataset.q || c.textContent);
+    render();
+  }));
+  document.getElementById('finder').addEventListener('submit', e => {
+    e.preventDefault(); render(); document.getElementById('opportunities').scrollIntoView();
+  });
+
+  async function load() {
+    list.innerHTML = '<div class="skeleton card"></div>'.repeat(3);
     try {
       const response = await fetch(OPPORTUNITIES_URL, {cache: 'no-store'});
       if (!response.ok) throw new Error(`GitHub returned HTTP ${response.status}`);
-      renderOpportunities(await response.json());
+      const d = await response.json();
+      jobs = Array.isArray(d) ? d : Array.isArray(d?.opportunities) ? d.opportunities : [];
+      loaded = true; render();
     } catch (error) {
       console.error('EvalLoop Jobs: Could not load opportunities.', error);
       list.innerHTML = message('We couldn’t load opportunities right now. Please refresh the page or try again later.');
     }
   }
-  loadOpportunities();
+  load();
 })();
 </script>
 <script src="chatbot.js"></script>
