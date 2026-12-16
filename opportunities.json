@@ -1,5 +1,30 @@
 [
   {
+  "company": "Artech Information Systems",
+  "title": "Data Annotator",
+  "description": "Hiring Data Annotators for an onsite MNC client in Bangalore. Candidates will work on image, video, and text annotation to create accurately labeled datasets for AI and machine learning applications, including object detection, image classification, and semantic segmentation. Responsibilities include annotating objects, regions, and features using bounding boxes, points, polygons, and masks; labeling temporal information in videos, including object tracking, key frames, actions, and events; reviewing annotations for accuracy and consistency; following project-specific guidelines; and collaborating with team members and stakeholders to resolve annotation-related issues. The job description specifies two years of experience in image or video labeling, while the initial requirement mentions one year. Graduation is required.",
+  "tags": [
+    "Data Annotator",
+    "Image Annotation",
+    "Video Annotation",
+    "Text Annotation",
+    "Audio Annotation",
+    "Computer Vision",
+    "Bounding Boxes",
+    "Image Segmentation",
+    "Object Detection",
+    "Object Tracking",
+    "AI Training Data",
+    "Quality Assurance"
+  ],
+  "location": "Bangalore, Karnataka, India (Onsite)",
+  "duration": "Full-Time",
+  "highlight": "MNC Client · Onsite · Graduates Required · 1–2 Years Experience (JD specifies 2 years) · Immediate Hiring",
+  "email": "Shreya.bhatia@artechinfo.in",
+  "whatsapp": "",
+  "link": ""
+  },
+  {
   "company": "CNTXT AI",
   "title": "Vision-Language-Action (VLA) Annotator",
   "description": "Hiring detail-oriented VLA Annotators to create high-quality training data for Vision-Language-Action and robotics models. Responsibilities include reviewing videos of real-world activities, dividing them into logical action-based segments with accurate timestamps, reviewing and correcting AI-generated captions, and writing clear descriptions of visible actions, objects, tools, movements, and locations. Annotators must identify unusual or invalid video segments, maintain consistent terminology, and review submissions for segmentation accuracy, grammar, completeness, and quality. Additional responsibilities include following project-specific guidelines, flagging ambiguous examples and recurring model errors, using annotation shortcuts and AI-assisted tools, and participating in training and feedback sessions. Requirements include strong attention to detail, good written English, observational skills, ability to follow detailed guidelines, basic computer proficiency, reliable internet, and the ability to meet quality and productivity targets. Previous experience in data annotation, video annotation, QA, robotics data, computer vision, AI training, temporal segmentation, or egocentric video is an advantage.",
