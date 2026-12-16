@@ -26,6 +26,33 @@
   "link": "https://www.cntxt.tech/careers/vision-language-action-annotator"
   },
   {
+  "company": "Vegam",
+  "title": "Perception & AI Engineer Intern",
+  "description": "Hiring interns to develop computer vision, deep learning, and perception solutions for real-world robotic applications. Responsibilities include building perception pipelines for object recognition, localization, and scene understanding; training, evaluating, and deploying AI models using tools such as PyTorch and OpenCV; and integrating and testing perception systems with ROS/ROS2 in simulation and on physical robots. The internship offers mentorship from robotics and AI experts, hands-on experience with real-world systems, and opportunities to work on deployable solutions. Applicants should submit a resume, GitHub profile or AI projects, and a two-line introduction.",
+  "tags": [
+    "AI Engineer Intern",
+    "Perception Engineering",
+    "Computer Vision",
+    "Deep Learning",
+    "Robotics",
+    "Object Detection",
+    "Image Segmentation",
+    "Pose Estimation",
+    "3D Vision",
+    "Point Clouds",
+    "PyTorch",
+    "OpenCV",
+    "ROS",
+    "ROS2"
+  ],
+  "location": "Bengaluru / Hubli, India",
+  "duration": "6 Months",
+  "highlight": "Immediate Start · 6-Month Internship · Bengaluru / Hubli · Real-World Robotics & AI Projects",
+  "email": "careers@vegam.co; rani@vegam.co",
+  "whatsapp": "",
+  "link": ""
+  },
+  {
   "company": "kelltron Identity",
   "title": "AI Platform & Service Lead",
   "description": "Hiring an AI Platform & Service Lead with 3–5+ years of experience to manage secure, reliable, and well-governed enterprise AI platforms. Responsibilities include managing platform configurations, user access, roles, and permissions; administering ChatGPT Enterprise and Claude Enterprise; assessing and testing Codex, Claude Code, and desktop application configurations; managing authentication, local file access, and application security controls; evaluating new AI models, MCPs, connectors, and platform capabilities; and supporting API integrations and enterprise application connectivity. The role focuses on enterprise AI platforms, technical operations, identity and access management (IAM), governance, and security. Candidates must be available to work from 9:00 AM to 5:00 PM UK time.",
