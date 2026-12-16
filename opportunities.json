@@ -51,6 +51,32 @@
   "link": "https://www.cntxt.tech/careers/vision-language-action-annotator"
   },
   {
+  "company": "AVDUX",
+  "title": "AI Engineer",
+  "description": "AVDUX is hiring AI Engineers to build RAG pipelines and AI agents for real-world business applications. Candidates should have hands-on experience with RAG workflows, including document chunking, embeddings, vector databases, and retrieval evaluation. Experience building agentic systems with tool calling, multi-step workflows, and error handling is required. Strong Python programming and API integration skills are expected. Applicants must be able to demonstrate a project they have built and submit their resume along with one project link.",
+  "tags": [
+    "AI Engineer",
+    "Retrieval-Augmented Generation",
+    "RAG",
+    "AI Agents",
+    "Agentic AI",
+    "Python",
+    "LLMs",
+    "Vector Databases",
+    "Embeddings",
+    "Semantic Search",
+    "API Integration",
+    "Tool Calling",
+    "LangChain"
+  ],
+  "location": "Not Specified",
+  "duration": "Not Specified",
+  "highlight": "Hands-On RAG & AI Agents · Python · Real-World Business Applications · Project Portfolio Required",
+  "email": "avdux@avduxx.com",
+  "whatsapp": "",
+  "link": ""
+  },
+  {
   "company": "Vegam",
   "title": "Perception & AI Engineer Intern",
   "description": "Hiring interns to develop computer vision, deep learning, and perception solutions for real-world robotic applications. Responsibilities include building perception pipelines for object recognition, localization, and scene understanding; training, evaluating, and deploying AI models using tools such as PyTorch and OpenCV; and integrating and testing perception systems with ROS/ROS2 in simulation and on physical robots. The internship offers mentorship from robotics and AI experts, hands-on experience with real-world systems, and opportunities to work on deployable solutions. Applicants should submit a resume, GitHub profile or AI projects, and a two-line introduction.",
