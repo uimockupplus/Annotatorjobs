@@ -1,12 +1,12 @@
-/* EvalLoop Jobs chatbot — aligned with the landing page's black/red identity.
+/* EvalLoop Jobs chatbot — aligned with the landing page's slate-blue identity.
    Preserves the existing IDs and classes consumed by chatbot.js. */
 
 #evalbot-toggle, #evalbot-label, #evalbot {
   --ev-bg: var(--page, #000);
   --ev-ink: var(--text, #f4f4f4);
   --ev-muted: var(--dim, #9a9a9a);
-  --ev-accent: var(--red, #ff2d2d);
-  --ev-accent-deep: var(--red-deep, #d71515);
+  --ev-accent: var(--red, #a8c6de);
+  --ev-accent-deep: var(--red-deep, #355b7a);
   --ev-paper: var(--tile, #111);
   --ev-paper-2: var(--tile2, #1b1b1b);
   --ev-border: var(--line, #2a2a2a);
@@ -34,7 +34,7 @@
 #evalbot-label.show { opacity: 1; transform: translateY(0) scale(1); }
 #evalbot-label .evalbot-ai-dot {
   width: 7px; height: 7px; flex: none; border-radius: 50%;
-  background: var(--ev-accent); box-shadow: 0 0 12px rgba(255,45,45,.55);
+  background: var(--ev-accent); box-shadow: 0 0 12px rgba(125,165,200,.55);
   animation: evalbotPulse 1.8s ease-in-out infinite;
 }
 @keyframes evalbotPulse { 0%,100%{opacity:.55;transform:scale(.85)} 50%{opacity:1;transform:scale(1.15)} }
@@ -44,12 +44,12 @@
   width: 58px; height: 58px; padding: 0; display: grid; place-items: center;
   border: 1px solid var(--ev-accent-deep); border-radius: 50%;
   background: var(--ev-accent-deep); color: #fff;
-  box-shadow: 0 9px 28px rgba(215,21,21,.28);
+  box-shadow: 0 9px 28px rgba(45,85,118,.28);
   transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
 }
 #evalbot-toggle:hover {
   transform: translateY(-3px); background: var(--ev-accent);
-  border-color: var(--ev-accent); box-shadow: 0 13px 34px rgba(255,45,45,.32);
+  border-color: var(--ev-accent); box-shadow: 0 13px 34px rgba(125,165,200,.32);
 }
 #evalbot-toggle:focus-visible, #evalbot-send:focus-visible,
 #evalbot-close:focus-visible, .evalbot-suggestion:focus-visible {
@@ -96,7 +96,7 @@
 }
 .evalbot-icon::before {
   content:""; width:10px; height:10px; border-radius:50%;
-  background:var(--ev-accent); box-shadow:0 0 13px rgba(255,45,45,.48);
+  background:var(--ev-accent); box-shadow:0 0 13px rgba(125,165,200,.48);
 }
 .evalbot-title strong {
   display:block; color:var(--ev-ink); font:600 14px var(--head, Poppins, sans-serif);
@@ -199,7 +199,7 @@
   transition:border-color .18s ease, box-shadow .18s ease;
 }
 #evalbot-input::placeholder { color:var(--ev-placeholder); opacity:1; }
-#evalbot-input:focus { border-color:var(--ev-accent); box-shadow:0 0 0 3px rgba(255,45,45,.12); }
+#evalbot-input:focus { border-color:var(--ev-accent); box-shadow:0 0 0 3px rgba(125,165,200,.12); }
 #evalbot-send {
   width:44px; height:44px; flex:none; display:grid; place-items:center;
   border:1px solid var(--ev-accent-deep); border-radius:50%;
@@ -233,3 +233,10 @@
     animation:none !important; transition:none !important;
   }
 }
+
+/* Homepage identity: same logo and type */
+#evalbot-toggle,#evalbot-label,#evalbot{--head:Inter,system-ui,sans-serif}
+.evalbot-icon{border:0;background:radial-gradient(circle,#fff 0 4px,transparent 5px),linear-gradient(140deg,#9fb6c8,#1b4368 55%,#6d7a87)}.evalbot-icon::before{display:none}
+#evalbot-toggle,#evalbot-toggle:hover{border:1px solid rgba(255,255,255,.35);background:radial-gradient(circle,#fff 0 4px,transparent 5px),linear-gradient(140deg,#9fb6c8,#1b4368 55%,#6d7a87)}
+#evalbot-toggle .evalbot-toggle-icon{display:none}
+#evalbot-toggle.open .evalbot-toggle-close{opacity:1}
