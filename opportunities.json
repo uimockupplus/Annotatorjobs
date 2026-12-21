@@ -1,5 +1,28 @@
 [
   {
+  "company": "Codinglimits",
+  "title": "LLM Intern",
+  "description": "Codinglimits is hiring fresh graduates for an LLM Internship. Responsibilities include assisting with Large Language Model and Generative AI projects, supporting prompt engineering and model evaluation, conducting AI research and development, and helping build AI-powered applications. Candidates should have basic Python knowledge, familiarity with LLMs, Generative AI, and NLP, an understanding of Machine Learning, and good analytical and problem-solving skills. Any graduate can apply; freshers are welcome.",
+  "tags": [
+    "LLM Intern",
+    "Large Language Models",
+    "Generative AI",
+    "Prompt Engineering",
+    "Model Evaluation",
+    "Python",
+    "Natural Language Processing",
+    "Machine Learning",
+    "AI Research",
+    "AI Development"
+  ],
+  "location": "Not Specified",
+  "duration": "Internship",
+  "highlight": "Freshers Welcome · Any Graduate · LLM & Generative AI Projects",
+  "email": "keerthi.dumpalagadda@codinglimits.com",
+  "whatsapp": "",
+  "link": ""
+  },
+  {
   "company": "Artech Information Systems",
   "title": "Data Annotator",
   "description": "Hiring Data Annotators for an onsite MNC client in Bangalore. Candidates will work on image, video, and text annotation to create accurately labeled datasets for AI and machine learning applications, including object detection, image classification, and semantic segmentation. Responsibilities include annotating objects, regions, and features using bounding boxes, points, polygons, and masks; labeling temporal information in videos, including object tracking, key frames, actions, and events; reviewing annotations for accuracy and consistency; following project-specific guidelines; and collaborating with team members and stakeholders to resolve annotation-related issues. The job description specifies two years of experience in image or video labeling, while the initial requirement mentions one year. Graduation is required.",
@@ -99,7 +122,7 @@
   "location": "Bengaluru / Hubli, India",
   "duration": "6 Months",
   "highlight": "Immediate Start · 6-Month Internship · Bengaluru / Hubli · Real-World Robotics & AI Projects",
-  "email": "careers@vegam.co; rani@vegam.co",
+  "email": "careers@vegam.co",
   "whatsapp": "",
   "link": ""
   },
