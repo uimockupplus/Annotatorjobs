@@ -1,5 +1,29 @@
 [
   {
+  "company": "Metrum AI",
+  "title": "AI Engineering Intern",
+  "description": "Metrum AI is offering a 3-month AI Engineering Internship for aspiring AI engineers to gain practical industry experience. Eligible applicants include 2026 graduates and 2027 students undertaking their final-semester internship. Candidates must hold or be pursuing B.Tech, BE, M.Tech, M.Sc, or MCA in Computer Science, AI/ML, ECE, or related fields. Strong Python fundamentals are required. Benefits include hands-on industry experience, a monthly stipend of ₹50,000, and an internship certificate upon successful completion.",
+  "tags": [
+    "AI Engineering Intern",
+    "Artificial Intelligence",
+    "Python",
+    "Machine Learning",
+    "AI/ML",
+    "Computer Science",
+    "ECE",
+    "B.Tech",
+    "M.Tech",
+    "M.Sc",
+    "MCA"
+  ],
+  "location": "Bengaluru, Karnataka, India",
+  "duration": "3 Months",
+  "highlight": "₹50,000/Month Stipend · 2026 Graduates & 2027 Final-Semester Students · Strong Python Required · Apply Before 31 December 2026",
+  "email": "",
+  "whatsapp": "",
+  "link": "https://metrum.zohorecruit.in/jobs/Careers/67667000001427002/Internship---AI-Engineering"
+  },
+  {
   "company": "Deccan AI",
   "title": "AI Safety Evaluator – Memory & Sensitive Data",
   "description": "Deccan AI is hiring AI Safety Evaluators for a project with a leading AI lab. Candidates will evaluate AI assistants' memory, recall, and ability to handle sensitive information safely. Openings are available for Hindi (2 positions), English (2 positions), and Hinglish (2 positions). Applicants must have native or near-native fluency in at least one of these languages, strong written English communication skills, excellent attention to detail, and analytical skills. Previous experience in AI data annotation, model evaluation, RLHF, or search quality rating is preferred. Selection involves an online assessment and interview.",
