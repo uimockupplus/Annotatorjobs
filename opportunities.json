@@ -49,6 +49,31 @@
   "link": "https://tally.so/r/NqA7xj"
   },
   {
+  "company": "TL RegTech",
+  "title": "AI/ML Intern",
+  "description": "Hiring AI/ML Interns for a 6-month paid remote internship. Eligible candidates include students pursuing or graduates of B.E./B.Tech in Computer Science, AI/ML, or related engineering disciplines. Candidates should have strong Python programming skills, a basic understanding of TensorFlow or PyTorch, and hands-on experience with LangChain or Microsoft AutoGen. Academic or live project experience in AI/ML, LLMs, or RAG is required. IIT/NIT candidates are preferred. Interns will gain practical exposure to LLMs, RAG pipelines, Generative AI applications, and real-world AI projects. An internship certificate and recommendation will be provided upon successful completion. Applicants should email their updated CV with the subject line 'AI/ML Internship_College Name'.",
+  "tags": [
+    "AI/ML Intern",
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Generative AI",
+    "Python",
+    "TensorFlow",
+    "PyTorch",
+    "LangChain",
+    "Microsoft AutoGen",
+    "LLMs",
+    "RAG",
+    "AI Projects"
+  ],
+  "location": "Remote, India",
+  "duration": "6 Months",
+  "highlight": "Paid Remote Internship · 6 Months · IIT/NIT Candidates Preferred · LLM & RAG Projects · Certificate and Recommendation on Successful Completion",
+  "email": "hr@tlregtech.com",
+  "whatsapp": "",
+  "link": ""
+  },
+  {
   "company": "STAGE X SPACE",
   "title": "AI / LLM Engineer",
   "description": "STAGE X SPACE is hiring freshers for AI / LLM Engineer roles with 0–1 year of experience and no prior full-time work experience. Responsibilities include building Retrieval-Augmented Generation (RAG) systems using embeddings and vector databases, developing AI agents with tools and orchestration, and designing evaluations for LLM quality and safety. Candidates should have Python knowledge, curiosity about LLMs, prompt engineering and APIs, along with a strong sense of ownership and eagerness to learn. Applicants must complete a virtual interview booking and submit their resume by email.",
