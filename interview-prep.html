@@ -19,10 +19,10 @@
 </script>
 <style>
 /* EvalLoop Jobs — shared design (matches the homepage) */
-:root{--page:#000;--card:#0e0e0e;--text:#fff;--dim:#a0a0a0;--line:#242424;--red:#ff2d2d;--red-deep:#d71515;
+:root{--page:#000;--card:#0e0e0e;--text:#fff;--dim:#a0a0a0;--line:#242424;--red:#355b7a;--red-deep:#355b7a;
   --head:Poppins,Inter,system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--tile:var(--card);--tile2:#1b1b1b;--off:var(--line);
   --bg:var(--page);--ink:var(--text);--muted:var(--dim);--paper:var(--card);--border:var(--line);--blue:var(--red-deep);--cyan:var(--red);--lime:var(--red-deep);--white:#fff}
-:root[data-theme="light"]{--page:#f6f6f6;--card:#fff;--text:#0a0a0a;--dim:#5c5c5c;--line:#e4e4e4;--tile2:#f1f1f1;--red:#d71515}
+:root[data-theme="light"]{--page:#f6f6f6;--card:#fff;--text:#0a0a0a;--dim:#5c5c5c;--line:#e4e4e4;--tile2:#f1f1f1;--red:#355b7a}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--page);color:var(--text);font:400 15px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -45,7 +45,7 @@ em{font-style:normal}
 .btn,.jobs-apply-button,.jobs-contact-button,.jobs-load-more,.jobs-state-button,.jobs-mobile-filter-button,.jobs-filter-mobile-actions button,.interview-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:none;font:500 13.5px var(--head);white-space:nowrap}
 .btn:hover,.jobs-contact-button:hover,.jobs-load-more:hover,.jobs-state-button:hover,.jobs-mobile-filter-button:hover{border-color:var(--text)}
 .btn-red,.btn-solid,.jobs-apply-button,.jobs-filter-mobile-actions .jobs-mobile-apply{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
-.btn-red:hover,.btn-solid:hover,.jobs-apply-button:hover{background:#b90f0f;border-color:#b90f0f;color:#fff}
+.btn-red:hover,.btn-solid:hover,.jobs-apply-button:hover{background:#355b7a;border-color:#355b7a;color:#fff}
 .btn:disabled{opacity:.6;cursor:wait}
 
 /* header */
@@ -275,6 +275,25 @@ footer{margin-top:64px;border-top:1px solid var(--line);background:var(--card);f
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.dock,.skip-link,.foot-links{display:none}}
+</style>
+<style>
+:root,:root[data-theme="dark"]{--page:#0c1218;--card:#111a22;--tile2:#18232e;--text:#eef2f5;--dim:#97a6b3;--line:#22303c;--red:#a8c6de;--red-deep:#355b7a;--glow:rgba(125,165,200,.12);--shadow:none;--r:10px}
+:root[data-theme="light"]{--page:#f5f7f8;--card:#fff;--tile2:#ebeff2;--text:#122231;--dim:#556674;--line:#dde3e8;--red:#2d5576;--red-deep:#2d5576;--glow:rgba(45,85,118,.08);--shadow:none}
+:root{--head:Inter,system-ui,sans-serif;--mist:radial-gradient(45% 75% at 30% 30%,#163a5e 0,transparent 75%),radial-gradient(35% 50% at 2% 8%,#8fa5b6 0,transparent 75%),radial-gradient(55% 85% at 92% 28%,#8d949c 0,transparent 80%),radial-gradient(50% 60% at 12% 85%,#1d4266 0,transparent 80%),linear-gradient(160deg,#48708e,#66727e 55%,#46515d)}
+:root{--mist:radial-gradient(45% 75% at 30% 30%,#163a5e 0,transparent 75%),radial-gradient(35% 50% at 2% 8%,#8fa5b6 0,transparent 75%),radial-gradient(55% 85% at 92% 28%,#8d949c 0,transparent 80%),radial-gradient(50% 60% at 12% 85%,#1d4266 0,transparent 80%),linear-gradient(160deg,#48708e,#66727e 55%,#46515d)}
+:root,:root[data-theme="dark"]{--tile:#111a22;--off:#22303c;--head:Inter,system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
+:root[data-theme="light"]{--tile:#fff;--off:#dde3e8}
+body{background:var(--page);color:var(--text)}
+h1,h2,h3{font-weight:500}b,strong,th{font-weight:600}
+.hero{margin:12px;padding:64px 0 40px;border:0;border-radius:18px;background:var(--mist);color:#fff;text-align:left}
+.hero h1{font-weight:400;letter-spacing:-.025em;color:#fff}
+.hero :is(h1 *,p,span,a,li){color:inherit}
+.hero :is(.meta-card,.topic-chip){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}
+.hero :is(.search-panel,form){background:var(--card);color:var(--text);border-radius:14px}
+.hero p{margin-left:0;margin-right:0;text-align:left}.hero .wrap>*{justify-content:flex-start}
+.btn{border-radius:999px}
+.btn-red,.btn-solid{background:#355b7a;border-color:#355b7a;color:#fff}
+:is(input,select,textarea){border-radius:10px}
 </style>
 </head>
 <body>
