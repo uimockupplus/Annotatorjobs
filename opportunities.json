@@ -1,5 +1,33 @@
 [
   {
+  "company": "Matter Motor Works",
+  "title": "GET/PGET – AI/ML Engineer (Generative AI Applications)",
+  "description": "Matter Motor Works is hiring Graduate Engineer Trainees (GET) and Post Graduate Engineer Trainees (PGET) for AI/ML roles focused on Generative AI applications. Eligible candidates include 2025 and 2026 graduates (freshers) and interns graduating in 2027. Applicants should have strong Python programming skills, a good understanding of Machine Learning and Deep Learning, and hands-on experience building Generative AI projects. Practical exposure to LLMs, RAG, LangChain, LangGraph, AI agents, chatbots, OpenAI APIs, and other LLM APIs is expected. Candidates should understand application development, implementation, and problem-solving. The role offers opportunities to build and deploy real-world Generative AI applications, work on intelligent solutions within the EV ecosystem, and participate in in-house product development and engineering innovation.",
+  "tags": [
+    "AI/ML Engineer",
+    "GET",
+    "PGET",
+    "Generative AI",
+    "Python",
+    "Machine Learning",
+    "Deep Learning",
+    "LLMs",
+    "RAG",
+    "LangChain",
+    "LangGraph",
+    "AI Agents",
+    "AI Chatbots",
+    "OpenAI API",
+    "EV Technology"
+  ],
+  "location": "Ahmedabad, Gujarat, India",
+  "duration": "Full-Time / Internship",
+  "highlight": "Freshers Welcome · 2025 & 2026 Graduates · 2027 Graduating Interns · Generative AI & LLM Projects · Real-World EV Applications",
+  "email": "damini.asoda@matter.in",
+  "whatsapp": "",
+  "link": ""
+  },
+  {
   "company": "Metrum AI",
   "title": "AI Engineering Intern",
   "description": "Metrum AI is offering a 3-month AI Engineering Internship for aspiring AI engineers to gain practical industry experience. Eligible applicants include 2026 graduates and 2027 students undertaking their final-semester internship. Candidates must hold or be pursuing B.Tech, BE, M.Tech, M.Sc, or MCA in Computer Science, AI/ML, ECE, or related fields. Strong Python fundamentals are required. Benefits include hands-on industry experience, a monthly stipend of ₹50,000, and an internship certificate upon successful completion.",
