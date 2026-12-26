@@ -1,5 +1,30 @@
 [
   {
+  "company": "TIC Private Limited",
+  "title": "AI and Product Development Intern",
+  "description": "TIC Private Limited is hiring enthusiastic freshers for AI and Product Development Intern positions at its Global Delivery Center in Belagavi. Responsibilities include developing and testing features using Python or JavaScript, building AI agent workflows, integrating APIs, and exploring real-world AI and product development projects. Eligible candidates include final-year students and recent graduates with basic programming knowledge and a strong interest in AI and product development. Experience with APIs, LLMs, or personal AI projects is an advantage. Applicants should keep their resume and GitHub profile link ready to showcase their work.",
+  "tags": [
+    "AI Intern",
+    "Product Development Intern",
+    "Artificial Intelligence",
+    "Python",
+    "JavaScript",
+    "AI Agents",
+    "Agentic AI",
+    "API Integration",
+    "LLMs",
+    "Generative AI",
+    "Product Development",
+    "Freshers"
+  ],
+  "location": "Belagavi, Karnataka, India (Global Delivery Center)",
+  "duration": "Internship",
+  "highlight": "Freshers Welcome · Final-Year Students & Recent Graduates · AI Agent Workflows · Python / JavaScript · GitHub Projects Preferred",
+  "email": "",
+  "whatsapp": "",
+  "link": "https://script.google.com/macros/s/AKfycbxlu50AiFL8V-jGIOLCbclKAHyF72ACtuOn4NkfTavdXhH3Do9SISeqrgKr_YMVvZJp/exec"
+  },
+  {
   "company": "Matter Motor Works",
   "title": "GET/PGET – AI/ML Engineer (Generative AI Applications)",
   "description": "Matter Motor Works is hiring Graduate Engineer Trainees (GET) and Post Graduate Engineer Trainees (PGET) for AI/ML roles focused on Generative AI applications. Eligible candidates include 2025 and 2026 graduates (freshers) and interns graduating in 2027. Applicants should have strong Python programming skills, a good understanding of Machine Learning and Deep Learning, and hands-on experience building Generative AI projects. Practical exposure to LLMs, RAG, LangChain, LangGraph, AI agents, chatbots, OpenAI APIs, and other LLM APIs is expected. Candidates should understand application development, implementation, and problem-solving. The role offers opportunities to build and deploy real-world Generative AI applications, work on intelligent solutions within the EV ecosystem, and participate in in-house product development and engineering innovation.",
