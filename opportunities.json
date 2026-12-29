@@ -1,5 +1,34 @@
 [
   {
+  "company": "Systech Corp",
+  "title": "Data Management – Data Annotator (Robotics Projects)",
+  "description": "Systech Corp is hiring experienced Data Annotators for robotics-related AI and Machine Learning projects. Candidates must have hands-on experience with robotics datasets and image, video, and visual data annotation. Responsibilities include object detection, image classification, semantic segmentation, bounding box drawing, polygon and mask annotation, keypoint annotation, video object tracking, movement trajectory annotation, key-frame identification, and action/event labeling. The role also involves reviewing and validating annotations to ensure data quality, accuracy, and consistency while following project-specific guidelines and collaborating with stakeholders.",
+  "tags": [
+    "Data Annotation",
+    "Robotics",
+    "AI",
+    "Machine Learning",
+    "Image Annotation",
+    "Video Annotation",
+    "Object Detection",
+    "Image Classification",
+    "Semantic Segmentation",
+    "Bounding Boxes",
+    "Polygon Annotation",
+    "Mask Annotation",
+    "Keypoint Annotation",
+    "Object Tracking",
+    "Temporal Annotation",
+    "Quality Assurance"
+  ],
+  "location": "Not Specified",
+  "duration": "Not Specified",
+  "highlight": "2+ Years Experience | Robotics Annotation Experience Mandatory",
+  "email": "Sharoon.B@systechcorp.in",
+  "whatsapp": "",
+  "link": ""
+ },
+  {
   "company": "AAVIL Inc",
   "title": "AI/ML Developer",
   "description": "AAVIL Inc is hiring AI/ML Developers for full-time remote positions. The role is open to fresh graduates and candidates with 0–1 year of relevant experience. Candidates should have strong fundamentals in Artificial Intelligence and Machine Learning, Python, and ML frameworks such as TensorFlow, PyTorch, and Scikit-learn. Strong full-stack development knowledge is required, including frontend technologies (HTML, CSS, JavaScript, React.js), backend technologies (Node.js, Python, Django, or FastAPI), REST APIs, and SQL/MongoDB databases. Responsibilities involve integrating AI/ML models with web applications. Candidates must be immediate joiners and willing to sign a 2-year service bond.",
