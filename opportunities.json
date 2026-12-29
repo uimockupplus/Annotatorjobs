@@ -1,5 +1,36 @@
 [
   {
+  "company": "Marktine (Vaarta.ai)",
+  "title": "Junior AI Agent Engineer (Python / Generative AI)",
+  "description": "Marktine is hiring Junior AI Agent Engineers for its AI product Vaarta.ai. The role involves building production-ready AI agents that interact with applications, APIs, and tools. Responsibilities include tool engineering using REST APIs and MCP, agent loop engineering, context and memory management, AI evaluations, multi-model testing, AI safety and permissions, and writing reliable Python code. Candidates should have knowledge of Python, asynchronous programming, backend development, REST APIs, JSON, Git, SQL, LLM integrations, prompt engineering, structured outputs, tool calling, automated testing, debugging, and API security. Fresh graduates with internships, freelance experience, or independent AI/LLM projects are welcome.",
+  "tags": [
+    "AI Agents",
+    "Agentic AI",
+    "Python",
+    "Generative AI",
+    "LLMs",
+    "MCP",
+    "REST APIs",
+    "OpenAI",
+    "Claude",
+    "Gemini",
+    "Backend Development",
+    "API Integration",
+    "Prompt Engineering",
+    "Tool Calling",
+    "Pytest",
+    "SQL",
+    "Git",
+    "AI Evaluation"
+  ],
+  "location": "Jaipur, Rajasthan, India (Onsite)",
+  "duration": "Not Specified",
+  "highlight": "Freshers Welcome | 0–1 Year Experience",
+  "email": "sanjay.pandey@marktine.com",
+  "whatsapp": "",
+  "link": ""
+  },
+  {
   "company": "HybrowLabs",
   "title": "AI/ML, GenAI & RAG Developer",
   "description": "HybrowLabs is hiring talented AI/ML, Generative AI, and RAG Developers to build intelligent applications. Candidates should have hands-on experience in Python, AI/ML, LLM-based applications, RAG architecture, vector databases, embeddings, semantic search, and information retrieval.",
