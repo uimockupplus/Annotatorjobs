@@ -1,5 +1,29 @@
 [
   {
+  "company": "HybrowLabs",
+  "title": "AI/ML, GenAI & RAG Developer",
+  "description": "HybrowLabs is hiring talented AI/ML, Generative AI, and RAG Developers to build intelligent applications. Candidates should have hands-on experience in Python, AI/ML, LLM-based applications, RAG architecture, vector databases, embeddings, semantic search, and information retrieval.",
+  "tags": [
+    "AI/ML",
+    "Generative AI",
+    "GenAI",
+    "RAG",
+    "Python",
+    "LLMs",
+    "Qdrant",
+    "Vector Databases",
+    "Embeddings",
+    "Semantic Search",
+    "Information Retrieval"
+  ],
+  "location": "Not Specified",
+  "duration": "Not Specified",
+  "highlight": "2–4 Years Experience",
+  "email": "hiring@hybrowlabs.com",
+  "whatsapp": "",
+  "link": ""
+  },
+  {
   "company": "NeuroX System Ltd.",
   "title": "AI/ML Engineer",
   "description": "NeuroX System Ltd. is hiring passionate and talented AI/ML Engineers to work on Artificial Intelligence, Machine Learning, and innovative technology solutions. Candidates should have foundational knowledge of Python programming, machine learning, data science libraries, deep learning, and NLP.",
