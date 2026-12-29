@@ -1,5 +1,22 @@
 [
   {
+  "company": "Impetus",
+  "title": "AI/ML Engineer",
+  "description": "Impetus is hiring AI/ML Engineers to join its Artificial Intelligence and Machine Learning team. Candidates must hold a B.Tech degree from premier or top-tier institutes. Immediate joiners are preferred.",
+  "tags": [
+    "AI",
+    "Machine Learning",
+    "AI/ML",
+    "Artificial Intelligence"
+  ],
+  "location": "Indore, Madhya Pradesh, India",
+  "duration": "Not Specified",
+  "highlight": "0.6–2 Years Experience | B.Tech from Premier/Top-Tier Institutes Only | Immediate Joiners Preferred",
+  "email": "priya.pandey@impetus.com",
+  "whatsapp": "",
+  "link": ""
+  },
+  {
   "company": "Marktine (Vaarta.ai)",
   "title": "Junior AI Agent Engineer (Python / Generative AI)",
   "description": "Marktine is hiring Junior AI Agent Engineers for its AI product Vaarta.ai. The role involves building production-ready AI agents that interact with applications, APIs, and tools. Responsibilities include tool engineering using REST APIs and MCP, agent loop engineering, context and memory management, AI evaluations, multi-model testing, AI safety and permissions, and writing reliable Python code. Candidates should have knowledge of Python, asynchronous programming, backend development, REST APIs, JSON, Git, SQL, LLM integrations, prompt engineering, structured outputs, tool calling, automated testing, debugging, and API security. Fresh graduates with internships, freelance experience, or independent AI/LLM projects are welcome.",
