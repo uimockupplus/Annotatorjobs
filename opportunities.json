@@ -1,5 +1,24 @@
 [
   {
+  "company": "InfoOrigin",
+  "title": "AI Developer Trainee (Python + AI)",
+  "description": "InfoOrigin is inviting applications from passionate freshers and experienced professionals for Python + AI Engineer opportunities. The role includes job and training opportunities at Dehradun, Uttarakhand, and an additional job location at Gondia, Maharashtra. Candidates from the 2025, 2026, and 2027 graduating batches are eligible. Applicants must be comfortable working at either of the specified locations.",
+  "tags": [
+    "Python",
+    "Artificial Intelligence",
+    "AI Development",
+    "Python + AI",
+    "AI Engineer",
+    "AI Developer Trainee"
+  ],
+  "location": "Dehradun, Uttarakhand / Gondia, Maharashtra",
+  "duration": "Not Specified",
+  "highlight": "Freshers & Experienced | 2025, 2026 & 2027 Pass-outs Eligible | Job & Training Opportunity",
+  "email": "deepak.negi@infoorigin.com",
+  "whatsapp": "",
+  "link": ""
+  },
+  {
   "company": "Systech Corp",
   "title": "Data Management – Data Annotator (Robotics Projects)",
   "description": "Systech Corp is hiring experienced Data Annotators for robotics-related AI and Machine Learning projects. Candidates must have hands-on experience with robotics datasets and image, video, and visual data annotation. Responsibilities include object detection, image classification, semantic segmentation, bounding box drawing, polygon and mask annotation, keypoint annotation, video object tracking, movement trajectory annotation, key-frame identification, and action/event labeling. The role also involves reviewing and validating annotations to ensure data quality, accuracy, and consistency while following project-specific guidelines and collaborating with stakeholders.",
