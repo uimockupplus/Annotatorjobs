@@ -1,5 +1,34 @@
 [
   {
+  "company": "OMKA TECH",
+  "title": "Junior AI Engineer",
+  "description": "OMKA TECH is hiring Junior AI Engineers, with freshers welcome, for a full-time work-from-office role in Noida. Candidates should have knowledge of Python or JavaScript, AI coding tools such as Claude Code and Cursor, APIs, databases, Git, n8n automation, RAG, and multi-agent workflows. Familiarity with FastAPI, Node.js, or Next.js is an advantage. Applicants must email their updated CV, GitHub or live project links, a 3–4 line description of an AI project they have built and a bug they solved, along with their current city and earliest joining date. Use the email subject 'Junior AI Engineer'.",
+  "tags": [
+    "Junior AI Engineer",
+    "Freshers",
+    "Python",
+    "JavaScript",
+    "Claude Code",
+    "Cursor",
+    "AI Coding Tools",
+    "API Integration",
+    "Databases",
+    "Git",
+    "n8n Automation",
+    "RAG",
+    "Multi-Agent Workflows",
+    "FastAPI",
+    "Node.js",
+    "Next.js"
+  ],
+  "location": "Sector 63, Noida, Uttar Pradesh, India (Work from Office)",
+  "duration": "Full-Time",
+  "highlight": "Freshers Welcome · Full-Time Onsite · RAG & Multi-Agent Workflows · AI Coding Tools · GitHub / Live Projects Required",
+  "email": "hiring@omkatech.com",
+  "whatsapp": "",
+  "link": ""
+  },
+  {
   "company": "Datovia Playhouse",
   "title": "Indian English AI Evaluator",
   "description": "Hiring skilled and detail-oriented Indian English AI Evaluators to assess audio and text data. Responsibilities include identifying and labeling issues in audio and text according to project guidelines; evaluating pronunciation accuracy, speech naturalness, Indian English accent consistency, and other specified criteria; reviewing audio recordings, annotations, and evaluation results for errors and inconsistencies; providing clear feedback and justifications for evaluation decisions; and maintaining consistent quality standards while following project guidelines.",
