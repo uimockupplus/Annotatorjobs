@@ -1,5 +1,29 @@
 [
   {
+  "company": "dubdub",
+  "title": "AI Engineer Intern – Content Engine",
+  "description": "dubdub is hiring an AI Engineer Intern to build an intelligent content engine that identifies user interests, converts them into interactive game ideas, tests them with real players, and continuously improves based on feedback. Candidates should have hands-on experience shipping an LLM-based project, identifying its limitations, evaluating performance, and implementing improvements. Applicants must share a link to a completed LLM project along with a brief explanation of what they improved and how they measured its success.",
+  "tags": [
+    "AI Engineer Intern",
+    "LLMs",
+    "Generative AI",
+    "Python",
+    "AI Content Generation",
+    "LLM Evaluation",
+    "Prompt Engineering",
+    "AI Product Development",
+    "User Behaviour Analysis",
+    "Game Development",
+    "Data-Driven AI"
+  ],
+  "location": "Bangalore, Karnataka, India (Remote Considered for Excellent Candidates)",
+  "duration": "6 Months",
+  "highlight": "₹50,000/Month Stipend · 6-Month Internship · Remote Considered for Excellent Candidates · Shipped LLM Project Required",
+  "email": "supan@godubdub.com",
+  "whatsapp": "",
+  "link": ""
+  },
+  {
   "company": "Algominds",
   "title": "Generative AI Engineer",
   "description": "Algominds is hiring a Generative AI Engineer with hands-on experience building and deploying real-world AI products. Candidates should have strong knowledge of LLMs, RAG pipelines, AI agents, Python, FastAPI, and API integrations. Required technical skills include LangChain, LangGraph, vector databases, embeddings, prompt engineering, evaluation frameworks, production deployment, and MLOps. Applicants should have practical experience developing production-ready AI solutions rather than only experimental demos. The role follows a remote work arrangement with working hours from 8 PM to 2 AM.",
