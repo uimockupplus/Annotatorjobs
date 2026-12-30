@@ -1,5 +1,27 @@
 [
   {
+    "id": "coforge",
+    "company": "Coforge",
+    "role": "Agentic AI Engineer",
+    "logo": "/assets/coforge.avif",
+    "description": "Practise three interview rounds covering AI agents, LangGraph, tool calling, hybrid RAG, AWS AgentCore, guardrails, and monitoring.",
+    "topics": [
+      "AI Agents & Multi-Agent Systems",
+      "LangGraph",
+      "Tool Calling & Memory",
+      "Agent Evaluation & Reliability",
+      "Hybrid Search & Reranking",
+      "AWS Bedrock AgentCore",
+      "Guardrails & Monitoring"
+    ],
+    "question_count": 13,
+    "difficulty": "Intermediate-Advanced",
+    "updated_at": "2026-12-30",
+    "source_type": "candidate_reported",
+    "verified": false,
+    "page": "interviews/coforge.html"
+  },
+  {
     "id": "zomato-ai-ml",
     "company": "Zomato",
     "role": "AI/ML Engineer",
