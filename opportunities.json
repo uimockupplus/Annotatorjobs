@@ -1,5 +1,35 @@
 [
   {
+  "company": "Algominds",
+  "title": "Generative AI Engineer",
+  "description": "Algominds is hiring a Generative AI Engineer with hands-on experience building and deploying real-world AI products. Candidates should have strong knowledge of LLMs, RAG pipelines, AI agents, Python, FastAPI, and API integrations. Required technical skills include LangChain, LangGraph, vector databases, embeddings, prompt engineering, evaluation frameworks, production deployment, and MLOps. Applicants should have practical experience developing production-ready AI solutions rather than only experimental demos. The role follows a remote work arrangement with working hours from 8 PM to 2 AM.",
+  "tags": [
+    "Generative AI Engineer",
+    "Generative AI",
+    "LLMs",
+    "RAG",
+    "AI Agents",
+    "Agentic AI",
+    "Python",
+    "FastAPI",
+    "API Integration",
+    "LangChain",
+    "LangGraph",
+    "Vector Databases",
+    "Embeddings",
+    "Prompt Engineering",
+    "LLM Evaluation",
+    "MLOps",
+    "Production Deployment"
+  ],
+  "location": "Remote",
+  "duration": "Not Specified",
+  "highlight": "Remote Opportunity · 8 PM–2 AM Shift · Hands-On Production AI Product Experience Required · LLMs, RAG & AI Agents",
+  "email": "hr@algomindsltd.com",
+  "whatsapp": "",
+  "link": ""
+  },
+  {
   "company": "Outmarch",
   "title": "Computer Vision Engineer Intern / AI-ML Intern",
   "description": "Outmarch is hiring freshers for paid Computer Vision Engineer and AI-ML Internship opportunities at its Pune office. Interns will work on AI-powered retail automation solutions involving product identification, shelf monitoring, planogram compliance, and visual audits. Responsibilities include developing and training object detection and classification models using YOLO, PyTorch, and OpenCV; preparing datasets through image annotation, preprocessing, and data augmentation; implementing image similarity search and feature extraction using deep learning models; developing Python scripts and integrating ML models with backend APIs; evaluating and optimizing model accuracy and inference speed; assisting with model deployment using Docker and AWS; working with JSON, MongoDB, and automated data pipelines; and collaborating with engineering, QA, and product teams. Required skills include Python, JavaScript, OpenCV, YOLO, Ultralytics, PyTorch, TensorFlow, CNNs, Transfer Learning, FAISS, CLIP, DINOv2, ResNet, NumPy, Pandas, REST APIs, Node.js, AWS S3, Lambda, ECR, Docker, and MongoDB.",
