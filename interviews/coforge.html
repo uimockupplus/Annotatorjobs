@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0c1218">
+<title>Coforge Agentic AI Engineer Interview Questions | EvalLoop Jobs</title>
+  <meta
+    name="description" content="Coforge Agentic AI Engineer interview preparation: 13 questions with clear answers on agents, LangGraph, RAG, AgentCore and production design."
+  >
+<meta name="robots" content="index,follow">
+<link
+    rel="canonical"
+    href="https://annotatorjobs.vercel.app/interviews/coforge.html"
+  >
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CWMRL2H5C7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CWMRL2H5C7');
+</script>
+<script>
+(() => {
+  let t = 'dark';
+  try { if (localStorage.getItem('evalloop-theme') === 'light') t = 'light'; } catch {}
+  document.documentElement.dataset.theme = t;
+  document.documentElement.style.colorScheme = t;
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231b4368'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../chatbot.css">
+<style>
+/* ===== EvalLoop Jobs theme (same tokens and components as the homepage) ===== */
+:root,:root[data-theme="dark"]{--page:#0c1218;--card:#111a22;--tile2:#18232e;--text:#eef2f5;--dim:#97a6b3;--line:#22303c;--red:#a8c6de;--red-deep:#355b7a;--r:10px}
+:root[data-theme="light"]{--page:#f5f7f8;--card:#fff;--tile2:#ebeff2;--text:#122231;--dim:#556674;--line:#dde3e8;--red:#2d5576;--red-deep:#2d5576}
+:root{--head:Inter,system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--display:Poppins,Inter,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --mist:radial-gradient(34% 55% at 89% 5%,#d8dbdd 0,rgba(216,219,221,0) 100%),radial-gradient(30% 48% at 37% 0,#5a87ae 0,rgba(90,135,174,0) 100%),radial-gradient(32% 62% at 2% 32%,#0f3b68 0,#0f3b68 15%,rgba(15,59,104,0) 100%),radial-gradient(36% 50% at 41% 58%,#839bb5 0,rgba(131,155,181,0) 100%),radial-gradient(48% 60% at 78% 38%,#bbc1c8 0,rgba(187,193,200,0) 100%),radial-gradient(30% 45% at 0 100%,#35537a 0,rgba(53,83,122,0) 100%),linear-gradient(180deg,#54789d 0,#8b9bae 45%,#6f7d8d 80%,#65707c 100%);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--page);color:var(--text);font:400 15px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3,h4{font-family:var(--head);font-weight:400;line-height:1.25;letter-spacing:-.02em}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.skip-link{position:fixed;left:16px;top:-90px;z-index:200;background:var(--red-deep);color:#fff;padding:10px 16px;border-radius:8px}
+.skip-link:focus{top:12px}
+.card{border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font:500 13.5px var(--head);white-space:nowrap;transition:.2s}
+.btn:hover{border-color:var(--text)}
+.btn-red,.btn-red:hover{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
+.btn-red:hover{background:#27465f;border-color:#27465f}
+
+/* Header: sits on the hero, as on the homepage */
+.dock{position:absolute;top:0;left:0;right:0;z-index:100;color:#fff}
+.bar{position:relative;top:28px;display:flex;align-items:center;gap:20px;height:68px;width:min(1240px,100% - 88px)}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto;font:500 17px var(--head);letter-spacing:-.01em;white-space:nowrap}
+.brand i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#fff 0 4px,transparent 5px),linear-gradient(140deg,#9fb6c8,#1b4368 55%,#6d7a87)}
+.nav{display:flex;gap:6px;font-size:14px}
+.nav a{padding:7px 14px;border-radius:999px;transition:.2s}
+.nav a:hover,.nav a[aria-current]{background:rgba(255,255,255,.14)}
+.round{display:grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:none;transition:.2s}
+.round:hover{border-color:#fff}
+.theme-icon{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.dock .bar>.btn{background:#fff;border-color:#fff;color:#0c1218}
+.dock .bar>.btn:hover{background:#e6edf3}
+.dock :focus-visible,.hero :focus-visible,.preparation-section :focus-visible{outline-color:#fff}
+.menu-toggle,.nav .m-only{display:none}
+.menu-toggle span{width:16px;height:10px;border-block:2px solid currentColor}
+
+/* Hero */
+.hero{position:relative;isolation:isolate;margin:12px;padding:128px 0 34px;border-radius:18px;background:var(--mist);color:#fff}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background:var(--grain)}
+.hero .wrap{width:min(1240px,100% - 64px)}
+.crumbs{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:44px;font-size:13px;color:rgba(255,255,255,.75)}
+.crumbs a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.crumbs [aria-current]{color:#fff}
+.company{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.logo{display:grid;place-items:center;width:46px;height:46px;flex:none;overflow:hidden;border-radius:12px;background:#fff;color:#000;font:600 18px var(--head)}
+.logo img{width:100%;height:100%;object-fit:contain;padding:7px}
+.company small{display:block;font-size:12.5px;color:rgba(255,255,255,.75)}
+.company b{font:500 17px var(--head)}
+.hero h1{font:400 clamp(2.9rem,6.9vw,5.55rem)/1.025 var(--display);letter-spacing:-.045em}
+.hero h1 span{display:block;color:rgba(255,255,255,.62)}
+.hero .lead{max-width:600px;margin-top:18px;font-size:clamp(1rem,1.6vw,1.2rem);line-height:1.55;color:rgba(255,255,255,.86)}
+.hero .lead strong{font-weight:500;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chip{display:inline-flex;align-items:center;min-height:31px;padding:0 14px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(255,255,255,.06);font-size:13px;color:rgba(255,255,255,.92);transition:.2s}
+.chip:hover{border-color:#fff}
+.facts{display:flex;flex-wrap:wrap;gap:18px 72px;margin:56px 0 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.28)}
+.facts dt{font-size:12.5px;color:rgba(255,255,255,.75)}
+.facts dd{margin:2px 0 0;font-weight:600}
+
+/* Three columns, as on the homepage */
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr) 280px;gap:24px;align-items:start;margin-top:36px}
+.side{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.toc{padding:8px 14px}
+.toc summary{display:flex;justify-content:space-between;align-items:center;padding:10px 6px;font-size:16px;cursor:pointer;list-style:none}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:"+";color:var(--dim);font-size:18px}
+.toc[open] summary::after{content:"−"}
+.toc ol{margin:0 0 6px;padding:0;list-style:none}
+.toc a{display:flex;gap:12px;padding:10px 8px;border-radius:8px;font-size:13.5px;line-height:1.45;color:var(--dim);transition:.2s}
+.toc a b{font-weight:500;opacity:.7}
+.toc a:hover{color:var(--text);background:var(--tile2)}
+.toc a.on{color:#fff;background:var(--red-deep)}
+.extra{display:grid;gap:14px;position:sticky;top:20px}
+.extra .card{padding:22px}
+.extra h2{font-size:1rem}
+.extra p{margin:6px 0 16px;font-size:13.5px;color:var(--dim)}
+.extra .btn{width:100%}
+.extra .resume{background:var(--mist);border:0;color:#fff}
+.extra .resume p{color:#fff}
+.extra .resume .btn{background:#fff;border-color:#fff;color:#000}
+.extra .resume p.small{margin:12px 0 0;font-size:12px;opacity:.85}
+.extra ul{margin:10px 0 0;padding:0;list-style:none}
+.extra li a{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--dim);transition:.2s}
+.extra li a::after{content:"→";opacity:0;transition:.2s}
+.extra li a:hover{color:var(--red)}
+.extra li a:hover::after{opacity:1}
+
+/* Article */
+.content{display:grid;gap:14px;min-width:0}
+.note{padding:18px 22px;font-size:13.5px;color:var(--dim)}
+.note strong{color:var(--text);font-weight:500}
+.intro{padding:22px 0 6px}
+.intro h2{font-size:1.3rem}
+.intro p{margin-top:6px;font-size:13.5px;color:var(--dim)}
+.question-card{min-width:0;padding:clamp(20px,3vw,34px)}
+.question-topline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px}
+.question-number,.question-type{padding:3px 11px;border-radius:999px;font-size:12px}
+.question-number{background:var(--red-deep);color:#fff;font-weight:600}
+.question-type{background:var(--tile2);color:var(--dim)}
+.question-card h3{margin-bottom:18px;font-size:clamp(1.3rem,2.2vw,1.6rem);text-wrap:balance}
+.question-card h4{margin:30px 0 8px;font-size:1.02rem;font-weight:500}
+.question-card p{margin-top:12px;color:var(--dim);line-height:1.8}
+.question-card strong{color:var(--text);font-weight:500}
+.question-card ul,.question-card ol{display:grid;gap:8px;margin:14px 0 0;padding-left:22px;color:var(--dim);line-height:1.7}
+.question-card li{padding-left:6px}
+.question-card li::marker{color:var(--red)}
+.code-label{display:block;margin:28px 0 10px;font-size:13px;font-weight:500}
+.code-example{margin:0;padding:18px 22px;overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--page);font:13px/1.7 var(--mono)}
+.concept-box{margin-top:28px;padding:16px 20px;border-left:2px solid var(--red);border-radius:0 var(--r) var(--r) 0;background:var(--tile2)}
+.concept-label{font-size:13px;font-weight:600;color:var(--red)}
+.question-card .concept-box p{margin-top:4px;color:var(--text)}
+.table-wrap{margin-top:22px;overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+.comparison-table{width:100%;min-width:500px;border-collapse:collapse;font-size:13.5px}
+.comparison-table th,.comparison-table td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.comparison-table thead th{background:var(--tile2);font-weight:500}
+.comparison-table td{color:var(--dim)}
+.comparison-table td:first-child{color:var(--text);font-weight:500}
+.comparison-table tr:last-child>*{border-bottom:0}
+.preparation-section{position:relative;isolation:isolate;margin-top:22px;padding:clamp(24px,3vw,38px);border-radius:18px;background:var(--mist);color:#fff}
+.preparation-section::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:rgba(12,18,24,.18)}
+.preparation-eyebrow{font-size:13px;opacity:.85}
+.preparation-section h2{margin-top:6px;font:400 clamp(1.6rem,3vw,2.2rem)/1.15 var(--display);letter-spacing:-.035em}
+.preparation-section>p{margin-top:12px;color:rgba(255,255,255,.9)}
+.preparation-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:24px 0 0;padding:0;list-style:none}
+.preparation-list li{display:flex;gap:12px;padding:14px 16px;border:1px solid rgba(255,255,255,.3);border-radius:var(--r);background:rgba(255,255,255,.08);font-size:13.5px}
+.bottom-navigation{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:10px}
+.editorial-note{padding-top:8px;font-size:13px;color:var(--dim)}
+.editorial-note a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+
+/* Footer */
+footer{margin-top:88px;border-top:1px solid var(--line);background:var(--card);font-size:13px;color:var(--dim)}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px 24px;padding-top:32px}
+.foot-links a:hover,.legal a:hover{color:var(--red)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:24px;padding:18px 0 92px;border-top:1px solid var(--line)}
+
+@media(max-width:1100px){
+  .layout{grid-template-columns:240px minmax(0,1fr)}
+  .extra{grid-column:1/-1;position:static;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
+  .side{position:static;max-height:none}
+  .extra{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+  .bar{top:18px;gap:10px;width:calc(100% - 56px)}
+  .dock .bar>.btn{display:none}
+  .menu-toggle{display:grid}
+  .nav{display:none;position:absolute;top:64px;left:-8px;right:-8px;flex-direction:column;gap:0;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text)}
+  .nav.is-open{display:flex}
+  .nav a,.nav .m-only{display:block;padding:12px}
+  .nav a:hover,.nav a[aria-current]{background:var(--tile2)}
+  .nav :focus-visible{outline-color:var(--red)}
+  .hero{margin:8px;padding:104px 0 26px}
+  .hero .wrap{width:calc(100% - 40px)}
+  .crumbs{margin-bottom:32px}
+  .facts{gap:14px 30px;margin-top:40px}
+  .preparation-list{grid-template-columns:minmax(0,1fr)}
+  .bottom-navigation .btn{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+@media print{
+  .dock,.skip-link,.side,.extra,.foot-links,.chips,.bottom-navigation{display:none!important}
+  .layout{display:block}
+  .hero,.preparation-section{background:none;color:#000}
+  .hero *,.preparation-section *{color:#000!important}
+}
+.question-card pre{overflow-x:auto;max-width:100%}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#top">Skip to content</a>
+<header class="dock">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><i aria-hidden="true"></i>EvalLoop Jobs</a>
+    <nav class="nav" id="primary-nav" aria-label="Primary navigation">
+      <a href="../opportunities.html">Opportunities</a><a href="../about.html">About</a><a href="../interview-prep.html" aria-current="page">Interview Prep</a><a class="m-only" href="../submit-opportunity.html">Submit a job</a>
+    </nav>
+    <button class="round" id="theme-toggle" type="button" aria-label="Switch between dark and light theme"><span class="theme-icon"></span></button>
+    <button class="round menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu"><span></span></button>
+    <a class="btn btn-red" href="../submit-opportunity.html">Submit a job</a>
+  </div>
+</header>
+<main id="top">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../interview-prep.html">Interview Preparation</a><span aria-hidden="true">/</span><span aria-current="page">Coforge Agentic AI Engineer</span></nav>
+<div class="company"><span class="logo"><img src="../assets/coforge.png" alt="" onerror="this.parentElement.textContent='C'"></span><div><small>Interview preparation</small><b>Coforge</b></div></div>
+<h1 id="page-title">Build agents you can <span>trust.</span></h1>
+<p class="lead">Prepare for an Agentic AI Engineer interview across three rounds: <strong>concepts, coding and production architecture</strong>, with 13 questions and clear answers.</p>
+<nav class="chips" aria-label="Topics covered"><a class="chip" href="#question-1">Agent basics</a><a class="chip" href="#question-2">LangGraph</a><a class="chip" href="#question-6">Coding</a><a class="chip" href="#question-9">Hybrid RAG</a><a class="chip" href="#question-11">AgentCore</a><a class="chip" href="#question-12">Guardrails</a></nav>
+<dl class="facts"><div><dt>Target role</dt><dd>Agentic AI Engineer</dd></div><div><dt>Practice questions</dt><dd>13 questions</dd></div><div><dt>Rounds</dt><dd>3 rounds</dd></div></dl>
+</div>
+  </section>
+
+  <div class="wrap layout">
+    <aside class="side" aria-label="Interview questions navigation">
+      <details class="toc card" open>
+        <summary>On this page</summary>
+        <nav aria-label="Question navigation">
+          <ol><li><a href="#question-1"><b>01</b><span>LLM app, agent, multi-agent</span></a></li><li><a href="#question-2"><b>02</b><span>LangGraph state and routing</span></a></li><li><a href="#question-3"><b>03</b><span>Tool calling with JSON</span></a></li><li><a href="#question-4"><b>04</b><span>Memory and context</span></a></li><li><a href="#question-5"><b>05</b><span>Evaluating reliability</span></a></li><li><a href="#question-6"><b>06</b><span>Python agent with tools</span></a></li><li><a href="#question-7"><b>07</b><span>Planner, Researcher, Executor</span></a></li><li><a href="#question-8"><b>08</b><span>Retries and recovery</span></a></li><li><a href="#question-9"><b>09</b><span>Hybrid search and reranking</span></a></li><li><a href="#question-10"><b>10</b><span>Enterprise agent design</span></a></li><li><a href="#question-11"><b>11</b><span>Deploying on AgentCore</span></a></li><li><a href="#question-12"><b>12</b><span>Guardrails and approvals</span></a></li><li><a href="#question-13"><b>13</b><span>Monitoring in production</span></a></li></ol>
+        </nav>
+      </details>
+    </aside>
+    <div class="content">
+      <div class="note card" role="note">
+            <strong>Independent preparation resource.</strong> These questions come from a shared Coforge Agentic AI Engineer interview experience. The answers and examples are prepared by EvalLoop Jobs for practice. We have not independently verified the questions with Coforge, and EvalLoop Jobs is not affiliated with or endorsed by Coforge.</div>
+      <header class="intro">
+        <h2 id="questions-heading">Questions and explanations</h2><p>Read each answer, then practise saying it aloud with an example from your own work. Code samples are short sketches to adapt.</p>
+      </header>
+<article class="question-card card" id="question-1"><div class="question-topline"><span class="question-number">Q01</span><span class="question-type">Round 1: GenAI and Agentic AI</span></div><h3>What is the difference between a traditional LLM application, an AI agent, and a multi-agent system?</h3><p>The difference is <strong>who decides the next step</strong>.</p><ul><li><strong>LLM application:</strong> your code fixes the path, for example retrieve, prompt, answer. A RAG chatbot is typical.</li><li><strong>AI agent:</strong> the model runs in a loop. It picks a tool, reads the result and decides what to do next until the goal or a limit is reached.</li><li><strong>Multi-agent system:</strong> several agents with separate instructions, tools and context work together, usually under a supervisor or through handoffs.</li></ul><p>Example: “What is the refund policy?” needs an LLM app. “Check my order and refund it if eligible” suits an agent. A claim needing document review, fraud checks and payment may justify several agents.</p><p><strong>Say this in the interview:</strong> start with the simplest design. More agents add cost, latency and failure points.</p></article>
+<article class="question-card card" id="question-2"><div class="question-topline"><span class="question-number">Q02</span><span class="question-type">Round 1: GenAI and Agentic AI</span></div><h3>Explain how LangGraph manages state, conditional routing, and multi-agent communication.</h3><p>LangGraph models a workflow as a graph. Nodes do work, edges choose what runs next, and a typed <strong>state</strong> object is shared between them.</p><ul><li><strong>State:</strong> each node returns a partial update. A reducer defines how it merges: by default it overwrites, while <code>add_messages</code> appends.</li><li><strong>Conditional routing:</strong> a router function reads the state and returns the next node. A node can also return <code>Command(goto=..., update=...)</code> to update and route together.</li><li><strong>Communication:</strong> agents read and write shared state. A supervisor or handoff decides who acts. A subgraph can keep private state for one agent.</li><li><strong>Persistence:</strong> a checkpointer saves state per <code>thread_id</code>, so a run can pause and resume.</li></ul><span class="code-label">State and routing</span><pre class="code-example">class State(TypedDict):
+    messages: Annotated[list, add_messages]
+    approved: bool
+
+def route(s: State):
+    return &quot;executor&quot; if s[&quot;approved&quot;] else &quot;planner&quot;
+
+graph.add_conditional_edges(&quot;reviewer&quot;, route)</pre></article>
+<article class="question-card card" id="question-3"><div class="question-topline"><span class="question-number">Q03</span><span class="question-type">Round 1: GenAI and Agentic AI</span></div><h3>How would you implement tool calling with structured JSON outputs?</h3><p>Describe each tool with a name, a purpose and a JSON Schema. The model only <strong>requests</strong> a call; your code validates and runs it.</p><ul><li>Send the tool schemas with the user message.</li><li>Validate the returned arguments, for example with Pydantic.</li><li>Check the user’s permission for this action.</li><li>Run the tool and return the result with the matching call ID.</li><li>If validation fails, return the error so the model can correct itself, with a retry limit.</li></ul><span class="code-label">Validate before running</span><pre class="code-example">class RefundArgs(BaseModel):
+    order_id: str = Field(pattern=r&quot;^ORD-\d+$&quot;)
+    amount: float = Field(gt=0, le=5000)
+
+args = RefundArgs.model_validate(call[&quot;args&quot;])</pre><p>Valid JSON is not the same as a correct action. A well-formed request can still name the wrong order, so keep business checks in code.</p></article>
+<article class="question-card card" id="question-4"><div class="question-topline"><span class="question-number">Q04</span><span class="question-type">Round 1: GenAI and Agentic AI</span></div><h3>What is the difference between short-term memory, long-term memory, and conversational context in an AI agent?</h3><ul><li><strong>Conversational context:</strong> exactly what is sent to the model on this call: instructions, recent messages, retrieved facts and tool results. It is limited by the context window.</li><li><strong>Short-term memory:</strong> the state of the current session, such as message history and progress. In LangGraph, a checkpointer holds it per thread.</li><li><strong>Long-term memory:</strong> facts kept across sessions, such as preferences or past outcomes, held in a database or memory store.</li></ul><p>Memory is what you <strong>store</strong>; context is what you <strong>select and send</strong>. Manage it by trimming or summarising old turns and retrieving only relevant memories. Scope memories by user, set expiry, and never let one user’s data reach another.</p></article>
+<article class="question-card card" id="question-5"><div class="question-topline"><span class="question-number">Q05</span><span class="question-type">Round 1: GenAI and Agentic AI</span></div><h3>How would you evaluate an agent’s ability to complete multi-step tasks reliably?</h3><p>Judge both the <strong>outcome</strong> and the <strong>path</strong> taken to reach it.</p><ul><li><strong>Task success:</strong> check the real end state, for example whether the correct ticket exists, not only what the agent claims.</li><li><strong>Trajectory:</strong> right tools, right arguments, sensible order, no needless steps.</li><li><strong>Safety:</strong> no forbidden or unapproved actions.</li><li><strong>Efficiency:</strong> steps, tokens, latency and cost per successful task.</li></ul><p>Build a test set with normal, ambiguous and adversarial cases, including tool timeouts and bad data. Run each case several times because outputs vary. Use code checks for facts, a calibrated LLM judge for quality, and human review for samples. Re-run the set before every release.</p></article>
+<article class="question-card card" id="question-6"><div class="question-topline"><span class="question-number">Q06</span><span class="question-type">Round 2: Coding and implementation</span></div><h3>Build a Python agent that uses external tools to retrieve information and execute actions.</h3><p>A good answer shows the loop, an allow-list of tools, a step limit, error handling and approval for actions. Here <code>llm</code> stands for your model client’s tool-calling function, and the two tools are stubs.</p><span class="code-label">Minimal agent loop</span><pre class="code-example">def get_order(order_id):
+    return {&quot;id&quot;: order_id, &quot;status&quot;: &quot;delayed&quot;}
+
+def create_ticket(order_id, issue):
+    return {&quot;ticket&quot;: &quot;T-101&quot;, &quot;order&quot;: order_id}
+
+TOOLS = {&quot;get_order&quot;: get_order, &quot;create_ticket&quot;: create_ticket}
+NEEDS_APPROVAL = {&quot;create_ticket&quot;}
+
+def run(task, llm, approve, max_steps=6):
+    messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: task}]
+    for _ in range(max_steps):
+        reply = llm(messages, TOOLS)   # {&quot;text&quot;:..., &quot;tool_calls&quot;:[...]}
+        messages.append({&quot;role&quot;: &quot;assistant&quot;, **reply})
+        if not reply[&quot;tool_calls&quot;]:
+            return reply[&quot;text&quot;]
+        for c in reply[&quot;tool_calls&quot;]:
+            name, args = c[&quot;name&quot;], c[&quot;args&quot;]
+            try:
+                if name in NEEDS_APPROVAL and not approve(name, args):
+                    result = {&quot;error&quot;: &quot;not approved&quot;}
+                else:
+                    result = TOOLS[name](**args)
+            except Exception as e:
+                result = {&quot;error&quot;: str(e)}
+            messages.append({&quot;role&quot;: &quot;tool&quot;, &quot;id&quot;: c[&quot;id&quot;],
+                             &quot;content&quot;: str(result)})
+    return &quot;Stopped: step limit reached&quot;</pre></article>
+<article class="question-card card" id="question-7"><div class="question-topline"><span class="question-number">Q07</span><span class="question-type">Round 2: Coding and implementation</span></div><h3>Implement a LangGraph workflow with Planner, Researcher, and Executor agents.</h3><p>The planner makes the plan, the researcher gathers evidence and the executor produces the result. If evidence is missing, the graph loops back, with a cap.</p><span class="code-label">LangGraph workflow (llm and search are your own functions)</span><pre class="code-example">from typing import TypedDict
+from langgraph.graph import StateGraph, START, END
+
+class State(TypedDict, total=False):
+    task: str
+    plan: str
+    notes: str
+    tries: int
+    result: str
+
+def planner(s):
+    return {&quot;plan&quot;: llm(f&quot;Plan this task: {s[&#x27;task&#x27;]}&quot;)}
+
+def researcher(s):
+    return {&quot;notes&quot;: search(s[&quot;plan&quot;]), &quot;tries&quot;: s.get(&quot;tries&quot;, 0) + 1}
+
+def executor(s):
+    return {&quot;result&quot;: llm(f&quot;Task: {s[&#x27;task&#x27;]}\nEvidence: {s[&#x27;notes&#x27;]}&quot;)}
+
+def enough(s):
+    return &quot;executor&quot; if s[&quot;notes&quot;] or s[&quot;tries&quot;] &gt;= 2 else &quot;planner&quot;
+
+g = StateGraph(State)
+g.add_node(&quot;planner&quot;, planner)
+g.add_node(&quot;researcher&quot;, researcher)
+g.add_node(&quot;executor&quot;, executor)
+g.add_edge(START, &quot;planner&quot;)
+g.add_edge(&quot;planner&quot;, &quot;researcher&quot;)
+g.add_conditional_edges(&quot;researcher&quot;, enough, [&quot;planner&quot;, &quot;executor&quot;])
+g.add_edge(&quot;executor&quot;, END)
+app = g.compile()
+app.invoke({&quot;task&quot;: &quot;Summarise open incidents&quot;})</pre><p>Explain that these are role-based nodes. Give each its own tool loop only if the role really needs autonomy.</p></article>
+<article class="question-card card" id="question-8"><div class="question-topline"><span class="question-number">Q08</span><span class="question-type">Round 2: Coding and implementation</span></div><h3>How would you implement retries, checkpoints, and error recovery when an agent fails during execution?</h3><ul><li><strong>Retries:</strong> retry only temporary errors such as timeouts and rate limits, with exponential backoff, jitter and a maximum.</li><li><strong>Checkpoints:</strong> save state after each step so a restart resumes instead of repeating finished work. Use a database-backed checkpointer in production.</li><li><strong>Idempotency:</strong> give every write an idempotency key, so a retry cannot pay or email twice.</li><li><strong>Recovery:</strong> fall back to another tool or model, undo earlier steps, or hand off to a person.</li><li><strong>Limits:</strong> cap steps, time and spend; open a circuit breaker for a failing service.</li></ul><span class="code-label">LangGraph retry and resume</span><pre class="code-example">g.add_node(&quot;executor&quot;, executor,
+           retry_policy=RetryPolicy(max_attempts=3))
+app = g.compile(checkpointer=checkpointer)
+cfg = {&quot;configurable&quot;: {&quot;thread_id&quot;: &quot;job-42&quot;}}
+app.invoke(inputs, cfg)
+app.invoke(None, cfg)   # after a failure: resume</pre></article>
+<article class="question-card card" id="question-9"><div class="question-topline"><span class="question-number">Q09</span><span class="question-type">Round 2: Coding and implementation</span></div><h3>Explain how you would implement RAG using hybrid search and reranking.</h3><p>Keyword search (BM25) catches exact terms such as error codes. Vector search catches similar meaning. Hybrid search uses both.</p><ul><li>Chunk documents and store text, embeddings and metadata, including access rights.</li><li>Apply permission and metadata filters during search.</li><li>Run BM25 and vector search, for example top 50 each.</li><li>Merge with Reciprocal Rank Fusion: a document scores the sum of 1 / (k + rank), commonly k = 60.</li><li>Rerank the top candidates with a cross-encoder and keep about 5.</li><li>Answer only from those chunks, cite sources and say when evidence is missing.</li></ul><p>Measure retrieval (recall@k, MRR) separately from answers (faithfulness, relevance), so you know which part failed. Reranking improves precision but adds latency, and cannot recover a document the search never returned.</p></article>
+<article class="question-card card" id="question-10"><div class="question-topline"><span class="question-number">Q10</span><span class="question-type">Round 3: Production architecture</span></div><h3>Design an autonomous enterprise agent that can retrieve information, interact with APIs, and complete business workflows.</h3><p>First clarify the workflow, the risk of each action, the volume and the success measure. Then describe the layers.</p><span class="code-label">Reference architecture</span><pre class="code-example">User → API gateway + sign-in
+     → Orchestrator (state, checkpoints, step limits)
+         ├─ Model + input/output guardrails
+         ├─ Retrieval (permission-filtered)
+         ├─ Memory (session, long-term)
+         └─ Tool gateway → policy check → enterprise APIs
+                            └─ human approval for risky actions
+     → Traces, audit log, evaluations</pre><ul><li>Keep fixed business rules in normal code and use the model for judgement.</li><li>Act with the user’s permissions, not a shared administrator account.</li><li>Queue long-running work and report status.</li><li>Treat retrieved text as data, not instructions, to reduce prompt injection.</li><li>Launch read-only first, then add actions as evaluation results justify it.</li></ul></article>
+<article class="question-card card" id="question-11"><div class="question-topline"><span class="question-number">Q11</span><span class="question-type">Round 3: Production architecture</span></div><h3>How would you deploy an agentic application using AWS Bedrock and AgentCore?</h3><p>Bedrock provides the models. AgentCore runs and governs the agent, and works with frameworks such as LangGraph.</p><ul><li><strong>Runtime:</strong> hosts the agent with isolated sessions.</li><li><strong>Gateway:</strong> exposes APIs and Lambda functions as tools.</li><li><strong>Identity:</strong> handles who is calling and access to other services.</li><li><strong>Memory:</strong> short-term and long-term memory.</li><li><strong>Policy:</strong> Cedar rules checked on Gateway tool calls.</li><li><strong>Observability and Evaluations:</strong> traces, metrics and quality scores.</li></ul><span class="code-label">Wrap the agent</span><pre class="code-example">from bedrock_agentcore.runtime import BedrockAgentCoreApp
+app = BedrockAgentCoreApp()
+
+@app.entrypoint
+def invoke(payload):
+    out = graph.invoke({&quot;task&quot;: payload[&quot;prompt&quot;]})
+    return {&quot;result&quot;: out[&quot;result&quot;]}
+
+app.run()</pre><span class="code-label">AgentCore CLI</span><pre class="code-example">npm install -g @aws/agentcore
+agentcore create
+agentcore dev       # test locally
+agentcore deploy</pre><p>The older Python starter toolkit is archived, so mention the npm CLI. In production add least-privilege IAM roles, separate test and production environments, an evaluation gate in CI/CD and a rollback plan.</p></article>
+<article class="question-card card" id="question-12"><div class="question-topline"><span class="question-number">Q12</span><span class="question-type">Round 3: Production architecture</span></div><h3>How would you implement guardrails, tool permissions, human approvals, and audit logging?</h3><p>Use layers, and enforce permissions <strong>outside the prompt</strong>.</p><ul><li><strong>Guardrails:</strong> filter harmful content, personal data and prompt attacks on inputs and outputs, for example with Bedrock Guardrails.</li><li><strong>Tool permissions:</strong> deny by default, allow by role and check argument limits, for example refunds below a set amount.</li><li><strong>Human approval:</strong> pause before irreversible or high-value actions. Show the exact action, then resume. LangGraph offers <code>interrupt()</code> for this.</li><li><strong>Audit log:</strong> record who, what, when, arguments, decision, approver, result and versions in tamper-resistant storage, with sensitive data masked.</li></ul><span class="code-label">Approval pause</span><pre class="code-example">def pay(state):
+    ok = interrupt({&quot;action&quot;: &quot;pay&quot;, &quot;amount&quot;: state[&quot;amount&quot;]})
+    if not ok:
+        return {&quot;result&quot;: &quot;rejected&quot;}
+    return {&quot;result&quot;: make_payment(state)}
+
+# needs a checkpointer; resume with:
+app.invoke(Command(resume=True), cfg)</pre></article>
+<article class="question-card card" id="question-13"><div class="question-topline"><span class="question-number">Q13</span><span class="question-type">Round 3: Production architecture</span></div><h3>How would you monitor agent execution, token consumption, latency, and task completion rates?</h3><p>Give every task a trace ID and record a span for each model call, tool call and retrieval. OpenTelemetry works with CloudWatch and AgentCore Observability.</p><ul><li><strong>Execution:</strong> steps per task, loops, tool errors and retries.</li><li><strong>Tokens and cost:</strong> input and output tokens per call, rolled up by task, user and model.</li><li><strong>Latency:</strong> p50, p95 and p99 for the whole task and each step.</li><li><strong>Completion:</strong> successful tasks ÷ attempted tasks, plus escalation and abandonment rates.</li></ul><p>Alert on sudden cost, error or latency changes. Track cost per successful task, not only cost per call. Sample traces for quality scoring and add real failures to the test set.</p></article>
+<!-- Preparation tips -->
+        <section class="preparation-section" aria-labelledby="preparation-heading">
+          <span class="preparation-eyebrow">Your preparation checklist</span>
+
+          <h2 id="preparation-heading">Practise explaining, then building.</h2><p>Cover all three rounds: concepts, code and production decisions.</p>
+
+          <ul class="preparation-list"><li><span aria-hidden="true">✓</span><span>Start each answer with a one-line definition, then an example.</span></li><li><span aria-hidden="true">✓</span><span>Practise drawing the enterprise agent architecture from memory.</span></li><li><span aria-hidden="true">✓</span><span>Write the agent loop and the LangGraph workflow without notes.</span></li><li><span aria-hidden="true">✓</span><span>Explain what happens when a tool fails or times out.</span></li><li><span aria-hidden="true">✓</span><span>State trade-offs between reliability, latency and cost.</span></li><li><span aria-hidden="true">✓</span><span>Prepare one project story with measured results.</span></li></ul>
+        </section>
+
+        <!-- Related navigation -->
+        <div class="bottom-navigation">
+          <a class="btn btn-red" href="../interview-prep.html">
+            <span aria-hidden="true">←</span>
+            <span>All interview preparation guides</span>
+          </a>
+
+          <a class="btn" href="#top">
+            <span>Back to top</span>
+            <span aria-hidden="true">↑</span>
+          </a>
+        </div>
+
+        <div class="editorial-note">
+          EvalLoop Jobs is an independent opportunity discovery and
+          interview-preparation platform. Company names are used to
+          identify the subject of this guide and do not imply
+          affiliation or endorsement. Interview content is intended
+          for educational practice and should not be treated as a
+          guarantee of actual interview questions.
+          <a href="../about.html">Learn about EvalLoop Jobs</a>.
+        </div>
+          </div>
+  <aside class="extra" aria-label="More from EvalLoop Jobs">
+    <div class="card resume" id="resume-intake">
+      <h2>Send your resume</h2><p>Tell us your skills and the AI work you want.</p>
+      <a class="btn" href="../join-network.html">Join the network</a>
+      <p class="small">A profile does not guarantee a job, interview, project or paid work.</p>
+    </div>
+    <div class="card" id="interview-prep">
+      <h2>Interview prep</h2>
+      <ul><li><a href="../interview-prep.html#ai-llm-evaluation">AI &amp; LLM evaluation</a></li><li><a href="../interview-prep.html#data-annotation">Data annotation &amp; AI training</a></li><li><a href="../interview-prep.html#interview-questions">Interview questions &amp; answers</a></li></ul>
+    </div>
+    <div class="card" id="submit-opportunity">
+      <h2>Know a good opportunity?</h2><p>Share it with the community.</p>
+      <a class="btn" href="../submit-opportunity.html">Submit an opportunity</a>
+    </div>
+  </aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <nav class="foot-links" aria-label="Footer">
+      <a href="../about.html">About</a><a href="../opportunities.html">Opportunities</a><a href="../interview-prep.html">Interview Prep</a><a href="../submit-opportunity.html">Submit opportunity</a><a href="../join-network.html">Join network</a><a href="../contact.html">Contact</a><a href="../disclaimer.html">Disclaimer</a><a href="../terms.html">Terms</a><a href="../privacy.html">Privacy</a><a href="https://www.linkedin.com/company/evalloopjobs/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </nav>
+    <div class="legal"><span>EvalLoop Jobs. Powered by alphex ai.</span><a href="#top">Back to top</a></div>
+  </div>
+</footer>
+<script>
+(() => {
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const sync = () => { if (meta) meta.content = root.dataset.theme === 'light' ? '#f5f7f8' : '#0c1218'; };
+  sync();
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next; root.style.colorScheme = next; sync();
+    try { localStorage.setItem('evalloop-theme', next); } catch {}
+  });
+  const menu = document.getElementById('menu-toggle'), nav = document.getElementById('primary-nav');
+  const setMenu = open => {
+    nav.classList.toggle('is-open', open);
+    menu.setAttribute('aria-expanded', open);
+    menu.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+  };
+  menu.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+  document.addEventListener('click', e => { if (!menu.contains(e.target) && !nav.contains(e.target)) setMenu(false); });
+  nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+})();
+</script>
+<script>
+(() => {
+  const links=[...document.querySelectorAll('.toc a')];
+  if(!links.length||!('IntersectionObserver' in window)) return;
+  const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.remove('on')); map.get(e.target.id)?.classList.add('on'); } });
+  },{rootMargin:'-20% 0px -65% 0px'});
+  map.forEach((_,id)=>{const el=document.getElementById(id); if(el) io.observe(el);});
+})();
+</script>
+<script>
+// Contents list starts closed on small screens and closes after a jump
+(() => {
+  const toc = document.querySelector('.toc'), small = matchMedia('(max-width:900px)');
+  toc.open = !small.matches;
+  small.addEventListener('change', e => { toc.open = !e.matches; });
+  toc.addEventListener('click', e => { if (small.matches && e.target.closest('a')) toc.open = false; });
+})();
+</script>
+<script src="../chatbot.js"></script>
+</body>
+</html>
